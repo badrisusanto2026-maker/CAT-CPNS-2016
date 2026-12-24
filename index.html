@@ -41,12 +41,37 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 .skd-deep-card h3{margin-top:0}
 </style>
 
+
+<style>
+.curriculum-standard{margin:14px 0;border:1px solid #cfe0d4;border-radius:12px;background:#f8fcf9;padding:12px}
+.curriculum-shell>summary{font-weight:800;color:#145c38;cursor:pointer;padding:5px}
+.curriculum-count{float:right;background:#e5f2e9;border-radius:20px;padding:2px 9px;font-size:12px}
+.curriculum-progress{display:flex;align-items:center;gap:10px;margin:8px 0 12px}.curriculum-progress progress{flex:1;height:10px;accent-color:#16834b}
+.curriculum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:7px}
+.curriculum-item{background:white;border:1px solid #dce7df;border-radius:9px;padding:9px}
+.curriculum-item summary{font-weight:700;cursor:pointer;color:#174c32;font-size:13px}
+.curriculum-item p{font-size:13px;margin:8px 0}
+.curriculum-check{display:flex;gap:7px;align-items:center;font-size:12px}
+.curriculum-warning{background:#fff8e7;border-left:3px solid #d69e2e;padding:9px;border-radius:5px;margin:12px 0 0}
+@media(max-width:600px){.curriculum-grid{grid-template-columns:1fr}.curriculum-standard{padding:9px}}
+</style>
+
 </head>
 <body>
 <header><div class="wrap"><b>🌳 RUANG BELAJAR ASN</b><h1>CAT CPNS 2026</h1><p>Materi mendalam • 1.000+ soal orisinal • Mode ekstrem/HOTS • Pembahasan • Simulasi CAT • Evaluasi otomatis • SKB Kehutanan</p></div></header>
 <nav id="nav">
-<button class="active" data-id="home">Beranda</button><button data-id="materi">Materi SKD</button><button data-id="latihan">Latihan Soal</button><button data-id="simulasi">Simulasi CAT</button><button data-id="kehutanan">SKB Kehutanan</button><button data-id="hasil">Hasil</button><button data-id="evaluasi">Evaluasi</button><button data-id="aturan">Aturan</button>
-</nav>
+<button class="active" data-id="home">Beranda</button>
+<button data-id="materi">Materi SKD</button>
+<button data-id="twk">Materi TWK</button>
+<button data-id="tiu">Materi TIU</button>
+<button data-id="tkp">Materi TKP</button>
+<button data-id="latihan">Latihan Soal</button>
+<button data-id="simulasi">Simulasi CAT</button>
+<button data-id="kehutanan">SKB Kehutanan</button>
+<button data-id="polhut">SKB Polhut Pemula</button>
+<button data-id="peh">SKB PEH Pemula</button>
+<button data-id="penyuluh">SKB Penyuluh Pemula</button>
+<button data-id="hasil">Hasil</button><button data-id="evaluasi">Evaluasi</button><button data-id="aturan">Aturan</button></nav>
 <main>
 <section id="home" class="page active">
 <div class="card"><span class="pill">ACUAN SKD TAHUN ANGGARAN 2026</span><h2>Belajar lebih sulit. Berlatih lebih cerdas.</h2>
@@ -609,6 +634,68 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <div class="warn"><b>Catatan pembaruan regulasi:</b> modul ini merupakan bahan belajar, bukan pendapat hukum dan bukan kisi-kisi resmi seleksi. Status peraturan diperiksa dari JDIH/BPK pada saat penyusunan. Peraturan teknis, pedoman, keputusan, standar kompetensi, dan SOP instansi dapat memiliki pembaruan tersendiri; verifikasi kembali sebelum ujian.</div>
 </div><div class="card"><h2>Latihan SKB Kehutanan</h2><p>Soal teknis orisinal untuk menguji pemahaman konsep, penerapan peraturan, dan pengambilan keputusan di lapangan. Pilih kategori SKB pada menu latihan untuk mengerjakan bank yang tersedia.</p><button class="btn" onclick="practiceCategory('SKB')">Mulai latihan seluruh bank SKB</button></div></section>
 
+
+<section id="twk" class="page">
+<div class="card"><h2>Materi TWK — Wawasan Kebangsaan</h2><p>Menu khusus TWK. Pelajari setiap bab secara bertahap: sejarah, teori ketatanegaraan, konstitusi, analisis peraturan, integritas, dan studi kasus kebangsaan.</p>
+<div class="grid">
+<div class="card"><h3>1. Pancasila</h3><p>Sejarah perumusan, kedudukan, fungsi, nilai setiap sila, ideologi terbuka, penerapan dalam kebijakan dan etika ASN.</p></div>
+<div class="card"><h3>2. UUD NRI 1945</h3><p>Pembukaan, batang tubuh, perubahan UUD, hak konstitusional, kewajiban warga negara, dan analisis pasal.</p></div>
+<div class="card"><h3>3. NKRI dan ketatanegaraan</h3><p>Bentuk negara, kedaulatan, sistem pemerintahan, pembagian kekuasaan, lembaga negara, dan hubungan antarlembaga.</p></div>
+<div class="card"><h3>4. Bhinneka Tunggal Ika</h3><p>Keberagaman, toleransi, integrasi nasional, konflik sosial, dan penyelesaian secara konstitusional.</p></div>
+<div class="card"><h3>5. Sejarah perjuangan bangsa</h3><p>Pergerakan nasional, proklamasi, pembentukan negara, dan dinamika mempertahankan kemerdekaan.</p></div>
+<div class="card"><h3>6. Nasionalisme, bela negara, dan integritas</h3><p>Etika publik, antikorupsi, loyalitas konstitusional, tanggung jawab ASN, dan dilema integritas.</p></div>
+</div><p><b>Standar setiap bab:</b> 24 unsur pembelajaran mendalam, dasar hukum terverifikasi, studi kasus, glosarium, evaluasi, dan minimal 20 soal HOTS orisinal dengan pembahasan A–E.</p>
+<button class="btn" onclick="go('latihan')">Kerjakan latihan TWK</button></div></section>
+
+<section id="tiu" class="page"><div class="card"><h2>Materi TIU — Intelegensia Umum</h2><p>Menu khusus TIU dengan teori, rumus, teknik cepat, contoh bertingkat, penalaran sulit hingga ekstrem, dan pembahasan langkah demi langkah.</p>
+<div class="grid">
+<div class="card"><h3>1. Verbal</h3><p>Sinonim, antonim, analogi, pengelompokan kata, silogisme, dan analisis wacana.</p></div>
+<div class="card"><h3>2. Numerik</h3><p>Operasi hitung, pecahan, desimal, persen, rasio, perbandingan, dan aritmetika sosial.</p></div>
+<div class="card"><h3>3. Deret angka</h3><p>Pola selisih, rasio, kombinasi, bertingkat, rekursif, dan pola alternatif.</p></div>
+<div class="card"><h3>4. Aljabar dan soal cerita</h3><p>Persamaan, fungsi sederhana, umur, kerja bersama, kecepatan, waktu, dan jarak.</p></div>
+<div class="card"><h3>5. Logika dan analitis</h3><p>Silogisme, implikasi, negasi, penarikan kesimpulan, tabel, dan analisis kondisi.</p></div>
+<div class="card"><h3>6. Figural</h3><p>Rotasi, refleksi, pencerminan, matriks, perubahan bentuk, jumlah objek, dan pola spasial.</p></div>
+</div><p><b>Standar setiap bab:</b> konsep, rumus, alasan rumus, strategi cepat, contoh mudah–ekstrem, kesalahan umum, latihan bertingkat, dan pembahasan lengkap.</p><button class="btn" onclick="go('latihan')">Kerjakan latihan TIU</button></div></section>
+
+<section id="tkp" class="page"><div class="card"><h2>Materi TKP — Karakteristik Pribadi</h2><p>Menu khusus TKP berbasis situasi kerja ASN dan pelayanan publik.</p>
+<div class="grid">
+<div class="card"><h3>1. Pelayanan publik</h3><p>Responsif, adil, ramah, transparan, dan berorientasi kebutuhan masyarakat.</p></div>
+<div class="card"><h3>2. Jejaring kerja</h3><p>Kolaborasi, komunikasi, koordinasi, penyelesaian perbedaan, dan kerja lintas unit.</p></div>
+<div class="card"><h3>3. Sosial budaya</h3><p>Kepekaan keberagaman, inklusivitas, empati, dan pencegahan diskriminasi.</p></div>
+<div class="card"><h3>4. Teknologi informasi</h3><p>Adaptasi digital, keamanan data, literasi informasi, dan pemanfaatan teknologi.</p></div>
+<div class="card"><h3>5. Profesionalisme dan integritas</h3><p>Disiplin, tanggung jawab, anti gratifikasi, konflik kepentingan, dan akuntabilitas.</p></div>
+<div class="card"><h3>6. Adaptasi dan pengambilan keputusan</h3><p>Perubahan organisasi, tekanan kerja, prioritas, inovasi, dan keputusan berbasis bukti.</p></div>
+</div><p><b>Standar soal:</b> skenario realistis, opsi A–E, skor setiap opsi sesuai pola penilaian latihan, alasan tiap skor, dan penjelasan tindakan paling tepat.</p><button class="btn" onclick="go('latihan')">Kerjakan latihan TKP</button></div></section>
+
+<section id="polhut" class="page"><div class="card"><h2>SKB Polisi Kehutanan Pemula</h2><p>Ruang belajar khusus jabatan Polisi Kehutanan Pemula. Materi teknis harus disesuaikan dengan uraian tugas, SOP, dan peraturan resmi yang berlaku.</p>
+<div class="grid">
+<div class="card"><h3>Bab 1. Dasar perlindungan hutan</h3><p>Fungsi hutan, ancaman, prinsip perlindungan, pencegahan gangguan, dan peran petugas.</p></div>
+<div class="card"><h3>Bab 2. Patroli dan pengamanan</h3><p>Perencanaan patroli berbasis risiko, observasi, pencatatan temuan, koordinasi, dan pelaporan.</p></div>
+<div class="card"><h3>Bab 3. Gangguan keamanan hutan</h3><p>Perambahan, pembalakan liar, perburuan, kerusakan habitat, dan penanganan awal sesuai kewenangan.</p></div>
+<div class="card"><h3>Bab 4. Kebakaran hutan dan lahan</h3><p>Pencegahan, kesiapsiagaan, deteksi dini, keselamatan, koordinasi, dan pelaporan.</p></div>
+<div class="card"><h3>Bab 5. Konservasi dan kawasan</h3><p>Kawasan hutan, konservasi keanekaragaman hayati, habitat, dan perlindungan satwa liar.</p></div>
+<div class="card"><h3>Bab 6. Administrasi dan keselamatan</h3><p>Dokumentasi faktual, bukti awal, komunikasi lapangan, keselamatan kerja, dan etika kewenangan.</p></div>
+</div><p><b>Setiap bab wajib memenuhi 24 unsur standar pembelajaran dan minimal 20 soal HOTS orisinal dengan pembahasan seluruh opsi A–E.</b></p><button class="btn" onclick="go('kehutanan')">Lihat pustaka SKB umum</button></div></section>
+
+<section id="peh" class="page"><div class="card"><h2>SKB Pengendali Ekosistem Hutan Pemula</h2><p>Ruang belajar khusus PEH Pemula dengan fokus pengumpulan data, pengukuran, pemantauan, dan evaluasi ekosistem hutan.</p>
+<div class="grid">
+<div class="card"><h3>Bab 1. Ekologi dan ekosistem hutan</h3><p>Komponen biotik-abiotik, interaksi, struktur, fungsi, dan dinamika ekosistem.</p></div>
+<div class="card"><h3>Bab 2. Inventarisasi dan pengukuran</h3><p>Petak ukur, diameter, tinggi, kerapatan, sampling, pencatatan, dan kendali mutu data.</p></div>
+<div class="card"><h3>Bab 3. Analisis vegetasi</h3><p>Komposisi jenis, struktur tegakan, permudaan, dominansi, dan interpretasi data.</p></div>
+<div class="card"><h3>Bab 4. Pemetaan dan GPS</h3><p>Koordinat, skala, peta tematik, validasi spasial, dan dokumentasi titik lapangan.</p></div>
+<div class="card"><h3>Bab 5. Rehabilitasi dan RHL</h3><p>Identifikasi tapak, pemilihan jenis, penanaman, pemeliharaan, dan evaluasi keberhasilan.</p></div>
+<div class="card"><h3>Bab 6. Konservasi tanah, air, dan DAS</h3><p>Erosi, sedimentasi, limpasan, teknik konservasi, dan pemantauan fungsi hidrologis.</p></div>
+</div><p><b>Setiap bab wajib memenuhi 24 unsur standar pembelajaran dan minimal 20 soal HOTS orisinal dengan pembahasan seluruh opsi A–E.</b></p><button class="btn" onclick="go('kehutanan')">Lihat pustaka SKB umum</button></div></section>
+
+<section id="penyuluh" class="page"><div class="card"><h2>SKB Penyuluh Kehutanan Pemula</h2><p>Ruang belajar khusus penyuluhan, komunikasi, pendampingan, dan pemberdayaan masyarakat di bidang kehutanan.</p>
+<div class="grid">
+<div class="card"><h3>Bab 1. Dasar penyuluhan kehutanan</h3><p>Falsafah, prinsip, tujuan, sasaran, peran, dan etika penyuluhan.</p></div>
+<div class="card"><h3>Bab 2. Identifikasi kebutuhan masyarakat</h3><p>Pengumpulan data, pemetaan sosial, analisis kebutuhan, dan penentuan prioritas.</p></div>
+<div class="card"><h3>Bab 3. Programa dan metode penyuluhan</h3><p>Perencanaan, tujuan terukur, materi, metode, media, jadwal, dan evaluasi.</p></div>
+<div class="card"><h3>Bab 4. Komunikasi dan fasilitasi</h3><p>Komunikasi partisipatif, diskusi kelompok, demonstrasi, konsultasi, dan umpan balik.</p></div>
+<div class="card"><h3>Bab 5. Kelompok tani hutan dan perhutanan sosial</h3><p>Kelembagaan, pendampingan, kemitraan, tata kelola, dan pemberdayaan.</p></div>
+<div class="card"><h3>Bab 6. Monitoring dan evaluasi</h3><p>Indikator proses-hasil, perubahan perilaku, dokumentasi, pelaporan, dan tindak lanjut.</p></div>
+</div><p><b>Setiap bab wajib memenuhi 24 unsur standar pembelajaran dan minimal 20 soal HOTS orisinal dengan pembahasan seluruh opsi A–E.</b></p><button class="btn" onclick="go('kehutanan')">Lihat pustaka SKB umum</button></div></section>
 <section id="hasil" class="page"><div class="card"><h2>Riwayat hasil simulasi</h2><div id="history"></div><button class="btn alt" onclick="clearHistory()">Hapus riwayat perangkat</button></div></section>
 
 <section id="evaluasi" class="page">
@@ -1141,43 +1228,66 @@ try{if($('bankCount'))renderEvaluation();}catch(e){}
 </script>
 
 <script>
-(function installDeepLearningStandard(){
- const names=[
-  ["Pendahuluan dan latar belakang","Uraikan konteks, sejarah perkembangan, urgensi, dan hubungan topik dengan tugas jabatan."],
-  ["Tujuan pembelajaran","Rumuskan kompetensi yang harus dikuasai dan indikator keberhasilan belajar."],
-  ["Landasan teori secara mendalam","Jelaskan teori, definisi operasional, hubungan antar-konsep, dan bukti atau rujukan yang mendukung."],
-  ["Konsep dan prinsip utama","Jabarkan prinsip, asumsi, batas penerapan, serta alasan teknis di balik setiap prinsip."],
-  ["Klasifikasi dan jenis","Susun klasifikasi, ciri pembeda, contoh, dan kondisi penggunaan masing-masing jenis."],
-  ["Prosedur teknis pelaksanaan","Tuliskan tahapan kerja, titik kendali mutu, dokumentasi, serta kondisi eskalasi sesuai SOP."],
-  ["Peralatan dan metode kerja","Jelaskan alat, fungsi, cara penggunaan aman, kalibrasi/perawatan bila relevan, dan metode alternatif."],
-  ["Dasar hukum dan pasal terkait","Cantumkan peraturan, pasal, status berlaku, sumber JDIH resmi, dan makna penerapannya. Jangan mengarang."],
-  ["Contoh penerapan di lapangan","Berikan contoh alur kerja nyata, kondisi lokasi, data yang dicatat, dan hasil yang diharapkan."],
-  ["Studi kasus pekerjaan ASN","Sajikan skenario, fakta, pemangku kepentingan, risiko, pilihan tindakan, dan dasar keputusan."],
-  ["Permasalahan dan penyelesaiannya","Petakan akar masalah, dampak, pilihan mitigasi, tindakan korektif, dan tindak lanjut."],
-  ["Kesalahan yang sering terjadi","Jelaskan kekeliruan konsep/prosedur, akibatnya, cara mendeteksi, dan pencegahannya."],
-  ["Rangkuman materi","Sajikan sintesis konsep dan prosedur penting, bukan sekadar mengulang judul."],
-  ["Istilah penting","Berikan glosarium istilah, definisi tepat, dan konteks penggunaannya."],
-  ["Minimal 20 soal HOTS dan pembahasan","Sediakan sedikitnya 20 soal orisinal per bab, opsi A–E, kunci, alasan tiap opsi, dan pembahasan."],
-  ["Evaluasi pemahaman bab","Ukur penguasaan konsep, prosedur, analisis kasus, dan rekomendasi belajar ulang."]
+/* Standar kurikulum mendalam 24 unsur untuk seluruh bab SKD dan SKB.
+   Checklist adalah alat kendali mutu penyusunan, bukan klaim bahwa isi bab sudah lengkap. */
+(function installCompleteCurriculumStandard(){
+ const criteria=[
+  ['Pendahuluan dan latar belakang','Jelaskan konteks masalah, urgensi, sejarah/perkembangan bila relevan, dan alasan topik penting bagi kompetensi jabatan.'],
+  ['Tujuan pembelajaran','Rumuskan hasil belajar yang terukur: apa yang harus dapat dijelaskan, dianalisis, dipraktikkan, atau diputuskan peserta.'],
+  ['Pengertian dan definisi istilah','Definisikan istilah teknis dan hukum secara tepat; bedakan istilah yang mirip dan berikan contoh penggunaannya.'],
+  ['Sejarah dan perkembangan','Uraikan perkembangan konsep, kebijakan, metode, atau kelembagaan apabila relevan dengan materi.'],
+  ['Landasan teori mendalam','Jelaskan teori, asumsi, hubungan sebab-akibat, bukti pendukung, dan batas penerapan teori.'],
+  ['Konsep dasar dan lanjutan','Bangun konsep dari tingkat dasar ke lanjutan, termasuk hubungan antarkonsep dan penerapannya.'],
+  ['Prinsip-prinsip utama','Jelaskan setiap prinsip, alasan ilmiah/administratif, kondisi penerapan, dan konsekuensi bila dilanggar.'],
+  ['Klasifikasi dan karakteristik','Uraikan jenis, kategori, ciri pembeda, contoh, dan cara menentukan kategori yang tepat.'],
+  ['Unsur, komponen, dan fungsi','Jelaskan komponen, peran, fungsi, keterkaitan, masukan-keluaran, dan titik kendali setiap komponen.'],
+  ['Proses, mekanisme, dan tahapan','Jabarkan urutan proses dari persiapan sampai tindak lanjut beserta alasan dan keluaran tiap tahap.'],
+  ['Dasar hukum yang relevan','Cantumkan nomor, tahun, judul resmi, pasal/ayat relevan, status berlaku, perubahan/pencabutan, dan sumber resmi.'],
+  ['Makna dan penerapan ketentuan hukum','Pisahkan bunyi norma, penjelasan resmi, interpretasi pembelajaran, dan contoh penerapan; jangan mengarang kutipan.'],
+  ['Contoh penerapan pekerjaan','Berikan contoh yang realistis sesuai tugas jabatan, konteks lokasi, pihak terkait, data, dan hasil yang diharapkan.'],
+  ['Prosedur teknis lapangan','Uraikan SOP/tahapan teknis, kewenangan, prasyarat, dokumentasi, koordinasi, serta kondisi eskalasi.'],
+  ['Peralatan, metode, dan teknik','Jelaskan fungsi alat, pemilihan metode, cara penggunaan, pemeriksaan mutu/kalibrasi bila relevan, dan keselamatan.'],
+  ['Permasalahan yang sering terjadi','Identifikasi masalah umum, indikator awal, lokasi/tahap kemunculan, dan pihak yang terdampak.'],
+  ['Faktor penyebab dan dampak','Analisis akar penyebab, faktor pemicu, dampak ekologis/sosial/administratif/hukum, dan risiko lanjutan.'],
+  ['Pencegahan dan penyelesaian','Jabarkan mitigasi, tindakan korektif, alternatif solusi, koordinasi, pemulihan, dan pemantauan tindak lanjut.'],
+  ['Studi kasus dan analisis solusi','Sajikan skenario berbasis fakta, identifikasi masalah, data yang dibutuhkan, batas kewenangan, opsi tindakan, dan alasan solusi.'],
+  ['Kesalahan pemahaman peserta','Terangkan miskonsepsi/jebakan umum, mengapa keliru, akibatnya, serta cara menghindari kesalahan.'],
+  ['Hubungan dengan kompetensi jabatan','Petakan pengetahuan, keterampilan, sikap kerja, indikator kinerja, dan batas tanggung jawab jabatan.'],
+  ['Kesimpulan dan rangkuman','Sajikan sintesis konsep, prosedur, dasar hukum, dan keputusan penting setelah pembahasan lengkap.'],
+  ['Glosarium istilah penting','Berikan daftar istilah dan definisi yang konsisten, termasuk singkatan dan padanan teknis.'],
+  ['Penguatan ujian dan evaluasi HOTS','Sediakan minimal 20 soal orisinal per bab: opsi A–E, tingkat bertahap, kunci, pembahasan benar/salah setiap opsi, kompetensi, dan referensi.']
  ];
- const storageKey='catcpns_deep_framework_v1';
- let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){}
- document.querySelectorAll('#kehutanan details.lesson').forEach((lesson,index)=>{
-   if(lesson.querySelector('.deep-framework'))return;
-   const title=(lesson.querySelector('summary')?.textContent||('Bab '+(index+1))).trim();
-   const id='lesson_'+index+'_'+title.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,35);
-   const wrap=document.createElement('div');wrap.className='deep-framework';
-   const items=names.map((item,i)=>`<details><summary>${i+1}. ${item[0]}</summary><p>${item[1]}</p><p class="small muted">Status isi: kerangka standar. Isi substantif bab harus disusun dan diverifikasi sebelum dinyatakan lengkap.</p></details>`).join('');
-   wrap.innerHTML=`<h3>Standar wajib pembelajaran mendalam — ${escapeHtmlFramework(title)}</h3>
-   <p class="small muted">Kerangka 16 bagian berlaku untuk setiap bab SKB. Checklist ini membantu memantau penyusunan materi; kerangka bukan pengganti isi teori, prosedur, sumber hukum, atau 20 soal lengkap.</p>
-   <div class="framework-grid">${items}</div>
-   <div class="done-line"><label><input type="checkbox" class="framework-complete" ${saved[id]?'checked':''}> Tandai bab ini selesai setelah seluruh isi benar-benar tersedia dan diverifikasi.</label></div>`;
-   lesson.appendChild(wrap);
-   wrap.querySelector('.framework-complete').addEventListener('change',e=>{
-     saved[id]=e.target.checked;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch(err){}
-   });
- });
- function escapeHtmlFramework(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ const storageKey='catcpns_curriculum_quality_v2';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){saved={}}
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const targets=[
+  ['#kehutanan details.lesson','SKB umum'],['#materi details.lesson','SKD umum'],
+  ['#twk .grid > .card','TWK'],['#tiu .grid > .card','TIU'],['#tkp .grid > .card','TKP'],
+  ['#polhut .grid > .card','Polisi Kehutanan Pemula'],['#peh .grid > .card','Pengendali Ekosistem Hutan Pemula'],['#penyuluh .grid > .card','Penyuluh Kehutanan Pemula']
+ ];
+ let serial=0;
+ targets.forEach(([selector,group])=>document.querySelectorAll(selector).forEach((chapter)=>{
+   if(chapter.querySelector('.curriculum-standard'))return;
+   const heading=chapter.querySelector('summary,h3,h4')?.textContent?.trim()||`${group} — Bab ${++serial}`;
+   const key=(group+'_'+heading).toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,100);
+   const state=saved[key]||{};
+   const panel=document.createElement('section');panel.className='curriculum-standard';
+   panel.innerHTML=`<details class="curriculum-shell"><summary>Standar kelengkapan materi: 24 unsur <span class="curriculum-count">${criteria.filter((_,i)=>state[i]).length}/24</span></summary>
+   <p class="small muted">Checklist kendali mutu untuk ${esc(group)}. Centang unsur hanya setelah uraian substantif, sumber, dan evaluasinya benar-benar tersedia. Checklist ini tidak menggantikan isi modul.</p>
+   <div class="curriculum-progress"><progress max="24" value="${criteria.filter((_,i)=>state[i]).length}"></progress><span class="small curriculum-percent">${Math.round(criteria.filter((_,i)=>state[i]).length/24*100)}%</span></div>
+   <div class="curriculum-grid">${criteria.map((c,i)=>`<details class="curriculum-item"><summary>${i+1}. ${esc(c[0])}</summary><p>${esc(c[1])}</p><label class="curriculum-check"><input type="checkbox" data-criterion="${i}" ${state[i]?'checked':''}> Sudah tersedia dan diperiksa</label></details>`).join('')}</div>
+   <p class="small curriculum-warning">Bab belum boleh dinyatakan tuntas hanya karena checklist tercentang. Untuk unsur soal, pastikan sedikitnya 20 soal unik dengan pembahasan setiap opsi A–E dan rujukan yang dapat ditelusuri.</p></details>`;
+   chapter.appendChild(panel);
+   const shell=panel.querySelector('.curriculum-shell');
+   panel.querySelectorAll('[data-criterion]').forEach(input=>input.addEventListener('change',()=>{
+     const i=Number(input.dataset.criterion);saved[key]=saved[key]||{};saved[key][i]=input.checked;
+     try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch(e){}
+     const count=criteria.filter((_,n)=>!!saved[key]?.[n]).length;
+     panel.querySelector('.curriculum-count').textContent=`${count}/24`;
+     panel.querySelector('progress').value=count;
+     panel.querySelector('.curriculum-percent').textContent=Math.round(count/24*100)+'%';
+   }));
+ }));
 })();
 </script>
 
