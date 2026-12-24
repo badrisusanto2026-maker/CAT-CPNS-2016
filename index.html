@@ -287,6 +287,24 @@ th{background:#edf4ee;color:var(--forest-800)}footer{background:var(--forest-950
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 
+
+<style id="library-styles">
+.library-heading{margin:28px 0 12px;padding-left:13px;border-left:4px solid #c99a3b}
+.library-heading .eyebrow{font-size:10px;font-weight:900;letter-spacing:.13em;color:#96722c}
+.library-heading h3{margin:3px 0 0;font-size:21px}
+.library-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:stretch}
+.library-card{display:flex;flex-direction:column;gap:6px;margin:0;min-height:220px}
+.library-card h3{margin:4px 0;font-size:17px}
+.library-card p{font-size:13px;line-height:1.7;margin:0 0 8px}
+.library-card a{margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:#185b39;font-size:13px;font-weight:800;text-decoration:none;border-top:1px solid #e4ece5;padding-top:11px}
+.library-card a:hover{text-decoration:underline;color:#a07826}
+.library-type{font-size:9px;letter-spacing:.12em;font-weight:900;color:#8a6a2b}
+.table-scroll{overflow-x:auto}
+#perpustakaan table{min-width:620px}
+#perpustakaan td{font-size:13px;vertical-align:top}
+@media(max-width:600px){.library-grid{grid-template-columns:1fr}.library-card{min-height:0}}
+</style>
+
 </head>
 <body>
 <header class="app-header"><div class="wrap header-inner"><div class="brand-lockup"><div class="brand-mark">🌿</div><div><div class="brand-name">RUANG BELAJAR ASN <span>CAT CPNS 2026</span></div><div class="brand-subtitle">Platform pembelajaran seleksi ASN • Bidang kehutanan</div></div></div><div class="header-note"><span class="live-dot"></span> Pusat belajar mandiri</div></div></header>
@@ -302,7 +320,7 @@ th{background:#edf4ee;color:var(--forest-800)}footer{background:var(--forest-950
 <button data-id="polhut">Polhut</button>
 <button data-id="peh">PEH</button>
 <button data-id="penyuluh">Penyuluh</button>
-<button data-id="hasil">Hasil</button><button data-id="evaluasi">Evaluasi</button><button data-id="aturan">Regulasi</button></nav>
+<button data-id="hasil">Hasil</button><button data-id="evaluasi">Evaluasi</button><button data-id="aturan">Regulasi</button><button data-id="perpustakaan">Perpustakaan</button></nav>
 <main>
 <section id="home" class="page active">
 <div class="card home-hero"><div class="hero-copy"><span class="pill">PERSIAPAN SELEKSI ASN 2026</span><h2>Bangun kompetensi. Kuasai materi. Siap menghadapi seleksi.</h2>
@@ -547,6 +565,66 @@ th{background:#edf4ee;color:var(--forest-800)}footer{background:var(--forest-950
 </div>
 </section>
 </main>
+
+<section id="perpustakaan" class="page">
+  <div class="book-cover">
+    <span class="book-kicker">RUANG BELAJAR ASN • PUSAT SUMBER BELAJAR</span>
+    <h2>Perpustakaan Digital Kehutanan &amp; ASN</h2>
+    <p>Kumpulan buku ajar, modul teknis, pedoman lapangan, literatur akademik, dan peraturan resmi untuk memperdalam materi SKD serta SKB Kehutanan.</p>
+    <div class="book-meta">SUMBER RESMI • BUKU AJAR • MODUL LAPANGAN • LITERATUR ILMIAH</div>
+  </div>
+
+  <div class="card">
+    <h3>Bagaimana sumber digunakan dalam materi?</h3>
+    <p>Materi pembelajaran di website ini disusun ulang dengan bahasa pengajaran: konsep dijelaskan, istilah teknis diterangkan, prosedur diuraikan, contoh kasus dianalisis, lalu diuji dengan soal orisinal. Tautan di bawah membawa peserta ke dokumen atau repositori penerbit/pemilik sumber agar dapat membaca naskah aslinya.</p>
+    <div class="warn"><b>Penting:</b> Peraturan menjadi rujukan normatif utama. Buku ajar, modul FAO, dan karya akademik dipakai untuk memperdalam teori dan metode, bukan menggantikan ketentuan hukum Indonesia. Beberapa aturan jabatan fungsional tahun 2019–2020 telah dicabut sebagian oleh PermenPANRB Nomor 1 Tahun 2023; karena itu, baca ketentuan yang masih berlaku bersama aturan pelaksana terbaru dan pengumuman formasi.</div>
+  </div>
+
+  <div class="library-heading"><span class="eyebrow">01 • LANDASAN ASN &amp; SKD</span><h3>Konstitusi, kebangsaan, dan manajemen ASN</h3></div>
+  <div class="grid library-grid">
+    <article class="card library-card"><span class="library-type">UNDANG-UNDANG • SUMBER RESMI</span><h3>UU Nomor 20 Tahun 2023 tentang ASN</h3><p>Landasan fungsi ASN, nilai dasar, manajemen ASN, sistem merit, serta peran aparatur dalam pelayanan publik dan penyelenggaraan pemerintahan.</p><a href="https://peraturan.bpk.go.id/details/269470/uu-no-20-tahun-2023" target="_blank" rel="noopener">Buka naskah dan metadata resmi ↗</a></article>
+    <article class="card library-card"><span class="library-type">UNDANG-UNDANG • SUMBER RESMI</span><h3>UU Nomor 12 Tahun 2011 beserta perubahannya</h3><p>Bahan belajar untuk memahami hierarki peraturan, asas pembentukan peraturan, kejelasan rumusan, dan teknik membaca dasar hukum.</p><a href="https://peraturan.bpk.go.id/Details/39188/uu-no-12-tahun-2011" target="_blank" rel="noopener">Buka naskah dan status perubahan ↗</a></article>
+    <article class="card library-card"><span class="library-type">PORTAL RESMI • CAT BKN</span><h3>Portal CAT Badan Kepegawaian Negara</h3><p>Rujukan pengenalan sistem Computer Assisted Test, tata tertib, dan informasi layanan CAT. Ketentuan seleksi CPNS harus tetap mengikuti pengumuman resmi tahun berjalan.</p><a href="https://cat.bkn.go.id/" target="_blank" rel="noopener">Buka portal CAT BKN ↗</a></article>
+  </div>
+
+  <div class="library-heading"><span class="eyebrow">02 • DASAR HUKUM KEHUTANAN</span><h3>Peraturan inti dan status perubahan</h3></div>
+  <div class="grid library-grid">
+    <article class="card library-card"><span class="library-type">UNDANG-UNDANG • SUMBER RESMI</span><h3>UU Nomor 41 Tahun 1999 tentang Kehutanan</h3><p>Dasar pengurusan hutan, status dan fungsi hutan, pengelolaan, rehabilitasi, perlindungan hutan, dan konservasi. Naskah harus dibaca bersama perubahan, terutama UU Nomor 6 Tahun 2023.</p><a href="https://peraturan.bpk.go.id/Details/45373/uu-no-41-tahun-1999" target="_blank" rel="noopener">Buka UU Kehutanan dan riwayat perubahan ↗</a></article>
+    <article class="card library-card"><span class="library-type">PERATURAN PEMERINTAH • SUMBER RESMI</span><h3>PP Nomor 23 Tahun 2021 tentang Penyelenggaraan Kehutanan</h3><p>Rujukan utama untuk perencanaan kehutanan, perubahan peruntukan/fungsi kawasan, penggunaan kawasan, pemanfaatan hutan, perhutanan sosial, perlindungan, pengawasan, dan sanksi administratif.</p><a href="https://peraturan.bpk.go.id/Details/161853/pp-no-23-tahun-2021" target="_blank" rel="noopener">Buka PP 23/2021 dan daftar perubahannya ↗</a></article>
+    <article class="card library-card"><span class="library-type">PERATURAN PEMERINTAH • PEMBARUAN 2026</span><h3>PP Nomor 8 Tahun 2026</h3><p>Perubahan PP 23/2021 yang menambahkan Pasal 293A terkait penyesuaian penyelenggaraan kehutanan di Kawasan Perdagangan Bebas dan Pelabuhan Bebas Batam. Jangan menganggap perubahan ini otomatis mengubah seluruh ketentuan kehutanan nasional.</p><a href="https://peraturan.bpk.go.id/Details/347927/pp-no-8-tahun-2026" target="_blank" rel="noopener">Buka PP 8/2026 dan naskah PDF ↗</a></article>
+  </div>
+
+  <div class="library-heading"><span class="eyebrow">03 • BUKU AJAR &amp; PEDOMAN SKB</span><h3>Referensi berdasarkan jabatan</h3></div>
+  <div class="grid library-grid">
+    <article class="card library-card"><span class="library-type">POLISI KEHUTANAN • JABATAN FUNGSIONAL</span><h3>PermenPANRB Nomor 21 Tahun 2019</h3><p>Rujukan mengenai kedudukan, tanggung jawab, tugas jabatan, dan ruang lingkup Polisi Kehutanan. Peraturan ini dicabut sebagian oleh PermenPANRB Nomor 1 Tahun 2023; gunakan hanya ketentuan yang masih berlaku.</p><a href="https://peraturan.bpk.go.id/Details/143778/permen-pan-rb-no-21-tahun-2019" target="_blank" rel="noopener">Buka dokumen resmi Polhut ↗</a></article>
+    <article class="card library-card"><span class="library-type">PENGENDALI EKOSISTEM HUTAN • JABATAN FUNGSIONAL</span><h3>PermenPANRB Nomor 74 Tahun 2020</h3><p>Rujukan tugas jabatan, unsur kegiatan, hasil kerja, kompetensi, dan jenjang PEH. Baca bersama PermenPANRB Nomor 1 Tahun 2023 dan standar teknis yang masih relevan.</p><a href="https://peraturan.bpk.go.id/Details/170626/permen-pan-rb-no-74-tahun-2020" target="_blank" rel="noopener">Buka dokumen resmi PEH ↗</a></article>
+    <article class="card library-card"><span class="library-type">PENYULUH KEHUTANAN • JABATAN FUNGSIONAL</span><h3>PermenPANRB Nomor 73 Tahun 2020</h3><p>Rujukan tugas, unsur kegiatan, hasil kerja, dan kompetensi Penyuluh Kehutanan. Periksa bagian yang telah dicabut sebagian dan ketentuan pelaksanaan setelah 2023.</p><a href="https://peraturan.bpk.go.id/Details/170624/permen-pan-rb-no-73-tahun-2020" target="_blank" rel="noopener">Buka dokumen resmi Penyuluh ↗</a></article>
+    <article class="card library-card"><span class="library-type">PETUNJUK TEKNIS • PENYULUH KEHUTANAN</span><h3>Permen LHK Nomor 4 Tahun 2022</h3><p>Petunjuk pelaksanaan dan petunjuk teknis jabatan fungsional Penyuluh Kehutanan; berguna untuk memahami kegiatan teknis dan pelaksanaan tugas.</p><a href="https://peraturan.bpk.go.id/Details/210851/permen-lhk-no-4-tahun-2022" target="_blank" rel="noopener">Buka dokumen dan metadata ↗</a></article>
+    <article class="card library-card"><span class="library-type">STANDAR KOMPETENSI • PEH</span><h3>Permen LHK P.67 Tahun 2016</h3><p>Dokumen standar dan uji kompetensi PEH yang memuat pemetaan kompetensi teknis, inventarisasi flora/fauna, inventarisasi terestris, dan fungsi dasar pengendalian ekosistem. Periksa kesesuaian ketentuan teknisnya dengan aturan terbaru.</p><a href="https://jdih.menlhk.go.id/kiosk/files/P.67%20%282%29.pdf" target="_blank" rel="noopener">Buka dokumen standar kompetensi ↗</a></article>
+  </div>
+
+  <div class="library-heading"><span class="eyebrow">04 • BUKU TEKNIS &amp; LITERATUR AKADEMIK</span><h3>Pengayaan ilmu kehutanan dan metode lapangan</h3></div>
+  <div class="grid library-grid">
+    <article class="card library-card"><span class="library-type">BUKU AJAR • IPB UNIVERSITY</span><h3>Ekologi Satwaliar</h3><p>Buku ajar Departemen Konservasi Sumberdaya Hutan dan Ekowisata IPB. Materi membahas hubungan satwa dengan lingkungan, populasi, habitat, dan dasar untuk inventarisasi serta pengelolaan satwaliar.</p><a href="https://repository.ipb.ac.id/handle/123456789/115138" target="_blank" rel="noopener">Baca metadata dan akses buku ↗</a></article>
+    <article class="card library-card"><span class="library-type">MANUAL TEKNIS • FAO</span><h3>Manual for Integrated Field Data Collection</h3><p>Pedoman pengumpulan data lapangan untuk inventarisasi dan pemantauan sumber daya hutan serta penggunaan lahan. Berguna sebagai pengayaan desain pengumpulan data dan kendali mutu lapangan.</p><a href="https://www.fao.org/sustainable-forest-management/toolbox/tools/tool-detail/en/c/218050/" target="_blank" rel="noopener">Buka manual FAO ↗</a></article>
+    <article class="card library-card"><span class="library-type">MANUAL INVENTARISASI • FAO</span><h3>Manual of Forest Inventory</h3><p>Referensi alat dan pendekatan inventarisasi hutan tropis, termasuk perencanaan inventarisasi dan pemilihan alat. Manual ini perlu disesuaikan dengan tujuan inventarisasi dan standar Indonesia.</p><a href="https://www.fao.org/sustainable-forest-management/toolbox/tools/tool-detail/en/c/218051/" target="_blank" rel="noopener">Buka manual inventarisasi FAO ↗</a></article>
+    <article class="card library-card"><span class="library-type">FIELD MANUAL • FAO</span><h3>National Forest Inventory – Field Manual Template</h3><p>Contoh struktur desain sampling, pengaturan plot, klasifikasi tutupan/tipe hutan, persiapan lapangan, dan pengumpulan data. Gunakan sebagai bahan pembanding, bukan SOP nasional.</p><a href="https://www.fao.org/4/ae578e/AE578E00.htm" target="_blank" rel="noopener">Baca field manual FAO ↗</a></article>
+    <article class="card library-card"><span class="library-type">BUKU PANDUAN PARTISIPATIF • FAO/IUCN</span><h3>Participatory Techniques for Community Forestry</h3><p>Manual teknik partisipatif untuk pengelolaan hutan berbasis masyarakat, fasilitasi kelompok, perencanaan kolaboratif, dan pembibitan masyarakat.</p><a href="https://www.fao.org/sustainable-forest-management/toolbox/tools/tool-detail/en/c/383449/" target="_blank" rel="noopener">Buka panduan partisipatif ↗</a></article>
+    <article class="card library-card"><span class="library-type">REPOSITORI AKADEMIK • IPB</span><h3>Model Penduga Potensi dan Struktur Tegakan Hutan Hujan Tropis</h3><p>Karya akademik tentang inventarisasi hutan terestris dan penginderaan jauh, berguna untuk pengayaan pemetaan, interpretasi citra, dan estimasi potensi tegakan.</p><a href="https://repository.ipb.ac.id/handle/123456789/5809" target="_blank" rel="noopener">Buka repositori IPB ↗</a></article>
+  </div>
+
+  <div class="card">
+    <h3>Peta pemanfaatan sumber menurut modul</h3>
+    <div class="table-scroll"><table><thead><tr><th>Modul</th><th>Sumber utama</th><th>Pengayaan</th></tr></thead><tbody>
+    <tr><td>TWK, integritas, ASN</td><td>UUD 1945, UU 20/2023, UU 12/2011</td><td>Portal CAT BKN dan putusan/penjelasan resmi</td></tr>
+    <tr><td>Polhut Pemula</td><td>UU 41/1999 jo. UU 6/2023, PP 23/2021, aturan jabatan Polhut</td><td>Pedoman perlindungan hutan, SOP instansi, studi kasus patroli</td></tr>
+    <tr><td>PEH Pemula</td><td>PP 23/2021, aturan jabatan PEH, standar kompetensi PEH</td><td>Manual inventarisasi FAO, buku ekologi, penelitian IPB</td></tr>
+    <tr><td>Penyuluh Pemula</td><td>Aturan jabatan Penyuluh dan Permen LHK 4/2022</td><td>Manual partisipatif FAO/IUCN dan studi pemberdayaan masyarakat</td></tr>
+    </tbody></table></div>
+    <p class="small muted">Ketersediaan unduhan mengikuti kebijakan repositori/penerbit. Gunakan dokumen sesuai lisensi dan ketentuan hak cipta; website ini menyajikan uraian orisinal dan tautan ke sumber, bukan menyalin buku berhak cipta secara utuh.</p>
+  </div>
+</section>
+
 <footer>CAT CPNS 2026 • Media belajar mandiri • Tidak berafiliasi dengan BKN atau Kementerian PANRB</footer>
 
 <script>
