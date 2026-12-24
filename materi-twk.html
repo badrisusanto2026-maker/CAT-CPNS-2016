@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi TWK - CAT CPNS 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6f2;color:#243329;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#14532d;color:white;padding:28px 18px}
+main{max-width:900px;margin:auto;padding:18px}
+.card{background:white;padding:22px;margin:16px 0;border-radius:12px}
+h1,h2,h3{line-height:1.3}
+h2{color:#166534}
+button{background:#166534;color:white;border:0;padding:12px 16px;border-radius:8px;cursor:pointer}
+a{color:#166534}
+.lesson{border:1px solid #dce7dd;border-radius:10px;margin:12px 0;overflow:hidden}
+.lesson button{width:100%;text-align:left;border-radius:0;background:#e8f3e9;color:#14532d;font-weight:bold}
+.content{display:none;padding:18px}
+.question{padding:14px;background:#f4f8f4;border-radius:8px;margin:12px 0}
+small{color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>CAT CPNS 2026</h1>
+<p>Modul Pembelajaran Tes Wawasan Kebangsaan (TWK)</p>
+</header>
+<main>
+<div class="card">
+<h2>Panduan Belajar TWK</h2>
+<p>Pelajari teori setiap bab, pahami penerapannya, kemudian kerjakan latihan soal. Jawaban dan pembahasan tersedia setelah kamu memilih jawaban.</p>
+<p><b>Materi:</b> Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, nasionalisme, bela negara, dan integritas.</p>
+<a href="index.html">← Kembali ke Beranda</a>
+</div>
+
+<div class="card">
+<h2>Daftar Bab TWK</h2>
+
+<div class="lesson">
+<button onclick="toggle(1)">Bab 1 — Pancasila</button>
+<div class="content" id="bab1">
+<h3>A. Pengertian dan kedudukan Pancasila</h3>
+<p>Pancasila merupakan dasar negara Republik Indonesia dan menjadi pedoman fundamental dalam kehidupan berbangsa dan bernegara.</p>
+<h3>B. Lima sila Pancasila</h3>
+<ol>
+<li>Ketuhanan Yang Maha Esa.</li>
+<li>Kemanusiaan yang Adil dan Beradab.</li>
+<li>Persatuan Indonesia.</li>
+<li>Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan.</li>
+<li>Keadilan Sosial bagi Seluruh Rakyat Indonesia.</li>
+</ol>
+<h3>C. Contoh penerapan</h3>
+<ul>
+<li>Sila pertama: menghormati kebebasan beragama.</li>
+<li>Sila kedua: memperlakukan setiap orang secara manusiawi.</li>
+<li>Sila ketiga: menjaga persatuan dan tidak memecah belah.</li>
+<li>Sila keempat: mengutamakan musyawarah.</li>
+<li>Sila kelima: bersikap adil dan tidak diskriminatif.</li>
+</ul>
+<h3>D. Poin penting</h3>
+<p>Pahami hubungan antarsila, nilai dasar, nilai instrumental, dan nilai praksis. Pancasila merupakan satu kesatuan yang tidak dapat dipisahkan.</p>
+<div class="question">
+<b>Latihan 1</b>
+<p>Dalam rapat organisasi, seluruh anggota diberikan kesempatan menyampaikan pendapat sebelum keputusan diambil. Perilaku tersebut paling erat mencerminkan sila ...</p>
+<label><input type="radio" name="q1" value="A"> A. Pertama</label><br>
+<label><input type="radio" name="q1" value="B"> B. Kedua</label><br>
+<label><input type="radio" name="q1" value="C"> C. Ketiga</label><br>
+<label><input type="radio" name="q1" value="D"> D. Keempat</label><br>
+<label><input type="radio" name="q1" value="E"> E. Kelima</label><br><br>
+<button onclick="check('q1','D','Benar. Musyawarah dan pemberian kesempatan menyampaikan pendapat mencerminkan sila keempat.')">Periksa jawaban</button>
+<p id="result1"></p>
+</div>
+</div>
+</div>
+
+<div class="lesson">
+<button onclick="toggle(2)">Bab 2 — UUD Negara Republik Indonesia Tahun 1945</button>
+<div class="content" id="bab2">
+<h3>A. Pengertian</h3>
+<p>UUD Negara Republik Indonesia Tahun 1945 merupakan hukum dasar tertulis negara Indonesia.</p>
+<h3>B. Bagian penting</h3>
+<ul>
+<li>Pembukaan UUD 1945.</li>
+<li>Pasal-pasal UUD 1945.</li>
+<li>Aturan Peralihan.</li>
+<li>Aturan Tambahan.</li>
+</ul>
+<h3>C. Pokok pembelajaran</h3>
+<p>Pelajari tujuan negara dalam Pembukaan, bentuk negara, kedaulatan, lembaga negara, hak dan kewajiban warga negara, serta hubungan antarlembaga negara.</p>
+<div class="question">
+<b>Latihan 2</b>
+<p>Tujuan negara Indonesia tercantum dalam ...</p>
+<label><input type="radio" name="q2" value="A"> A. Pembukaan UUD 1945 alinea keempat</label><br>
+<label><input type="radio" name="q2" value="B"> B. Pasal 1 saja</label><br>
+<label><input type="radio" name="q2" value="C"> C. Aturan Peralihan</label><br>
+<label><input type="radio" name="q2" value="D"> D. Penjelasan umum</label><br>
+<label><input type="radio" name="q2" value="E"> E. Aturan Tambahan</label><br><br>
+<button onclick="check('q2','A','Benar. Tujuan negara tercantum dalam Pembukaan UUD 1945 alinea keempat.')">Periksa jawaban</button>
+<p id="result2"></p>
+</div>
+</div>
+</div>
+
+<div class="lesson">
+<button onclick="toggle(3)">Bab 3 — Negara Kesatuan Republik Indonesia</button>
+<div class="content" id="bab3">
+<h3>A. Pengertian NKRI</h3>
+<p>Indonesia adalah negara kesatuan yang berbentuk republik. Ketentuan ini tercantum dalam Pasal 1 ayat (1) UUD 1945.</p>
+<h3>B. Materi penting</h3>
+<ul>
+<li>Persatuan dan kesatuan bangsa.</li>
+<li>Kedaulatan negara.</li>
+<li>Keutuhan wilayah Indonesia.</li>
+<li>Ancaman terhadap persatuan nasional.</li>
+<li>Peran warga negara menjaga keutuhan NKRI.</li>
+</ul>
+<h3>C. Contoh penerapan</h3>
+<p>Menjaga kerukunan, menaati hukum, menghormati perbedaan, dan mengutamakan kepentingan bangsa.</p>
+</div>
+</div>
+
+<div class="lesson">
+<button onclick="toggle(4)">Bab 4 — Bhinneka Tunggal Ika</button>
+<div class="content" id="bab4">
+<h3>A. Makna</h3>
+<p>Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu. Semboyan ini menegaskan persatuan dalam keberagaman.</p>
+<h3>B. Materi penting</h3>
+<ul>
+<li>Keberagaman suku, agama, ras, budaya, dan bahasa.</li>
+<li>Toleransi dan saling menghormati.</li>
+<li>Mencegah diskriminasi.</li>
+<li>Menjaga persatuan dalam perbedaan.</li>
+</ul>
+<h3>C. Contoh penerapan</h3>
+<p>Menghargai adat daerah lain dan bekerja sama tanpa membedakan latar belakang.</p>
+</div>
+</div>
+
+<div class="lesson">
+<button onclick="toggle(5)">Bab 5 — Nasionalisme dan Bela Negara</button>
+<div class="content" id="bab5">
+<h3>A. Nasionalisme</h3>
+<p>Nasionalisme adalah sikap mencintai bangsa dan negara serta mengutamakan kepentingan nasional dengan tetap menghormati bangsa lain.</p>
+<h3>B. Bela negara</h3>
+<p>Bela negara merupakan sikap dan perilaku warga negara yang dijiwai kecintaan kepada NKRI berdasarkan Pancasila dan UUD 1945.</p>
+<h3>C. Nilai dasar bela negara</h3>
+<ul>
+<li>Cinta tanah air.</li>
+<li>Sadar berbangsa dan bernegara.</li>
+<li>Setia kepada Pancasila sebagai ideologi negara.</li>
+<li>Rela berkorban untuk bangsa dan negara.</li>
+<li>Memiliki kemampuan awal bela negara.</li>
+</ul>
+</div>
+</div>
+
+<div class="lesson">
+<button onclick="toggle(6)">Bab 6 — Integritas dan Identitas Nasional</button>
+<div class="content" id="bab6">
+<h3>A. Integritas</h3>
+<p>Integritas adalah keselarasan antara nilai, perkataan, dan tindakan yang berlandaskan kejujuran serta tanggung jawab.</p>
+<h3>B. Contoh perilaku berintegritas</h3>
+<ul>
+<li>Tidak menerima suap atau gratifikasi yang dilarang.</li>
+<li>Tidak menyalahgunakan jabatan.</li>
+<li>Melaksanakan tugas secara jujur.</li>
+<li>Bertanggung jawab atas keputusan.</li>
+<li>Mengutamakan kepentingan publik.</li>
+</ul>
+<h3>C. Identitas nasional</h3>
+<p>Identitas nasional merupakan ciri khas yang membedakan bangsa Indonesia, antara lain bahasa Indonesia, bendera Merah Putih, Garuda Pancasila, dan lagu Indonesia Raya.</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Sumber Belajar dan Acuan</h2>
+<ul>
+<li>Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.</li>
+<li>Pancasila sebagai dasar negara.</li>
+<li>Peraturan perundang-undangan terkait kewarganegaraan dan bela negara.</li>
+</ul>
+<p><small>Materi pengantar. Rujukan pasal dan peraturan rinci perlu diverifikasi sebelum dinyatakan sebagai acuan resmi kisi-kisi seleksi CPNS 2026.</small></p>
+<p><b>Versi materi:</b> 1.0</p>
+<p><b>Tanggal penyusunan:</b> 24 Desember 2026</p>
+</div>
+</main>
+<script>
+function toggle(n){
+const el=document.getElementById('bab'+n);
+el.style.display=el.style.display==='block'?'none':'block';
+}
+function check(name,answer,explanation){
+const selected=document.querySelector('input[name="'+name+'"]:checked');
+const result=document.getElementById('result'+name.slice(1));
+if(!selected){result.textContent='Pilih jawaban terlebih dahulu.';return;}
+result.textContent=selected.value===answer?explanation:'Belum tepat. Coba pelajari kembali materi bab ini.';
+}
+</script>
+</body>
+</html>
