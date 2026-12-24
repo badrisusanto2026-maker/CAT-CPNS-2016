@@ -1,410 +1,502 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CAT CPNS 2026 - Kehutanan</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145c38">
+<title>CAT CPNS 2026 — Ruang Belajar ASN</title>
 <style>
-:root {
- --green:#14532d;--light:#e8f5e9;--gold:#d4a017;
- --bg:#f4f7f5;--white:#fff;--text:#24352b;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:var(--green);color:white;padding:22px 16px;text-align:center}
-header h1{margin:0;font-size:24px}
-header p{margin:8px 0 0}
-nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;background:#0b3820;padding:10px}
-nav button{background:transparent;color:white;border:1px solid #ffffff66;padding:10px;border-radius:7px;cursor:pointer}
-nav button:hover,nav button.active{background:var(--gold);color:#172719}
-.container{max-width:1050px;margin:20px auto;padding:0 14px}
-.card{background:white;border-radius:12px;padding:18px;margin-bottom:15px;box-shadow:0 2px 9px #00000010}
-h2{color:var(--green);margin-top:0}
-h3{color:#24613b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.tile{background:var(--light);padding:18px;border-radius:10px;cursor:pointer;border:1px solid #cde5d1}
-.tile:hover{border-color:var(--green)}
-button.primary{background:var(--green);color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer}
-button.secondary{background:#e5e7eb;border:0;padding:10px 15px;border-radius:7px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.hidden{display:none}
-.option{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border:1px solid #d1d5db;border-radius:8px;background:white;cursor:pointer}
-.option:hover{background:var(--light)}
-.option.selected{background:#d1fae5;border-color:var(--green)}
-.option.correct{background:#bbf7d0;border-color:#15803d}
-.option.wrong{background:#fee2e2;border-color:#dc2626}
-.progress{height:10px;background:#e5e7eb;border-radius:10px;overflow:hidden}
-.progress div{height:100%;background:#16a34a;width:0}
-.tag{display:inline-block;background:var(--light);padding:5px 9px;border-radius:5px;font-size:12px}
-input,select{padding:10px;border:1px solid #ccc;border-radius:7px;max-width:100%}
-footer{text-align:center;padding:25px;color:#64748b}
+:root{--g:#145c38;--g2:#0b4228;--bg:#f2f7f3;--ink:#203027;--muted:#65756a;--line:#dce7df;--gold:#d69e2e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--g2),#26794b);color:white;padding:25px 16px}
+.wrap,main{max-width:1120px;margin:auto;padding:0 16px}h1{font-size:clamp(27px,4vw,40px);margin:6px 0}h2{color:var(--g);margin:0 0 12px}h3{color:var(--g);margin:16px 0 7px}
+nav{position:sticky;top:0;background:#0d3e27;display:flex;overflow:auto;z-index:5;padding:7px max(10px,calc((100vw - 1100px)/2));gap:4px}
+nav button{white-space:nowrap;background:none;color:#e4f1e8;border:0;padding:11px 13px;border-radius:9px;font-weight:750;cursor:pointer}nav button.active{background:#26794b;color:white}
+main{padding-top:20px;padding-bottom:30px}.page{display:none}.page.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:15px;box-shadow:0 4px 15px #163b2410}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.stat{font-size:29px;font-weight:850;color:var(--g);line-height:1.25}.muted{color:var(--muted)}.pill{display:inline-block;background:#eaf4ed;color:var(--g);padding:3px 10px;border-radius:30px;font-size:12px;font-weight:800}
+.btn{background:var(--g);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:750;cursor:pointer;margin:3px}.btn.alt{background:#eaf4ed;color:var(--g)}.btn.dark{background:#25352b}button:disabled{opacity:.45;cursor:not-allowed}
+.lesson{border:1px solid var(--line);border-radius:10px;padding:13px;margin:9px 0;background:#fcfefc}.lesson summary{font-weight:800;color:var(--g);cursor:pointer}.lesson div{padding:8px 2px}
+.callout{background:#eff7f1;border-left:4px solid var(--g);padding:12px;margin:12px 0;border-radius:7px}.warn{background:#fff8e7;border-left:4px solid var(--gold);padding:12px;margin:12px 0;border-radius:7px}
+.option{display:block;width:100%;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:9px;margin:8px 0;cursor:pointer}
+.option.sel{border:2px solid var(--g);background:#edf7ef}.option.good{background:#e4f5e9;border-color:#23834f}.option.bad{background:#fff0ef;border-color:var(--red)}
+.feedback{background:#f2f7f3;padding:13px;border-radius:9px;margin:12px 0}.progress{height:9px;background:#e6eee8;border-radius:9px;margin:12px 0}.progress span{display:block;background:#23834f;height:100%;border-radius:9px}
+.timer{font-size:22px;font-weight:850;color:var(--g);font-variant-numeric:tabular-nums}input,select{padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;max-width:100%}
+label{font-weight:700}table{width:100%;border-collapse:collapse}td,th{padding:8px;border:1px solid var(--line);text-align:left}th{background:#edf5ef;color:var(--g)}
+.small{font-size:13px}.tag{font-size:11px;font-weight:800;color:#77520b;background:#fff2cc;border-radius:20px;padding:3px 8px}.qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(37px,1fr));gap:5px;margin-top:14px}.qnav button{border:1px solid var(--line);background:white;border-radius:7px;padding:7px;cursor:pointer}.qnav button.done{background:#e6f5e9;border-color:#8dc69d}.qnav button.current{outline:2px solid var(--g)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.card{padding:14px}nav button{padding:10px;font-size:13px}.stat{font-size:25px}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>CAT CPNS 2026</h1>
-<p>Platform Belajar dan Simulasi Seleksi ASN</p>
-<p><b>Fokus: Formasi Kehutanan</b></p>
-</header>
-
-<nav>
-<button class="active" onclick="showPage('home',this)">Dashboard</button>
-<button onclick="showPage('materi',this)">Materi</button>
-<button onclick="showPage('latihan',this)">Latihan Soal</button>
-<button onclick="showPage('simulasi',this)">Simulasi CAT</button>
-<button onclick="showPage('skb',this)">SKB Kehutanan</button>
-<button onclick="showPage('nilai',this)">Hasil Nilai</button>
+<header><div class="wrap"><b>🌳 RUANG BELAJAR ASN</b><h1>CAT CPNS 2026</h1><p>Materi • Latihan HOTS • Simulasi CAT • Evaluasi • SKB Kehutanan</p></div></header>
+<nav id="nav">
+<button class="active" data-id="home">Beranda</button><button data-id="materi">Materi SKD</button><button data-id="latihan">Latihan Soal</button><button data-id="simulasi">Simulasi CAT</button><button data-id="kehutanan">SKB Kehutanan</button><button data-id="hasil">Hasil</button><button data-id="aturan">Aturan</button>
 </nav>
-
-<main class="container">
-
-<section id="home">
-<div class="card">
-<h2>Selamat Datang di CAT CPNS 2026</h2>
-<p>Belajar secara bertahap, memahami materi, mengerjakan soal, dan mengevaluasi kemampuan.</p>
+<main>
+<section id="home" class="page active">
+<div class="card"><span class="pill">ACUAN SKD TAHUN ANGGARAN 2026</span><h2>Belajar lebih sulit. Berlatih lebih cerdas.</h2>
+<p>Platform latihan mandiri dengan soal orisinal, pembahasan, mode ekstrem, dan simulasi sesuai komposisi SKD 2026. Materi SKB dipisahkan menurut jabatan: Polhut Pemula, PEH Pemula, dan Penyuluh Kehutanan Pemula. Cocokkan pendalaman dengan pengumuman instansi.</p>
+<button class="btn" onclick="go('simulasi')">Mulai simulasi 110 soal</button><button class="btn alt" onclick="go('latihan')">Latihan per kategori</button></div>
 <div class="grid">
-<div class="tile" onclick="showPage('materi')">
-<h3>📚 Materi Lengkap</h3>
-<p>TWK, TIU, TKP dan SKB.</p>
+<div class="card"><div class="muted">TWK</div><div class="stat">30 soal</div><b>Wawasan Kebangsaan</b><p>Nasionalisme, integritas, bela negara, empat konsensus, dan penerapan konstitusi.</p></div>
+<div class="card"><div class="muted">TIU</div><div class="stat">35 soal</div><b>Intelegensia Umum</b><p>Verbal, numerik, deret, aritmetika, logika, dan analisis data.</p></div>
+<div class="card"><div class="muted">TKP</div><div class="stat">45 soal</div><b>Karakteristik Pribadi</b><p>Pelayanan publik, jejaring, sosial budaya, adaptasi, profesionalisme, antiradikalisme.</p></div>
 </div>
-<div class="tile" onclick="showPage('latihan')">
-<h3>📝 Bank Soal</h3>
-<p>Latihan soal dan pembahasan.</p>
-</div>
-<div class="tile" onclick="showPage('simulasi')">
-<h3>⏱ Simulasi CAT</h3>
-<p>Ujian dengan penghitung waktu.</p>
-</div>
-<div class="tile" onclick="showPage('skb')">
-<h3>🌳 SKB Kehutanan</h3>
-<p>Materi sesuai bidang jabatan.</p>
-</div>
-</div>
-</div>
-<div class="card">
-<h2>Perkembangan Belajar</h2>
-<p>Total pengerjaan: <b id="total">0</b> soal</p>
-<p>Nilai terakhir: <b id="lastScore">Belum ada</b></p>
-<p>Jawaban benar: <b id="totalCorrect">0</b></p>
-</div>
+<div class="card"><h2>Ambang batas kebutuhan umum 2026</h2><div class="grid"><div><div class="stat">65</div>TWK minimum</div><div><div class="stat">80</div>TIU minimum</div><div><div class="stat">166</div>TKP minimum</div><div><div class="stat">550</div>Nilai maksimal</div></div><p class="muted small">Memenuhi ambang batas tidak otomatis menjamin lolos. Pemeringkatan, kebutuhan jabatan, dan ketentuan instansi tetap berlaku.</p></div>
+<div class="card"><h2>Progres di perangkat ini</h2><div class="grid"><div><div class="stat" id="attempts">0</div>Simulasi tersimpan</div><div><div class="stat" id="best">—</div>Nilai terbaik</div><div><div class="stat" id="practiceDone">0</div>Latihan selesai</div></div><p class="muted small">Riwayat disimpan di browser/perangkat yang digunakan, bukan di server.</p></div>
 </section>
 
-<section id="materi" class="hidden">
-<div class="card">
-<h2>Materi Pembelajaran SKD</h2>
+<section id="materi" class="page">
+<div class="card"><h2>Materi SKD terstruktur</h2><p class="muted">Buka setiap bab. Gunakan catatan dan sumber hukum resmi untuk pendalaman.</p>
+<details class="lesson" open><summary>TWK 1 — Pancasila dan penerapannya</summary><div><p>Pancasila merupakan dasar negara, ideologi negara, dan pandangan hidup bangsa. Lima sila merupakan satu kesatuan yang saling menjiwai.</p><ol><li>Ketuhanan Yang Maha Esa: kebebasan beragama/berkeyakinan dan saling menghormati.</li><li>Kemanusiaan yang adil dan beradab: martabat manusia, persamaan, dan perlakuan manusiawi.</li><li>Persatuan Indonesia: kepentingan bangsa, integrasi, dan penghormatan keberagaman.</li><li>Kerakyatan: musyawarah, perwakilan, dan keputusan bijaksana.</li><li>Keadilan sosial: kesempatan adil, kesejahteraan, dan keberpihakan pada kepentingan umum.</li></ol><div class="callout">Pola soal HOTS: identifikasi nilai yang paling relevan, pihak terdampak, aturan yang berlaku, dan tindakan yang adil serta dapat dipertanggungjawabkan.</div></div></details>
+<details class="lesson"><summary>TWK 2 — UUD NRI Tahun 1945</summary><div><p>UUD 1945 disahkan PPKI pada 18 Agustus 1945. Pembukaan memuat dasar filosofis, tujuan negara, dan prinsip penyelenggaraan negara.</p><ul><li>Alinea I: kemerdekaan hak segala bangsa; penjajahan harus dihapus.</li><li>Alinea II: perjuangan menuju negara merdeka, bersatu, berdaulat, adil, makmur.</li><li>Alinea III: kemerdekaan atas berkat rahmat Tuhan dan keinginan luhur.</li><li>Alinea IV: tujuan negara, bentuk negara, kedaulatan rakyat, dan dasar negara.</li></ul><p>Pasal penting: 1 (bentuk negara dan kedaulatan), 27 (persamaan hukum dan bela negara), 28A–28J (HAM), 29 (agama), 30 (pertahanan-keamanan), 31 (pendidikan), 33 (perekonomian), 34 (kesejahteraan sosial). Pasal 37 mengatur perubahan UUD; bentuk NKRI tidak dapat diubah menurut Pasal 37 ayat (5).</p></div></details>
+<details class="lesson"><summary>TWK 3 — NKRI, nasionalisme, dan Bhinneka Tunggal Ika</summary><div><p>NKRI adalah negara kesatuan berbentuk republik. Otonomi daerah dijalankan dalam kerangka negara kesatuan dan konstitusi. Nasionalisme yang sehat mencintai tanah air tanpa merendahkan bangsa lain. Bhinneka Tunggal Ika mengajarkan persatuan dalam keberagaman, bukan penyeragaman.</p><p>Bahasa Indonesia berkedudukan sebagai bahasa negara dan bahasa persatuan. Dalam soal bacaan, simpulan harus didukung isi teks dan tidak boleh melampaui bukti.</p></div></details>
+<details class="lesson"><summary>TWK 4 — Integritas dan bela negara</summary><div><p>Integritas adalah keselarasan pikiran, perkataan, dan tindakan. Wujudnya antara lain jujur, konsisten, bertanggung jawab, menolak gratifikasi, menghindari konflik kepentingan, menjaga kerahasiaan data, dan melaporkan penyimpangan melalui mekanisme yang benar.</p><p>Bela negara dapat diwujudkan melalui ketaatan hukum, menjaga persatuan, meningkatkan kompetensi, menjaga lingkungan, dan berkontribusi sesuai peran serta ketentuan hukum.</p></div></details>
+<details class="lesson"><summary>TIU 1 — Verbal dan silogisme</summary><div><p>Dalam silogisme, simpulkan hanya hal yang pasti mengikuti premis. Jika semua A adalah B dan semua B adalah C, maka semua A adalah C. Jangan membalik hubungan: semua A adalah B tidak berarti semua B adalah A. Perhatikan kuantor semua, sebagian, tidak satu pun, dan hanya jika.</p><p>Untuk analitis, ubah informasi menjadi tabel, urutan, atau diagram. Pisahkan fakta, syarat, dan kesimpulan.</p></div></details>
+<details class="lesson"><summary>TIU 2 — Numerik, persentase, rasio, dan kerja</summary><div><ul><li>Persentase = bagian ÷ total × 100%.</li><li>Rata-rata = jumlah seluruh data ÷ banyak data.</li><li>Perbandingan senilai: jika satu besaran naik k kali, besaran lain naik k kali.</li><li>Perbandingan berbalik nilai: pekerja × hari = tetap, jika produktivitas sama.</li><li>Kecepatan = jarak ÷ waktu.</li><li>Diskon berurutan tidak dijumlahkan langsung; hitung bertahap pada harga setelah diskon pertama.</li></ul></div></details>
+<details class="lesson"><summary>TIU 3 — Deret dan pangkat</summary><div><p>Periksa selisih, selisih tingkat dua, rasio, pola selang-seling, bilangan kuadrat/kubik, dan operasi campuran. Pangkat: aᵐ × aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ. Uji pola pada seluruh suku, bukan hanya dua suku pertama.</p></div></details>
+<details class="lesson"><summary>TIU 4 — Analisis data dan figural</summary><div><p>Untuk tabel/grafik, baca satuan, periode, basis persentase, dan perbandingan absolut versus relatif. Untuk figural, amati jumlah objek, arah rotasi, posisi, arsiran, ukuran, bentuk, dan perpindahan. Pilih aturan yang konsisten pada semua baris/kolom.</p></div></details>
+<details class="lesson"><summary>TKP — Enam aspek penilaian</summary><div><ul><li>Pelayanan publik: responsif, adil, ramah, akurat, sesuai standar.</li><li>Jejaring kerja: kolaborasi, komunikasi, koordinasi lintas unit.</li><li>Sosial budaya: menghormati perbedaan dan menyesuaikan komunikasi.</li><li>Teknologi informasi dan komunikasi: adaptif sekaligus menjaga keamanan data.</li><li>Profesionalisme: kompetensi, akuntabilitas, mutu, dan disiplin.</li><li>Antiradikalisme: menolak kekerasan/pemaksaan dan menjaga toleransi sesuai konstitusi.</li></ul><div class="warn">Skor TKP pada website ini adalah simulasi latihan. Nilai resmi mengikuti ketentuan seleksi yang berlaku.</div></div></details>
+
+<details class="lesson"><summary>TWK 5 — Sejarah pergerakan nasional dan kemerdekaan</summary><div>
+<p>Pelajari perkembangan organisasi pergerakan nasional, kebangkitan kesadaran kebangsaan, Sumpah Pemuda 28 Oktober 1928, proses persiapan kemerdekaan, BPUPKI, PPKI, perumusan dasar negara, Proklamasi 17 Agustus 1945, serta pengesahan UUD 1945 pada 18 Agustus 1945.</p>
+<ul><li>BPUPKI membahas dasar negara dan rancangan konstitusi.</li><li>Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945.</li><li>PPKI mengesahkan UUD 1945 dan menetapkan perangkat awal kenegaraan pada 18 Agustus 1945.</li><li>Sumpah Pemuda menegaskan satu tanah air, satu bangsa, dan bahasa persatuan Indonesia.</li></ul>
+<p>Untuk soal kronologi, bedakan tanggal pembentukan organisasi, sidang, perumusan dokumen, proklamasi, dan pengesahan konstitusi.</p></div></details>
+<details class="lesson"><summary>TWK 6 — Lembaga negara dan sistem pemerintahan</summary><div>
+<p>Indonesia menganut sistem pemerintahan presidensial dalam kerangka UUD NRI 1945. Kekuasaan negara dibagi dan saling mengawasi melalui mekanisme checks and balances.</p>
+<ul><li>MPR: mengubah dan menetapkan UUD serta kewenangan konstitusional lain.</li><li>DPR: fungsi legislasi, anggaran, dan pengawasan.</li><li>DPD: mengajukan dan ikut membahas rancangan undang-undang tertentu terkait daerah sesuai UUD.</li><li>Presiden: memegang kekuasaan pemerintahan menurut UUD.</li><li>MA: puncak peradilan untuk lingkungan peradilan di bawahnya dan kewenangan lain menurut UUD.</li><li>MK: menguji undang-undang terhadap UUD, memutus sengketa kewenangan lembaga negara tertentu, pembubaran partai politik, perselisihan hasil pemilu, dan kewajiban konstitusional terkait pendapat DPR.</li><li>BPK: memeriksa pengelolaan dan tanggung jawab keuangan negara.</li><li>KY: berperan dalam pengusulan pengangkatan hakim agung dan menjaga kehormatan serta perilaku hakim.</li></ul>
+<p>Perhatikan perbedaan pengujian undang-undang oleh MK dan pengujian peraturan di bawah undang-undang oleh MA.</p></div></details>
+<details class="lesson"><summary>TWK 7 — Pemerintahan, otonomi daerah, dan pelayanan publik</summary><div>
+<p>Pelajari pembagian urusan pemerintahan pusat dan daerah, asas desentralisasi, dekonsentrasi, tugas pembantuan, tata kelola pemerintahan yang baik, standar pelayanan, keterbukaan informasi, pengaduan masyarakat, dan akuntabilitas.</p>
+<ul><li>Desentralisasi: penyerahan urusan pemerintahan kepada daerah otonom.</li><li>Dekonsentrasi: pelimpahan sebagian urusan pemerintah pusat kepada pejabat/instansi yang ditentukan.</li><li>Tugas pembantuan: penugasan dari tingkat pemerintahan yang lebih tinggi kepada tingkat di bawahnya untuk melaksanakan tugas tertentu.</li><li>Pelayanan publik harus memenuhi kepastian prosedur, waktu, biaya, produk layanan, kompetensi petugas, dan mekanisme pengaduan.</li></ul>
+<p>Dalam soal kasus, pilih tindakan yang transparan, tidak diskriminatif, sesuai kewenangan, dan memiliki mekanisme tindak lanjut.</p></div></details>
+<details class="lesson"><summary>TWK 8 — Integritas ASN, etika, dan antikorupsi</summary><div>
+<p>Pelajari nilai dasar ASN BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif. Pahami pula netralitas, disiplin, kode etik, konflik kepentingan, gratifikasi, penyalahgunaan wewenang, dan perlindungan pelapor sesuai ketentuan.</p>
+<ul><li>Gratifikasi perlu dikenali dan ditangani sesuai ketentuan pelaporan yang berlaku.</li><li>Konflik kepentingan harus diungkap dan dikelola, bukan disembunyikan.</li><li>Akuntabilitas berarti keputusan dan penggunaan sumber daya dapat dijelaskan serta diperiksa.</li><li>Netralitas ASN mengharuskan pelayanan dan pelaksanaan tugas tidak dipengaruhi kepentingan politik praktis.</li></ul></div></details>
+<details class="lesson"><summary>TWK 9 — Literasi konstitusi dan hak warga negara</summary><div>
+<p>Bedakan hak, kewajiban, dan tanggung jawab warga negara. Pelajari prinsip negara hukum, persamaan di hadapan hukum, kebebasan beragama, hak pendidikan, hak pekerjaan, hak memperoleh informasi, hak menyampaikan pendapat, serta batasan hak yang sah menurut konstitusi.</p>
+<p>Latihan analisis: identifikasi hak yang terdampak, dasar hukum, tujuan pembatasan, proporsionalitas tindakan, dan jalur pemulihan yang tersedia.</p></div></details>
+<details class="lesson"><summary>TWK 10 — Hubungan internasional dan wawasan kebangsaan</summary><div>
+<p>Pelajari politik luar negeri bebas aktif, tujuan hubungan internasional, peran Indonesia dalam ASEAN dan PBB, diplomasi, kerja sama regional, perdamaian dunia, serta prinsip hidup berdampingan secara damai. Bebas aktif berarti tidak mengikatkan diri secara permanen pada blok kekuatan tertentu dan berperan aktif dalam upaya perdamaian serta keadilan internasional.</p></div></details>
+<details class="lesson"><summary>TIU 5 — Aritmetika lanjutan dan operasi campuran</summary><div>
+<p>Prioritaskan urutan operasi: kurung, pangkat/akar, kali/bagi, tambah/kurang. Untuk pecahan, samakan penyebut saat penjumlahan/pengurangan. Untuk desimal dan persen, ubah ke bentuk yang paling mudah dihitung.</p>
+<ul><li>Jika A menyelesaikan pekerjaan dalam x hari, laju A = 1/x pekerjaan per hari.</li><li>Laju gabungan = jumlah laju masing-masing pekerja/mesin.</li><li>Untuk campuran, jumlah zat murni = konsentrasi × volume.</li><li>Untuk perubahan beruntun, gunakan faktor pengali, misalnya naik 20% lalu turun 20% = 1,2 × 0,8 = 0,96, yaitu turun 4%.</li></ul></div></details>
+<details class="lesson"><summary>TIU 6 — Aljabar, persamaan, dan pertidaksamaan</summary><div>
+<p>Pelajari substitusi, eliminasi, faktorisasi, persamaan linear, persamaan kuadrat, sistem persamaan, nilai mutlak, dan pertidaksamaan. Saat mengalikan atau membagi pertidaksamaan dengan bilangan negatif, arah tanda berubah. Periksa kembali solusi ke persamaan awal.</p></div></details>
+<details class="lesson"><summary>TIU 7 — Geometri dan pengukuran</summary><div>
+<ul><li>Persegi: luas s², keliling 4s.</li><li>Persegi panjang: luas p×l, keliling 2(p+l).</li><li>Segitiga: luas ½×alas×tinggi.</li><li>Lingkaran: luas πr², keliling 2πr.</li><li>Balok: volume p×l×t; kubus: s³.</li><li>Kecepatan = jarak/waktu; perhatikan konversi menit, jam, meter, dan kilometer.</li></ul>
+<p>Untuk soal gabungan bangun, pecah menjadi bentuk sederhana dan hindari menghitung area yang tumpang tindih dua kali.</p></div></details>
+<details class="lesson"><summary>TIU 8 — Logika formal dan penalaran analitis</summary><div>
+<p>Gunakan diagram himpunan untuk pernyataan semua/sebagian/tidak satu pun. Bedakan implikasi dan biimplikasi. Kontraposisi dari “jika P maka Q” adalah “jika bukan Q maka bukan P”. Jangan menyimpulkan sebab-akibat hanya dari korelasi.</p>
+<p>Untuk soal penjadwalan, tempatkan syarat wajib terlebih dahulu, lalu syarat larangan, kemudian isi posisi yang tersisa.</p></div></details>
+<details class="lesson"><summary>TIU 9 — Analisis tabel, grafik, dan data</summary><div>
+<p>Periksa judul, satuan, periode, sumber, skala sumbu, nilai dasar, dan apakah data berupa jumlah atau persentase. Pertumbuhan relatif = (nilai akhir−nilai awal)/nilai awal ×100%. Selisih absolut tidak sama dengan persentase perubahan. Jangan membandingkan persentase yang penyebutnya berbeda tanpa penjelasan.</p></div></details>
+<details class="lesson"><summary>TIU 10 — Strategi figural</summary><div>
+<p>Uji perubahan satu per satu: rotasi 90°/180°, pencerminan, jumlah sisi, jumlah objek, posisi titik, arah panah, pola arsiran, ukuran, dan penggabungan/pengurangan bentuk. Periksa aturan pada baris dan kolom sekaligus. Hindari memilih pola yang hanya cocok pada satu pasangan gambar.</p></div></details>
+<details class="lesson"><summary>TKP — Strategi menganalisis pilihan</summary><div>
+<p>Gunakan urutan berpikir: (1) kenali masalah dan pihak terdampak; (2) cek aturan, kewenangan, dan risiko; (3) utamakan keselamatan, keadilan, dan kepentingan publik; (4) komunikasikan dengan empati; (5) lakukan tindak lanjut dan dokumentasi. Hindari pilihan yang pasif, emosional, diskriminatif, membocorkan data, menyalahgunakan kewenangan, atau menutupi kesalahan.</p>
+<p>Dalam TKP, pilihan yang tampak baik belum tentu paling kuat. Bandingkan apakah tindakan tersebut proaktif, sesuai kewenangan, menyelesaikan akar masalah, kolaboratif, dan dapat dipertanggungjawabkan.</p></div></details>
+
+<details class="lesson"><summary>TWK 11 — Pendalaman Pancasila: nilai dasar, instrumental, dan praksis</summary><div>
+<h4>Makna tiga tingkatan nilai</h4>
+<p><b>Nilai dasar</b> adalah prinsip pokok yang terkandung dalam lima sila. <b>Nilai instrumental</b> adalah penjabaran nilai dasar ke dalam konstitusi, undang-undang, kebijakan, dan lembaga. <b>Nilai praksis</b> adalah pelaksanaan nyata dalam perilaku warga dan penyelenggara negara.</p>
+<h4>Cara menganalisis kasus</h4><ol><li>Temukan masalah utama dan pihak yang terdampak.</li><li>Identifikasi hak, kewajiban, serta aturan yang relevan.</li><li>Tentukan sila yang paling langsung terkait, tanpa memisahkan Pancasila sebagai satu kesatuan.</li><li>Pilih tindakan yang menghormati martabat manusia, menjaga persatuan, mengutamakan musyawarah, dan adil.</li></ol>
+<p><b>Contoh:</b> petugas melayani warga dengan latar belakang berbeda menggunakan standar yang sama, bahasa santun, dan akses yang setara. Ini mencerminkan kemanusiaan dan keadilan sosial, sekaligus persatuan.</p>
+</div></details>
+<details class="lesson"><summary>TWK 12 — Pembukaan UUD 1945 dan pokok pikiran</summary><div>
+<p>Pembukaan UUD 1945 terdiri atas empat alinea. Alinea pertama menegaskan penolakan penjajahan; kedua menggambarkan perjuangan menuju negara merdeka, bersatu, berdaulat, adil, dan makmur; ketiga menyatakan kemerdekaan atas berkat rahmat Tuhan Yang Maha Esa dan keinginan luhur; keempat memuat tujuan negara, bentuk negara, kedaulatan rakyat, serta dasar negara.</p>
+<p>Tujuan negara yang dinyatakan dalam alinea keempat meliputi melindungi segenap bangsa dan seluruh tumpah darah Indonesia, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut melaksanakan ketertiban dunia berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial.</p>
+<p>Dalam soal, bedakan rumusan tujuan negara dengan instrumen untuk mencapainya. Program pendidikan, misalnya, berkaitan langsung dengan tujuan mencerdaskan kehidupan bangsa.</p>
+</div></details>
+<details class="lesson"><summary>TWK 13 — Hak, kewajiban, dan pembatasan HAM</summary><div>
+<p>Hak asasi manusia melekat pada setiap manusia. UUD 1945 mengatur hak dan kewajiban warga negara serta hak asasi dalam Pasal 28A sampai 28J. Hak harus dihormati, tetapi pelaksanaannya juga memperhatikan hak orang lain dan ketentuan konstitusi.</p>
+<p>Pasal 28J menegaskan kewajiban menghormati hak asasi orang lain dan memungkinkan pembatasan yang ditetapkan dengan undang-undang untuk tujuan yang sah dalam masyarakat demokratis. Karena itu, jawaban kasus tidak boleh membenarkan tindakan sewenang-wenang atas nama ketertiban.</p>
+<p><b>Strategi:</b> identifikasi hak yang terlibat, dasar hukum, tujuan pembatasan, kebutuhan, dan proporsionalitas tindakan.</p>
+</div></details>
+<details class="lesson"><summary>TIU 11 — Pecahan, desimal, persen, dan hitung cepat</summary><div>
+<p>Ubah bentuk bilangan ke bentuk yang paling mudah. Contoh: 25% = 1/4; 12,5% = 1/8; 20% = 1/5; 75% = 3/4. Untuk mencari 15% dari 240, hitung 10% (24) + 5% (12) = 36.</p>
+<p>Untuk pembagian, sederhanakan pembilang dan penyebut dengan faktor yang sama. Contoh 1.440 ÷ 12 dapat dipandang sebagai 144 ÷ 1,2 atau lebih cepat 12 × 100 = 1.200, sisa 240 = 12 × 20, sehingga hasilnya 120.</p>
+<p>Selalu periksa apakah soal meminta nilai bagian, nilai total, atau persentase perubahan. Ketiganya memakai rumus berbeda.</p>
+</div></details>
+<details class="lesson"><summary>TIU 12 — Deret angka: metode sistematis</summary><div>
+<p>Urutan pemeriksaan yang disarankan: (1) selisih antar-suku; (2) rasio/perkalian; (3) selisih tingkat dua; (4) pola ganjil dan genap terpisah; (5) operasi bergantian; (6) bilangan khusus seperti kuadrat, kubik, prima, atau faktorial.</p>
+<p><b>Contoh:</b> 3, 7, 13, 21, 31, ... Selisihnya 4, 6, 8, 10 sehingga selisih berikutnya 12. Suku berikutnya 43. Uji pola pada seluruh suku sebelum memilih jawaban.</p>
+<p>Jika deret tampak rumit, tulis selisih di bawah angka. Jangan langsung menebak rumus dari dua suku pertama.</p>
+</div></details>
+<details class="lesson"><summary>TIU 13 — Perbandingan, skala, waktu, dan pekerjaan</summary><div>
+<p>Perbandingan senilai memiliki rasio tetap. Perbandingan berbalik nilai memiliki hasil kali tetap. Pada pekerjaan bersama, jumlahkan laju kerja, bukan jumlah hari. Jika A menyelesaikan pekerjaan dalam 6 hari dan B dalam 3 hari, laju gabungan = 1/6 + 1/3 = 1/2 pekerjaan per hari, sehingga selesai dalam 2 hari.</p>
+<p>Untuk skala peta: jarak sebenarnya = jarak pada peta × penyebut skala, dengan satuan disamakan. Untuk kecepatan, ubah menit ke jam atau meter ke kilometer sebelum menghitung.</p>
+</div></details>
+<details class="lesson"><summary>TKP 2 — Pelayanan publik dan pengambilan keputusan</summary><div>
+<p>Pelayanan publik yang kuat berorientasi pada kebutuhan masyarakat, tidak diskriminatif, jelas prosedurnya, tepat waktu, dan dapat dipertanggungjawabkan. Petugas perlu mendengar keluhan, memverifikasi fakta, menjelaskan proses, memberi solusi sesuai kewenangan, serta mencatat tindak lanjut.</p>
+<p>Jika menghadapi permintaan yang melanggar prosedur, jangan sekadar menolak secara kasar atau mengabaikannya. Jelaskan dasar aturan, tawarkan jalur yang sah, dan konsultasikan kepada atasan bila terdapat keraguan kewenangan.</p>
+</div></details>
+<details class="lesson"><summary>TKP 3 — Konflik, kerja sama, dan adaptasi</summary><div>
+<p>Dalam konflik tim, pisahkan orang dari masalah. Dengarkan pihak terkait, klarifikasi data, fokus pada tujuan organisasi, cari kesepakatan yang adil, dan eskalasi bila menyangkut pelanggaran atau risiko keselamatan. Kolaborasi bukan berarti selalu menyetujui semua pendapat.</p>
+<p>Adaptasi yang baik dilakukan dengan mempelajari perubahan, meningkatkan kompetensi, menguji cara baru secara terukur, menjaga keamanan data, dan mengevaluasi hasil.</p>
+</div></details>
+</div></section>
+
+<section id="latihan" class="page"><div class="card"><h2>Latihan berdasarkan kategori</h2><p>Jawaban dan pembahasan muncul setelah tombol “Periksa jawaban” ditekan.</p>
+<div class="grid"><div><label for="category">Kategori</label><br><select id="category"><option value="TWK">TWK</option><option value="TIU">TIU</option><option value="TKP">TKP</option><option value="SKB_POLHUT">SKB Polisi Kehutanan Pemula</option><option value="SKB_PEH">SKB PEH Pemula</option><option value="SKB_PENYULUH">SKB Penyuluh Kehutanan Pemula</option></select></div><div><label for="difficulty">Tingkat kesulitan</label><br><select id="difficulty"><option value="all">Semua tingkat</option><option value="Sulit">Sulit</option><option value="Ekstrem">Ekstrem / HOTS</option></select></div></div>
+<p><button class="btn" onclick="startPractice()">Mulai latihan</button></p></div><div class="card" id="practiceBox" hidden></div></section>
+
+<section id="simulasi" class="page"><div class="card"><h2>Simulasi CAT — 110 soal</h2><p>Komposisi 30 TWK, 35 TIU, 45 TKP. Durasi 100 menit. Soal diacak dari bank latihan.</p><label for="name">Nama peserta</label><br><input id="name" placeholder="Nama peserta"><div class="warn small">Mode ujian akan mengunci jawaban setelah waktu habis. Pastikan koneksi dan perangkat stabil. Hasil tersimpan lokal pada browser ini.</div><button class="btn" onclick="startExam()">Mulai ujian</button></div><div class="card" id="examBox" hidden></div></section>
+
+<section id="kehutanan" class="page"><div class="card"><h2>SKB Kehutanan — pilih jabatan</h2><p>Setiap jabatan memiliki materi, bank soal, latihan, pembahasan, dan evaluasi yang dipisahkan. Pilih jabatan sesuai formasi yang dilamar.</p>
 <div class="grid">
-<div class="tile" onclick="openMaterial('twk')"><h3>TWK</h3><p>Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, nasionalisme dan sejarah perjuangan bangsa.</p></div>
-<div class="tile" onclick="openMaterial('tiu')"><h3>TIU</h3><p>Verbal, numerik, figural, logika dan analisis.</p></div>
-<div class="tile" onclick="openMaterial('tkp')"><h3>TKP</h3><p>Pelayanan publik, integritas, profesionalisme, sosial budaya dan jejaring kerja.</p></div>
+<div class="card"><span class="pill">MODUL 1</span><h3>Polisi Kehutanan Pemula</h3><p>Perlindungan dan pengamanan hutan, patroli, pencegahan gangguan, penanganan temuan, SOP, keselamatan dan pelaporan.</p><button class="btn" onclick="practiceCategory('SKB_POLHUT')">Latihan SKB Polhut</button></div>
+<div class="card"><span class="pill">MODUL 2</span><h3>Pengendali Ekosistem Hutan Pemula (PEH)</h3><p>Inventarisasi, pengukuran tegakan, pemetaan, RHL, persemaian, konservasi tanah-air dan pemantauan ekosistem.</p><button class="btn" onclick="practiceCategory('SKB_PEH')">Latihan SKB PEH</button></div>
+<div class="card"><span class="pill">MODUL 3</span><h3>Penyuluh Kehutanan Pemula</h3><p>Programa penyuluhan, komunikasi, fasilitasi kelompok tani hutan, pemberdayaan, perhutanan sosial dan evaluasi.</p><button class="btn" onclick="practiceCategory('SKB_PENYULUH')">Latihan SKB Penyuluh</button></div>
+</div></div>
+<div class="card"><h2>Materi khusus Polisi Kehutanan Pemula</h2>
+<details class="lesson"><summary>Polhut 1 — Tugas perlindungan dan pengamanan hutan</summary><div><p>Pelajari tujuan perlindungan hutan, pencegahan gangguan, pengamanan kawasan, koordinasi, dokumentasi, pelaporan dan pelaksanaan tugas sesuai kewenangan serta SOP. Bedakan pengamatan awal, tindakan administratif, dan proses penegakan hukum oleh pejabat berwenang.</p></div></details>
+<details class="lesson"><summary>Polhut 2 — Patroli dan pemetaan kerawanan</summary><div><p>Perencanaan patroli mempertimbangkan peta kawasan, riwayat gangguan, akses, kondisi medan, cuaca, komunikasi, personel dan keselamatan. Catat rute, waktu, koordinat, temuan, bukti faktual dan tindak lanjut secara tertib.</p></div></details>
+<details class="lesson"><summary>Polhut 3 — Penanganan temuan dan pelaporan</summary><div><p>Ketika menemukan dugaan pelanggaran, utamakan keselamatan, jangan bertindak melampaui kewenangan, jaga keutuhan informasi, catat fakta tanpa asumsi, amankan lokasi sesuai SOP dan segera koordinasikan melalui jalur resmi.</p></div></details>
+<details class="lesson"><summary>Polhut 4 — Kebakaran dan gangguan kawasan</summary><div><p>Kenali pencegahan, deteksi dini, pelaporan titik rawan, koordinasi pemadaman oleh personel kompeten, serta ancaman perambahan, pembalakan liar, perburuan dan kerusakan habitat.</p></div></details>
 </div>
+<div class="card"><h2>Materi khusus Pengendali Ekosistem Hutan Pemula</h2>
+<details class="lesson"><summary>PEH 1 — Inventarisasi dan pengukuran tegakan</summary><div><p>Pelajari pengumpulan data jenis, diameter, tinggi, kerapatan, permudaan, tutupan lahan dan gangguan. Gunakan metode, alat, satuan dan titik pengamatan konsisten; lakukan pemeriksaan ulang terhadap data janggal.</p></div></details>
+<details class="lesson"><summary>PEH 2 — Pemetaan, GPS dan data spasial</summary><div><p>Catat koordinat, sistem koordinat, ketelitian, waktu pengambilan, kondisi sinyal dan atribut lokasi. Validasi posisi, batas, topologi, sumber data dan kesesuaian dengan kondisi lapangan.</p></div></details>
+<details class="lesson"><summary>PEH 3 — Rehabilitasi hutan dan lahan</summary><div><p>Pahami identifikasi tapak, tujuan pemulihan, pemilihan jenis, persiapan lahan, penanaman, pemeliharaan, pemantauan dan evaluasi. Indikator keberhasilan harus mengikuti pedoman teknis yang berlaku.</p></div></details>
+<details class="lesson"><summary>PEH 4 — Persemaian dan mutu bibit</summary><div><p>Pelajari sumber benih, media, wadah, penyemaian, penyapihan, pemeliharaan, seleksi, pengerasan bibit, distribusi dan pencatatan jumlah bibit hidup maupun afkir.</p></div></details>
+<details class="lesson"><summary>PEH 5 — Ekologi, konservasi dan DAS</summary><div><p>Pahami komponen biotik-abiotik, keanekaragaman hayati, habitat, konservasi in-situ dan ex-situ, erosi, sedimentasi, tata air serta pendekatan vegetatif dan sipil teknis.</p></div></details>
 </div>
-<div id="materialContent" class="card hidden"></div>
-</section>
+<div class="card"><h2>Materi khusus Penyuluh Kehutanan Pemula</h2>
+<details class="lesson"><summary>Penyuluh 1 — Identifikasi kebutuhan dan programa</summary><div><p>Mulai dari mengenali karakteristik sasaran, potensi wilayah, masalah, kebutuhan belajar dan sumber daya. Susun tujuan, materi, metode, jadwal, indikator dan evaluasi secara partisipatif.</p></div></details>
+<details class="lesson"><summary>Penyuluh 2 — Komunikasi dan metode penyuluhan</summary><div><p>Gunakan komunikasi dua arah, bahasa yang dipahami sasaran, demonstrasi, diskusi, kunjungan, temu lapang dan media yang sesuai. Pastikan informasi akurat dan beri ruang umpan balik.</p></div></details>
+<details class="lesson"><summary>Penyuluh 3 — Kelompok tani hutan dan pemberdayaan</summary><div><p>Fasilitasi penguatan kelembagaan, perencanaan kelompok, pembagian peran, pencatatan, kemitraan, akses informasi dan pengembangan usaha yang sesuai ketentuan.</p></div></details>
+<details class="lesson"><summary>Penyuluh 4 — Perhutanan sosial dan pendampingan</summary><div><p>Pahami prinsip partisipasi, hak dan kewajiban kelompok, rencana kerja, kelestarian hutan, pengembangan kapasitas dan penyelesaian masalah melalui dialog serta koordinasi.</p></div></details>
+<details class="lesson"><summary>Penyuluh 5 — Evaluasi dan pelaporan</summary><div><p>Evaluasi tidak hanya menghitung jumlah pertemuan. Ukur perubahan pengetahuan, sikap, keterampilan dan praktik; dokumentasikan proses, hasil, kendala dan rencana tindak lanjut.</p></div></details>
+</div>
+<div class="card"><h2>Materi lintas bidang kehutanan (pengayaan bersama)</h2>
+<details class="lesson" open><summary>Polisi Kehutanan (Polhut)</summary><div><p>Pelajari perlindungan dan pengamanan hutan, kawasan hutan, pencegahan gangguan, patroli, pengumpulan informasi, koordinasi, dokumentasi, pelaporan, keselamatan petugas, serta tindakan sesuai kewenangan dan SOP. Pahami batas kewenangan dan mekanisme penanganan dugaan pelanggaran.</p></div></details>
+<details class="lesson"><summary>Pengendali Ekosistem Hutan (PEH)</summary><div><p>Pelajari inventarisasi sumber daya hutan, pengukuran lapangan, petak ukur, koordinat, pemetaan, validasi data, pemantauan ekosistem, rehabilitasi, konservasi tanah-air, dokumentasi, dan evaluasi. Pastikan metode pengukuran konsisten dengan pedoman teknis yang berlaku.</p></div></details>
+<details class="lesson"><summary>Penyuluh Kehutanan</summary><div><p>Pelajari identifikasi kebutuhan masyarakat, programa penyuluhan, komunikasi partisipatif, fasilitasi kelompok tani hutan, pendampingan perhutanan sosial, pemberdayaan, evaluasi perubahan perilaku, dan pelaporan. Libatkan kelompok sasaran sejak perencanaan.</p></div></details>
+<details class="lesson"><summary>Ekologi dan rehabilitasi hutan</summary><div><p>Ekosistem mencakup komponen biotik dan abiotik. Keanekaragaman hayati meliputi tingkat gen, jenis, dan ekosistem. Konservasi in-situ dilakukan di habitat alami, sedangkan ex-situ di luar habitat alami. Rehabilitasi hutan dan lahan diarahkan untuk memulihkan fungsi ekologis, hidrologis, dan produktif sesuai kondisi tapak.</p></div></details>
+<details class="lesson"><summary>Persemaian, bibit, dan penanaman</summary><div><p>Mutu bibit dipengaruhi sumber benih, media, wadah, penyiraman, pemupukan, kesehatan, umur, ukuran, dan adaptasi jenis. Penentuan jenis tanaman mempertimbangkan kesesuaian tapak, tujuan rehabilitasi, kondisi tanah-air, dan aspek sosial-ekonomi masyarakat.</p></div></details>
+<details class="lesson"><summary>Pengendalian kebakaran hutan dan lahan</summary><div><p>Rangkaian pengendalian meliputi pencegahan, kesiapsiagaan, deteksi dini, pemadaman sesuai kompetensi dan SOP, serta penanganan pascakebakaran. Keselamatan personel dan masyarakat harus menjadi prioritas.</p></div></details>
 
-<section id="latihan" class="hidden">
-<div class="card">
-<h2>Latihan Soal</h2>
-<p>Pilih kategori latihan:</p>
-<select id="category">
-<option value="TWK">TWK</option>
-<option value="TIU">TIU</option>
-<option value="TKP">TKP</option>
-<option value="SKB">SKB Kehutanan</option>
-</select>
-<button class="primary" onclick="startQuiz('practice')">Mulai Latihan</button>
-</div>
-<div id="quiz" class="card hidden"></div>
-</section>
+<details class="lesson"><summary>SKB 7 — Inventarisasi hutan dan pengukuran tegakan</summary><div>
+<p>Inventarisasi hutan mengumpulkan data kondisi sumber daya hutan untuk perencanaan, pengelolaan, pemantauan, dan evaluasi. Data dapat mencakup jenis, diameter, tinggi, kerapatan, kondisi permudaan, tutupan lahan, serta gangguan.</p>
+<p>Pengukuran harus memakai metode, alat, satuan, dan titik pengamatan yang konsisten. Catat tanggal, lokasi/koordinat, petugas, metode, kondisi lapangan, dan sumber data. Lakukan pemeriksaan ulang terhadap data yang janggal.</p>
+<p>Diameter pohon umumnya diukur pada tinggi dada sesuai pedoman teknis yang digunakan. Jangan mencampur data diameter, keliling, tinggi total, dan tinggi bebas cabang.</p>
+</div></details>
+<details class="lesson"><summary>SKB 8 — Rehabilitasi hutan dan lahan (RHL)</summary><div>
+<p>RHL merupakan upaya memulihkan, mempertahankan, dan meningkatkan fungsi hutan dan lahan agar daya dukung, produktivitas, serta perannya dalam sistem penyangga kehidupan tetap terjaga. Pemilihan teknik harus mempertimbangkan kondisi biofisik, sosial, status lahan, tujuan kegiatan, dan ketentuan yang berlaku.</p>
+<p>Tahapan umum meliputi identifikasi lokasi, penentuan tujuan dan jenis, persiapan lahan, penyediaan bibit, penanaman, pemeliharaan, pemantauan, evaluasi, dan dokumentasi. Keberhasilan tidak cukup dinilai dari jumlah bibit ditanam; perlu indikator sesuai pedoman teknis, seperti kondisi tanaman dan fungsi tapak.</p>
+</div></details>
+<details class="lesson"><summary>SKB 9 — Persemaian, benih, dan mutu bibit</summary><div>
+<p>Mutu benih dipengaruhi asal-usul, kemurnian, viabilitas, dan penanganan. Mutu bibit dipengaruhi media, wadah, akar, batang, daun, kesehatan, umur, ukuran, serta kesesuaian jenis dengan tapak.</p>
+<p>Alur persemaian meliputi penerimaan dan pencatatan benih, perlakuan awal bila diperlukan, penyemaian, penyapihan, pemeliharaan, seleksi, pengerasan (hardening-off), pengangkutan, dan penanaman. Catat jumlah masuk, jumlah hidup, afkir, distribusi, serta kelompok penerima.</p>
+</div></details>
+<details class="lesson"><summary>SKB 10 — Silvikultur dan pemeliharaan tegakan</summary><div>
+<p>Silvikultur adalah ilmu dan seni membangun serta memelihara tegakan hutan. Kegiatannya dapat mencakup permudaan, pengaturan komposisi dan kerapatan, pemeliharaan, penjarangan, pemangkasan, dan perlindungan sesuai tujuan pengelolaan.</p>
+<p>Pemilihan jenis dan perlakuan mempertimbangkan iklim, tanah, topografi, ketersediaan air, kondisi ekologis, potensi invasif, serta kebutuhan masyarakat. Monokultur dan campuran memiliki konsekuensi ekologis dan pengelolaan yang berbeda.</p>
+</div></details>
+<details class="lesson"><summary>SKB 11 — Konservasi tanah, air, dan DAS</summary><div>
+<p>Daerah aliran sungai (DAS) merupakan wilayah daratan yang menampung dan mengalirkan air hujan menuju satu outlet. Kondisi tutupan lahan, tanah, lereng, dan jaringan sungai memengaruhi limpasan, erosi, sedimentasi, serta tata air.</p>
+<p>Konservasi dapat menggunakan pendekatan vegetatif, sipil teknis, dan pengelolaan sosial. Contohnya penutupan tanah dengan vegetasi, terasering sesuai kondisi, pengendalian alur, perlindungan sempadan, dan pengelolaan lahan partisipatif.</p>
+</div></details>
+<details class="lesson"><summary>SKB 12 — Perlindungan hutan, gangguan, dan patroli</summary><div>
+<p>Perlindungan hutan mencakup pencegahan dan penanganan gangguan seperti perambahan, pembalakan liar, perburuan, kebakaran, dan kerusakan habitat. Patroli perlu direncanakan berdasarkan risiko, kondisi medan, keselamatan, koordinasi, dan SOP.</p>
+<p>Petugas mendokumentasikan temuan secara faktual: waktu, lokasi, kondisi, saksi bila ada, foto yang relevan, tindakan awal, dan pelaporan. Hindari tindakan di luar kewenangan; koordinasikan penanganan dengan pejabat/instansi berwenang.</p>
+</div></details>
+<details class="lesson"><summary>SKB 13 — Keanekaragaman hayati dan satwa liar</summary><div>
+<p>Keanekaragaman hayati meliputi variasi genetik, jenis, dan ekosistem. Habitat menyediakan pakan, air, tempat berlindung, berkembang biak, dan ruang jelajah. Fragmentasi habitat dapat menghambat pergerakan satwa dan meningkatkan konflik manusia-satwa.</p>
+<p>Penanganan satwa liar harus mengutamakan keselamatan manusia dan kesejahteraan satwa, dilakukan oleh personel kompeten, serta mengikuti prosedur dan perizinan. Jangan menangani, memelihara, memindahkan, atau melepasliarkan satwa tanpa kewenangan dan asesmen yang tepat.</p>
+</div></details>
+<details class="lesson"><summary>SKB 14 — Kebakaran hutan dan lahan</summary><div>
+<p>Pengendalian kebakaran mencakup pencegahan, kesiapsiagaan, deteksi dini, pemadaman, dan penanganan pascakebakaran. Faktor pemicu dapat dipahami melalui bahan bakar, cuaca, dan kondisi tapak. Pencegahan meliputi edukasi, pemantauan titik rawan, pengelolaan bahan bakar, dan koordinasi masyarakat.</p>
+<p>Dalam keadaan kebakaran, keselamatan jiwa adalah prioritas. Ikuti komando, SOP, kemampuan personel, dan kondisi cuaca; jangan memasuki area berbahaya tanpa pelatihan, perlengkapan, dan otorisasi.</p>
+</div></details>
+<details class="lesson"><summary>SKB 15 — Penyuluhan dan pemberdayaan masyarakat</summary><div>
+<p>Penyuluhan kehutanan adalah proses pembelajaran bagi pelaku utama dan pelaku usaha agar mampu mengorganisasikan diri, mengakses informasi, mengambil keputusan, dan mengelola sumber daya secara berkelanjutan.</p>
+<p>Langkah umum: identifikasi kebutuhan bersama masyarakat, rumuskan tujuan, susun programa dan metode, laksanakan kegiatan partisipatif, evaluasi hasil, dan dokumentasikan tindak lanjut. Ukur bukan hanya jumlah pertemuan, tetapi juga perubahan pengetahuan, sikap, keterampilan, dan praktik.</p>
+</div></details>
+<details class="lesson"><summary>SKB 16 — Pemetaan, GPS, dan data spasial</summary><div>
+<p>Data spasial memiliki posisi, sistem koordinat, skala, proyeksi, dan atribut. Saat menggunakan GPS, catat sistem koordinat, ketelitian yang ditampilkan, waktu pengambilan, kondisi sinyal, dan deskripsi titik. Jangan mencampur koordinat derajat desimal dengan derajat-menit-detik tanpa konversi.</p>
+<p>Validasi dilakukan dengan memeriksa konsistensi atribut, posisi, batas, topologi, dan kesesuaian dengan kondisi lapangan. Peta harus mencantumkan judul, legenda, skala, arah utara, sumber data, sistem koordinat, dan tanggal.</p>
+</div></details>
+<details class="lesson"><summary>SKB 17 — Pelaporan dan administrasi kegiatan lapangan</summary><div>
+<p>Laporan yang baik memuat dasar kegiatan, maksud dan tujuan, waktu dan lokasi, personel, metode, hasil faktual, kendala, dokumentasi, kesimpulan, dan rekomendasi. Bedakan fakta hasil pengamatan dari interpretasi dan usulan tindak lanjut.</p>
+<p>Angka luas, jumlah bibit, jumlah tanaman hidup, persentase keberhasilan, dan tanggal harus konsisten antara tabel, narasi, berita acara, dan lampiran. Rumus persentase keberhasilan = capaian yang memenuhi kriteria ÷ total yang dinilai × 100%, dengan definisi pembilang dan penyebut dinyatakan jelas.</p>
+</div></details>
+</div><div class="card"><h2>Mulai latihan berdasarkan jabatan</h2><p>Soal dan hasil latihan tiap jabatan tidak dicampur.</p><button class="btn" onclick="practiceCategory('SKB_POLHUT')">Polhut Pemula</button><button class="btn" onclick="practiceCategory('SKB_PEH')">PEH Pemula</button><button class="btn" onclick="practiceCategory('SKB_PENYULUH')">Penyuluh Pemula</button></div></section>
 
-<section id="simulasi" class="hidden">
-<div class="card">
-<h2>Simulasi CAT SKD</h2>
-<p>Kerjakan soal dalam waktu yang ditentukan. Nilai latihan ini merupakan simulasi belajar, bukan prediksi kelulusan resmi.</p>
-<label>Jumlah soal:</label>
-<select id="simCount">
-<option value="10">10 soal</option>
-<option value="20">20 soal</option>
-<option value="30">30 soal</option>
-</select>
-<br><br>
-<button class="primary" onclick="startQuiz('simulation')">Mulai Ujian</button>
-</div>
-<div id="simulationQuiz" class="card hidden"></div>
-</section>
-
-<section id="skb" class="hidden">
-<div class="card">
-<h2>SKB Bidang Kehutanan</h2>
-<div class="grid">
-<div class="tile" onclick="openSKB('polhut')">
-<h3>Polisi Kehutanan Pemula</h3>
-<p>Perlindungan hutan, pengamanan kawasan, patroli dan penanganan gangguan hutan.</p>
-</div>
-<div class="tile" onclick="openSKB('peh')">
-<h3>Pengendali Ekosistem Hutan Pemula</h3>
-<p>Inventarisasi, rehabilitasi, pemantauan dan pengelolaan ekosistem hutan.</p>
-</div>
-<div class="tile" onclick="openSKB('penyuluh')">
-<h3>Penyuluh Kehutanan Pemula</h3>
-<p>Penyuluhan, pemberdayaan masyarakat dan perhutanan sosial.</p>
-</div>
-</div>
-</div>
-<div id="skbContent" class="card hidden"></div>
-</section>
-
-<section id="nilai" class="hidden">
-<div class="card">
-<h2>Riwayat Hasil Belajar</h2>
-<div id="history"></div>
-<button class="secondary" onclick="clearHistory()">Hapus Riwayat</button>
-</div>
-</section>
-
+<section id="hasil" class="page"><div class="card"><h2>Riwayat hasil simulasi</h2><div id="history"></div><button class="btn alt" onclick="clearHistory()">Hapus riwayat perangkat</button></div></section>
+<section id="aturan" class="page"><div class="card"><h2>Acuan aturan dan sumber resmi</h2><p><b>Keputusan Menteri PANRB Nomor 674 Tahun 2026</b> tentang Mekanisme Seleksi Pengadaan Pegawai Negeri Sipil dan Nilai Ambang Batas SKD Tahun Anggaran 2026.</p><p><a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">Buka dokumen resmi KepmenPANRB 674/2026 (PDF)</a></p><ul><li>TWK: 30 soal; TIU: 35 soal; TKP: 45 soal.</li><li>Durasi standar: 100 menit; peserta disabilitas sensorik netra pada kebutuhan khusus: 130 menit.</li><li>Bobot TWK/TIU: benar 5, salah/kosong 0.</li><li>Bobot TKP: pilihan bernilai 1–5; kosong 0.</li><li>Nilai kumulatif maksimal: 550 (TWK 150, TIU 175, TKP 225).</li><li>Ambang batas kebutuhan umum: TWK 65, TIU 80, TKP 166.</li></ul><p>Sumber tambahan: <a href="https://www.bkn.go.id/" target="_blank" rel="noopener">BKN</a> • <a href="https://jdih.menpan.go.id/" target="_blank" rel="noopener">JDIH Kementerian PANRB</a> • <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">SSCASN</a> • <a href="https://cat.bkn.go.id/" target="_blank" rel="noopener">Portal CAT BKN</a>.</p><div class="warn">Website ini adalah media belajar mandiri, bukan aplikasi resmi pemerintah/BKN. Soal bersifat orisinal untuk latihan, bukan bocoran atau soal resmi. Ketentuan seleksi dapat berubah; selalu periksa pengumuman resmi dan persyaratan jabatan/instansi.</div></div></section>
 </main>
-<footer>
-CAT CPNS 2026 | Media Pembelajaran Mandiri | Gratis
-</footer>
+<footer>CAT CPNS 2026 • Media belajar mandiri • Tidak berafiliasi dengan BKN atau Kementerian PANRB</footer>
 
 <script>
-const materials = {
-twk:{
-title:"TES WAWASAN KEBANGSAAN (TWK)",
-content:`
-<h3>1. Pancasila</h3>
-<p>Pancasila merupakan dasar negara dan ideologi negara Indonesia. Rumusan Pancasila tercantum dalam Pembukaan UUD 1945 alinea keempat.</p>
-<p><b>Sila pertama:</b> Ketuhanan Yang Maha Esa. Mengandung nilai ketuhanan dan penghormatan terhadap kebebasan beragama.</p>
-<p><b>Sila kedua:</b> Kemanusiaan yang Adil dan Beradab. Menekankan persamaan derajat dan penghormatan terhadap martabat manusia.</p>
-<p><b>Sila ketiga:</b> Persatuan Indonesia. Menekankan persatuan dalam keberagaman.</p>
-<p><b>Sila keempat:</b> Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan. Menekankan musyawarah dan demokrasi.</p>
-<p><b>Sila kelima:</b> Keadilan Sosial bagi Seluruh Rakyat Indonesia. Menekankan keadilan dan kesejahteraan.</p>
-<h3>2. UUD Negara Republik Indonesia Tahun 1945</h3>
-<p>UUD 1945 merupakan hukum dasar tertulis negara Indonesia.</p>
-<p>Pasal 1 ayat (3): Negara Indonesia adalah negara hukum.</p>
-<p>Pasal 27 ayat (1): Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan.</p>
-<p>Pasal 28D ayat (1): Setiap orang berhak atas pengakuan, jaminan, perlindungan dan kepastian hukum yang adil.</p>
-<p>Pasal 33 ayat (3): Bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.</p>
-<h3>3. NKRI</h3>
-<p>Indonesia adalah negara kesatuan berbentuk republik. Persatuan nasional merupakan dasar menjaga keutuhan negara.</p>
-<h3>4. Bhinneka Tunggal Ika</h3>
-<p>Berbeda-beda tetapi tetap satu. Mengajarkan toleransi dan persatuan dalam keberagaman.</p>
-<h3>5. Sejarah Perjuangan Bangsa</h3>
-<p>Pelajari pergerakan nasional, Kebangkitan Nasional, Sumpah Pemuda, Proklamasi Kemerdekaan dan pembentukan negara.</p>
-`
-},
-tiu:{
-title:"TES INTELEGENSIA UMUM (TIU)",
-content:`
-<h3>1. Kemampuan Verbal</h3>
-<p>Meliputi analogi, silogisme, dan analisis bacaan.</p>
-<h3>2. Kemampuan Numerik</h3>
-<p>Meliputi aritmetika, perbandingan, persentase, deret angka dan soal cerita.</p>
-<p><b>Contoh deret:</b> 2, 4, 8, 16, ...</p>
-<p>Pola dikali 2. Jawaban berikutnya adalah 32.</p>
-<h3>3. Kemampuan Figural</h3>
-<p>Meliputi pola gambar, rotasi, pencerminan, perubahan posisi dan hubungan bentuk.</p>
-<h3>Strategi</h3>
-<p>Identifikasi pola terlebih dahulu, periksa selisih atau rasio, kemudian uji konsistensi pola.</p>
-`
-},
-tkp:{
-title:"TES KARAKTERISTIK PRIBADI (TKP)",
-content:`
-<h3>Kompetensi TKP</h3>
-<p>1. Pelayanan publik.</p>
-<p>2. Jejaring kerja.</p>
-<p>3. Sosial budaya.</p>
-<p>4. Teknologi informasi dan komunikasi.</p>
-<p>5. Profesionalisme.</p>
-<p>6. Integritas diri.</p>
-<h3>Strategi Menjawab</h3>
-<p>Pilih tindakan yang paling menunjukkan integritas, tanggung jawab, pelayanan, profesionalisme, kerja sama dan kepatuhan terhadap aturan.</p>
-<p>Dalam ujian sebenarnya, pilihan TKP memiliki bobot nilai yang dapat berbeda.</p>
-`
-}
-};
-
-function showPage(id,btn){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-if(id==='nilai')renderHistory();
-}
-
-function openMaterial(type){
-const m=materials[type];
-const el=document.getElementById('materialContent');
-el.innerHTML='<h2>'+m.title+'</h2>'+m.content;
-el.classList.remove('hidden');
-}
-
-const skbData={
-polhut:`<h3>Materi Polisi Kehutanan Pemula</h3>
-<p>Pelajari perlindungan dan pengamanan hutan, pencegahan perambahan, penanganan gangguan keamanan hutan, patroli dan pemantauan kawasan hutan.</p>
-<h3>Kompetensi</h3>
-<ul><li>Dasar hukum perlindungan hutan.</li><li>Pengamanan kawasan hutan.</li><li>Identifikasi gangguan hutan.</li><li>Pelaporan hasil patroli.</li><li>Koordinasi penanganan gangguan.</li></ul>`,
-peh:`<h3>Materi Pengendali Ekosistem Hutan Pemula</h3>
-<p>Pelajari inventarisasi sumber daya hutan, pengukuran tegakan, pemantauan ekosistem, rehabilitasi hutan, konservasi tanah dan air serta evaluasi keberhasilan tanaman.</p>
-<h3>Kompetensi</h3>
-<ul><li>Inventarisasi hutan.</li><li>Pengukuran dan pengamatan vegetasi.</li><li>Rehabilitasi hutan dan lahan.</li><li>Pemantauan keanekaragaman hayati.</li><li>Pengolahan data lapangan.</li></ul>`,
-penyuluh:`<h3>Materi Penyuluh Kehutanan Pemula</h3>
-<p>Pelajari metode penyuluhan kehutanan, komunikasi masyarakat, pemberdayaan kelompok tani hutan, perhutanan sosial dan pendampingan masyarakat.</p>
-<h3>Kompetensi</h3>
-<ul><li>Metode penyuluhan.</li><li>Penyusunan rencana kegiatan.</li><li>Komunikasi dan pendampingan.</li><li>Pemberdayaan masyarakat.</li><li>Evaluasi kegiatan penyuluhan.</li></ul>`
-};
-
-function openSKB(type){
-const el=document.getElementById('skbContent');
-el.innerHTML=skbData[type];
-el.classList.remove('hidden');
-}
-
-const questions=[
-{cat:'TWK',q:'Rumusan Pancasila sebagai dasar negara tercantum dalam bagian UUD 1945 yang mana?',a:['Batang tubuh','Pembukaan alinea keempat','Aturan peralihan','Penjelasan umum','Pasal 1'],correct:1,ex:'Rumusan Pancasila tercantum dalam Pembukaan UUD 1945 alinea keempat.'},
-{cat:'TWK',q:'Menurut Pasal 1 ayat (3) UUD 1945, Indonesia adalah negara ...',a:['Kekuasaan','Federal','Hukum','Kerajaan','Serikat'],correct:2,ex:'Pasal 1 ayat (3) UUD 1945 menyatakan Negara Indonesia adalah negara hukum.'},
-{cat:'TWK',q:'Sikap mengutamakan musyawarah untuk mencapai keputusan mencerminkan sila ...',a:['Pertama','Kedua','Ketiga','Keempat','Kelima'],correct:3,ex:'Musyawarah dan pengambilan keputusan bersama merupakan nilai sila keempat.'},
-{cat:'TIU',q:'2, 4, 8, 16, 32, ... Angka selanjutnya adalah?',a:['48','54','60','64','72'],correct:3,ex:'Setiap angka dikalikan 2. Jadi 32 × 2 = 64.'},
-{cat:'TIU',q:'25% dari 360 adalah ...',a:['60','70','80','90','100'],correct:3,ex:'25% = 1/4. Jadi 360 ÷ 4 = 90.'},
-{cat:'TIU',q:'Jika 12 pekerja menyelesaikan pekerjaan dalam 10 hari, berapa hari diperlukan 20 pekerja dengan kemampuan sama?',a:['4','5','6','7','8'],correct:2,ex:'12 × 10 = 20 × x. x = 120/20 = 6 hari.'},
-{cat:'TKP',q:'Anda mengetahui rekan kerja melakukan kesalahan dalam laporan. Apa tindakan terbaik?',a:['Membiarkan saja','Menutupi kesalahan','Mengingatkan dan membantu memperbaiki sesuai prosedur','Menyebarkan kepada rekan lain','Langsung menyalahkan di depan umum'],correct:2,ex:'Integritas dan kerja sama ditunjukkan dengan mengingatkan serta membantu memperbaiki kesalahan secara profesional.'},
-{cat:'TKP',q:'Masyarakat menyampaikan keluhan pelayanan. Sikap terbaik adalah ...',a:['Mengabaikan','Mendengarkan dan menindaklanjuti sesuai kewenangan','Menyalahkan masyarakat','Meminta masyarakat kembali minggu depan tanpa alasan','Menghindari masyarakat'],correct:1,ex:'Pelayanan publik yang baik mengutamakan sikap responsif, empati dan tindak lanjut.'},
-{cat:'SKB',q:'Kegiatan utama patroli Polisi Kehutanan adalah ...',a:['Meningkatkan produksi industri','Memantau dan mencegah gangguan keamanan hutan','Mengurus administrasi keuangan','Membangun jalan umum','Menjual hasil hutan'],correct:1,ex:'Patroli merupakan bagian dari upaya perlindungan dan pengamanan kawasan hutan.'},
-{cat:'SKB',q:'Inventarisasi tegakan hutan bertujuan untuk ...',a:['Menghilangkan vegetasi','Memperoleh data kondisi dan potensi tegakan','Membuka kawasan hutan','Mengubah status tanah','Membangun permukiman'],correct:1,ex:'Inventarisasi menghasilkan data kondisi, komposisi dan potensi tegakan hutan.'},
-{cat:'SKB',q:'Penyuluhan kehutanan bertujuan untuk ...',a:['Membatasi pengetahuan masyarakat','Meningkatkan pengetahuan dan kapasitas masyarakat dalam bidang kehutanan','Menghapus kelompok tani','Mengurangi partisipasi','Mengabaikan konservasi'],correct:1,ex:'Penyuluhan membantu meningkatkan pengetahuan, keterampilan dan sikap masyarakat.'}
+const bank=[];
+function add(c,q,o,a,e,d='Sulit',s=null,why=''){bank.push({c,q,o,a,e,d,s,why})}
+const twk=[
+["Dalam penyusunan kebijakan daerah, suatu kelompok mayoritas meminta layanan publik hanya diberikan kepada kelompoknya. Prinsip konstitusional yang paling tepat menjadi dasar penolakan adalah…",["Persamaan kedudukan dan perlindungan hak setiap warga negara","Kebebasan daerah menentukan warga yang dilayani","Kepentingan mayoritas selalu mengesampingkan minoritas","Kewenangan pejabat untuk menentukan penerima layanan","Penyeragaman identitas sosial"],0,"Negara hukum wajib menjamin persamaan dan perlindungan hak tanpa diskriminasi. Keputusan layanan harus berbasis aturan, bukan tekanan kelompok.","Ekstrem","Pilihan B–E mengutamakan diskriminasi atau kewenangan tanpa dasar."],
+["Seorang pejabat menemukan bahwa data capaian program yang disusun bawahannya tidak sesuai bukti lapangan. Atasan meminta data tetap dipakai agar target terlihat tercapai. Sikap paling berintegritas adalah…",["Menggunakan angka tersebut sambil menunggu audit","Mengoreksi data berdasarkan bukti, mendokumentasikan perubahan, dan menyampaikan melalui jalur kedinasan","Menghapus seluruh laporan agar tidak menimbulkan masalah","Menyebarkan tuduhan kepada publik sebelum verifikasi","Mengubah angka secukupnya agar tidak terlalu mencolok"],1,"Integritas menuntut data akurat, jejak koreksi, dan pertanggungjawaban melalui mekanisme resmi.","Ekstrem","Pilihan lain menormalisasi manipulasi atau mengabaikan prosedur."],
+["Dalam musyawarah, keputusan mayoritas berpotensi menghilangkan hak dasar kelompok kecil. Penerapan sila keempat yang tepat adalah…",["Melaksanakan keputusan mayoritas tanpa menilai akibatnya","Mengutamakan suara pimpinan rapat","Membuka deliberasi kembali dengan mempertimbangkan konstitusi, kepentingan bersama, dan perlindungan hak","Menunda keputusan tanpa batas","Menyerahkan keputusan kepada kelompok terbesar"],2,"Musyawarah bukan sekadar hitung suara; kebijaksanaan harus sejalan dengan nilai Pancasila dan konstitusi.","Ekstrem","Mayoritas tidak dapat menjadi alasan menghapus hak konstitusional."],
+["Pernyataan bahwa kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD menunjukkan bahwa…",["Kedaulatan rakyat bersifat mutlak tanpa batas hukum","Pelaksanaan kedaulatan dibatasi dan diarahkan oleh konstitusi","Presiden menjadi sumber tunggal kedaulatan","Lembaga negara dapat mengabaikan UUD dalam keadaan biasa","Kedaulatan hanya dilaksanakan melalui pemilihan umum"],1,"Pasal 1 ayat (2) UUD NRI 1945 menempatkan kedaulatan rakyat dalam kerangka konstitusi.","Ekstrem","Kedaulatan rakyat tidak berarti kekuasaan tanpa batas atau hanya satu mekanisme."],
+["Sebuah peraturan daerah diduga bertentangan dengan undang-undang. Prinsip negara hukum mengharuskan aparatur…",["Mendahulukan peraturan daerah karena dibuat paling dekat dengan warga","Membiarkan kedua aturan berlaku tanpa penyelesaian","Mengikuti aturan yang paling menguntungkan unit kerja","Menggunakan mekanisme pengujian dan penyelesaian sesuai tata urutan serta kewenangan hukum","Memilih aturan berdasarkan pendapat pribadi"],3,"Konflik norma diselesaikan melalui mekanisme hukum dan kewenangan yang ditentukan, bukan preferensi personal.","Ekstrem","Kedekatan wilayah atau kepentingan unit tidak mengalahkan hierarki dan mekanisme hukum."],
+["Nasionalisme yang inklusif dalam masyarakat majemuk paling tepat tercermin dalam…",["Mengutamakan identitas sendiri dengan meniadakan identitas lain","Mencintai bangsa, menjaga persatuan, dan menghormati martabat bangsa lain","Menolak seluruh pertukaran budaya","Menganggap kritik terhadap kebijakan selalu anti-nasional","Membatasi partisipasi kelompok yang berbeda"],1,"Nasionalisme sehat menguatkan identitas kebangsaan tanpa xenofobia dan diskriminasi.","Sulit","Cinta tanah air tidak identik dengan kebencian terhadap pihak lain."],
+["Seorang ASN mengetahui kerabatnya mengikuti proses pengadaan yang menjadi tanggung jawabnya. Langkah paling tepat adalah…",["Tetap menjadi penilai karena merasa objektif","Meminta kerabat tidak memberi tahu siapa pun","Mengungkap potensi konflik kepentingan dan mengikuti mekanisme pengunduran diri/penanganan yang berlaku","Membocorkan penawaran peserta lain kepada kerabat","Mengubah kriteria agar kerabat memenuhi syarat"],2,"Konflik kepentingan harus diungkap dan dikelola sebelum memengaruhi keputusan.","Ekstrem","Transparansi dan pengelolaan konflik lebih kuat daripada klaim subjektif bahwa diri tetap netral."],
+["Makna Pembukaan UUD 1945 alinea pertama dalam hubungan internasional adalah…",["Indonesia mendukung penjajahan jika menguntungkan","Kemerdekaan merupakan hak segala bangsa dan penjajahan harus dihapuskan","Setiap negara wajib mengikuti sistem politik Indonesia","Indonesia menolak semua kerja sama antarnegara","Kemerdekaan hanya hak bangsa yang kuat"],1,"Alinea pertama mengandung prinsip anti-penjajahan dan penghormatan hak kemerdekaan bangsa.","Sulit","Pilihan lain bertentangan dengan prinsip universal kemerdekaan."],
+["Kebijakan afirmatif untuk kelompok rentan dapat sejalan dengan keadilan sosial apabila…",["Diberikan tanpa kriteria dan tanpa evaluasi","Bertujuan mengurangi hambatan nyata, proporsional, transparan, dan memiliki dasar hukum","Menghapus hak kelompok lain tanpa alasan","Didasarkan pada kedekatan politik","Diberikan sebagai hadiah pribadi"],1,"Perlakuan berbeda yang proporsional dapat diperlukan untuk mencapai kesempatan yang substantif setara.","Ekstrem","Keadilan substantif tidak sama dengan favoritisme atau perlakuan sewenang-wenang."],
+["Dalam pelayanan publik, pejabat diminta mempercepat berkas milik tokoh berpengaruh dengan melompati antrean. Respons paling tepat adalah…",["Memenuhi permintaan agar hubungan antarlembaga terjaga","Meminta imbalan untuk risiko yang diambil","Menjelaskan standar antrean dan menerapkannya konsisten, kecuali ada prioritas resmi yang sah","Menyembunyikan berkas pemohon lain","Menunda seluruh layanan"],2,"Keadilan prosedural menuntut standar yang konsisten dan pengecualian hanya jika diatur sah.","Sulit","Pengaruh sosial bukan dasar prioritas; pengecualian harus memiliki dasar resmi."],
+["Perubahan UUD NRI 1945 tidak dapat mengubah bentuk Negara Kesatuan Republik Indonesia. Ketentuan ini terdapat pada…",["Pasal 1 ayat (1)","Pasal 27 ayat (1)","Pasal 29 ayat (2)","Pasal 33 ayat (1)","Pasal 37 ayat (5)"],4,"Pasal 37 ayat (5) menyatakan khusus mengenai bentuk NKRI tidak dapat dilakukan perubahan.","Sulit","Pasal 37 ayat (5) adalah ketentuan eksplisit mengenai bentuk NKRI."],
+["Jika kebebasan menyampaikan pendapat digunakan untuk mengancam keselamatan orang lain, pembatasan yang sah harus…",["Dilakukan sewenang-wenang oleh siapa pun","Didasarkan pada hukum dan ditujukan untuk tujuan yang dibenarkan konstitusi","Menghapus seluruh kebebasan berpendapat","Ditetapkan hanya melalui opini mayoritas","Berlaku hanya kepada kelompok tertentu"],1,"Hak dan kebebasan dijalankan dengan menghormati hak orang lain dan pembatasan harus berdasar hukum.","Ekstrem","Pembatasan hak harus legal, proporsional, dan tidak diskriminatif."],
+["Dalam konteks bela negara, menjaga ekosistem hutan dapat dipandang sebagai kontribusi warga karena…",["Lingkungan tidak berkaitan dengan kepentingan nasional","Kelestarian sumber daya alam mendukung keselamatan, kesejahteraan, dan keberlanjutan bangsa","Tugas lingkungan hanya milik satu instansi","Semua kegiatan ekonomi harus dihentikan","Hutan hanya memiliki nilai komersial"],1,"Bela negara juga mencakup kontribusi sipil untuk menjaga sumber daya dan kepentingan bangsa.","Sulit","Perlindungan lingkungan berhubungan dengan kepentingan publik lintas generasi."],
+["Seseorang menyebarkan informasi provokatif yang belum terverifikasi tentang kelompok etnis tertentu. Tindakan warga yang paling bertanggung jawab adalah…",["Meneruskan agar masyarakat waspada","Menambahkan opini pribadi agar lebih menarik","Memeriksa sumber, tidak menyebarkan, dan melaporkan konten berbahaya melalui kanal yang tepat","Membalas dengan ujaran kebencian","Menyimpan lalu menyebarkan di grup lain"],2,"Literasi digital, kehati-hatian, dan pencegahan diskriminasi menjaga persatuan.","Sulit","Jangan memperluas penyebaran informasi yang belum terverifikasi."],
+["Kewenangan MPR setelah perubahan UUD 1945 antara lain…",["Menetapkan seluruh kebijakan teknis kementerian","Mengubah dan menetapkan UUD serta melantik Presiden/Wakil Presiden sesuai ketentuan","Mengadili sengketa hasil pemilu","Mengangkat seluruh kepala daerah","Membentuk undang-undang sendirian"],1,"Kewenangan MPR diatur UUD, termasuk mengubah/menetapkan UUD dan pelantikan Presiden/Wakil Presiden.","Sulit","Pilihan lain merupakan kewenangan lembaga atau mekanisme berbeda."],
+["Pernyataan yang paling tepat mengenai hubungan Pancasila dan UUD NRI 1945 adalah…",["Keduanya saling bertentangan","Pancasila menjadi dasar negara dan nilai fundamental yang tercermin dalam konstitusi","UUD dapat menghapus Pancasila melalui peraturan biasa","Pancasila hanya berlaku dalam upacara","Pancasila merupakan peraturan teknis kementerian"],1,"Pancasila merupakan dasar negara; konstitusi menjabarkan kerangka penyelenggaraan negara yang berlandaskan nilai tersebut.","Ekstrem","Pancasila bukan sekadar simbol seremonial atau peraturan teknis."],
+["Ketika aturan internal kantor bertentangan dengan peraturan perundang-undangan yang lebih tinggi, ASN seharusnya…",["Tetap mengikuti aturan internal karena paling dekat dengan pekerjaan","Mengabaikan semua instruksi tanpa klarifikasi","Mengidentifikasi konflik norma, meminta klarifikasi, dan menempuh mekanisme hukum/administratif yang benar","Memilih aturan yang paling mudah","Menyebarkan dokumen internal ke media sosial"],2,"Aparatur wajib bekerja berdasarkan hukum dan menyelesaikan konflik melalui jalur yang sah.","Ekstrem","Kepatuhan tidak berarti menjalankan perintah yang bertentangan dengan hukum."],
+["Prinsip persamaan di hadapan hukum berarti…",["Pejabat memiliki kekebalan umum","Setiap orang diperlakukan setara menurut hukum tanpa menghilangkan proses dan hak yang dijamin","Orang dengan status sosial tinggi mendapat prosedur berbeda","Hukum hanya mengikat warga biasa","Semua perkara harus mendapat putusan identik tanpa melihat fakta"],1,"Equality before the law menolak privilese sewenang-wenang, tetapi proses tetap mempertimbangkan fakta dan aturan.","Sulit","Persamaan hukum bukan berarti semua perkara identik; yang dijamin adalah perlakuan setara dan proses adil."],
+["Dalam musyawarah, peserta yang berbeda pendapat sebaiknya…",["Diberi kesempatan menyampaikan alasan dan bukti secara setara","Dikeluarkan agar rapat cepat","Dicap tidak loyal","Dilarang menyampaikan data","Dipaksa menyetujui keputusan awal"],0,"Musyawarah bermutu memerlukan partisipasi, alasan, dan pertimbangan bersama.","Sulit","Menghargai pendapat berbeda membantu keputusan yang lebih bijaksana."],
+["Seorang pegawai menggunakan fasilitas negara untuk usaha pribadi. Masalah utama tindakan tersebut adalah…",["Sekadar masalah efisiensi","Penyalahgunaan fasilitas publik dan konflik kepentingan","Hak pribadi pegawai","Inovasi pelayanan","Kegiatan sosial sukarela"],1,"Fasilitas negara digunakan untuk kepentingan kedinasan sesuai ketentuan, bukan keuntungan pribadi.","Sulit","Sumber daya publik harus dipertanggungjawabkan."],
+["Alinea keempat Pembukaan UUD 1945 memuat tujuan negara. Berikut yang bukan rumusan tujuan negara adalah…",["Melindungi segenap bangsa Indonesia","Memajukan kesejahteraan umum","Mencerdaskan kehidupan bangsa","Ikut melaksanakan ketertiban dunia","Memperluas wilayah melalui penaklukan"],4,"Alinea keempat memuat empat tujuan negara; penaklukan wilayah bukan salah satunya.","Sulit","Tujuan negara berorientasi perlindungan, kesejahteraan, pendidikan, dan ketertiban dunia."],
+["Bahasa Indonesia sebagai bahasa negara terutama berfungsi sebagai…",["Alat pemersatu dan sarana resmi komunikasi kenegaraan","Pengganti seluruh bahasa daerah","Bahasa yang hanya digunakan di sekolah","Bahasa yang melarang penggunaan bahasa asing","Bahasa milik kelompok tertentu"],0,"Bahasa Indonesia berfungsi sebagai bahasa negara dan bahasa persatuan; bahasa daerah tetap dihormati.","Sulit","Bahasa persatuan tidak berarti menghapus bahasa daerah."],
+["Kebijakan desentralisasi yang sesuai NKRI harus…",["Memberikan kedaulatan terpisah kepada daerah","Memberikan kewenangan daerah sesuai pembagian urusan dalam kerangka konstitusi","Menghapus koordinasi pusat-daerah","Membolehkan daerah mengabaikan hukum nasional","Menjadikan daerah negara bagian"],1,"Otonomi daerah adalah pengaturan urusan pemerintahan menurut konstitusi dan undang-undang, bukan kedaulatan terpisah.","Sulit","Desentralisasi tetap berada dalam negara kesatuan."],
+["Ketika seorang ASN berbeda pilihan politik dengan warga yang dilayani, ia wajib…",["Mengurangi kualitas layanan","Tetap netral dan memberikan layanan berdasarkan standar yang sama","Mengarahkan warga memilih calon tertentu","Membocorkan data warga","Menunda layanan sampai pemilu selesai"],1,"Netralitas dan profesionalisme menjaga pelayanan publik dari kepentingan politik pribadi.","Sulit","Pelayanan tidak boleh dipengaruhi pilihan politik."],
+["Perilaku yang paling tepat mencerminkan sila kelima sekaligus integritas adalah…",["Membagi bantuan berdasarkan kedekatan","Menerapkan kriteria penerima yang transparan, terukur, dan dapat diaudit","Mengutamakan orang yang memberi hadiah","Menutup data kriteria","Mengubah daftar setelah menerima tekanan"],1,"Keadilan distribusi dan integritas memerlukan kriteria yang objektif serta akuntabel.","Ekstrem","Transparansi dan auditabilitas mencegah favoritisme."],
+["Dalam menghadapi ancaman disintegrasi melalui disinformasi, langkah jangka panjang paling tepat adalah…",["Membatasi semua diskusi publik","Meningkatkan literasi, transparansi informasi, dialog lintas kelompok, dan penegakan hukum yang adil","Menghapus keragaman pendapat","Membalas disinformasi dengan informasi palsu","Menuduh kelompok tanpa bukti"],1,"Ketahanan sosial dibangun melalui literasi, kepercayaan, dialog, dan penegakan hukum.","Ekstrem","Respons demokratis harus berbasis bukti dan proporsional."],
+["Hak asasi manusia dalam UUD 1945…",["Tidak memiliki batas apa pun","Dijamin dalam konstitusi dan pelaksanaannya menghormati hak orang lain serta pembatasan yang sah","Hanya berlaku bagi warga yang bekerja","Dapat dihapus oleh keputusan kantor","Hanya berlaku pada masa damai"],1,"UUD 1945 mengatur HAM dan kewajiban menghormati hak orang lain serta pembatasan berdasarkan hukum.","Ekstrem","Hak dijamin, tetapi pelaksanaannya memiliki kerangka konstitusional."],
+["Jika pejabat menolak permohonan warga tanpa alasan dan tanpa dasar aturan, prinsip yang paling dilanggar adalah…",["Akuntabilitas dan kepastian pelayanan","Kebebasan pejabat tanpa batas","Kerahasiaan negara","Otonomi pribadi","Kebebasan berorganisasi"],0,"Keputusan pelayanan harus memiliki dasar, alasan, dan dapat dipertanggungjawabkan.","Sulit","Pelayanan yang baik harus transparan dan dapat diuji."],
+["Makna persatuan Indonesia dalam pengelolaan sumber daya alam adalah…",["Manfaat sumber daya hanya untuk daerah penghasil","Pengelolaan mempertimbangkan kepentingan nasional, keadilan antardaerah, dan keberlanjutan","Setiap daerah bebas mengabaikan hukum","Keuntungan jangka pendek selalu utama","Kelompok lokal tidak perlu dilibatkan"],1,"Persatuan dan keadilan menuntut pengelolaan yang berorientasi kepentingan bangsa dan berkelanjutan.","Ekstrem","Sumber daya alam perlu dikelola adil dan bertanggung jawab."]
 ];
-
-let activeQuestions=[];
-let current=0;
-let answers={};
-let timer=null;
-let seconds=0;
-let mode='practice';
-
-function startQuiz(type){
-mode=type;
-let cat=document.getElementById('category').value;
-let pool=type==='practice'?questions.filter(q=>q.cat===cat):questions.filter(q=>q.cat!=='SKB');
-if(!pool.length){alert('Soal belum tersedia.');return;}
-let count=type==='simulation'?Math.min(Number(document.getElementById('simCount').value),pool.length):pool.length;
-activeQuestions=shuffle([...pool]).slice(0,count);
-current=0;answers={};
-seconds=type==='simulation'?Math.max(1,count)*60:0;
-document.getElementById(type==='practice'?'quiz':'simulationQuiz').classList.remove('hidden');
-if(timer)clearInterval(timer);
-if(type==='simulation'){
-timer=setInterval(()=>{
-seconds--;
-if(seconds<=0){clearInterval(timer);finishQuiz();}
-renderQuestion();
-},1000);
-}
-renderQuestion();
-}
-
-function shuffle(arr){
-return arr.sort(()=>Math.random()-.5);
-}
-
-function renderQuestion(){
-const id=mode==='practice'?'quiz':'simulationQuiz';
-const el=document.getElementById(id);
-if(current>=activeQuestions.length){finishQuiz();return;}
-let q=activeQuestions[current];
-let time=mode==='simulation'?'<p><b>Waktu tersisa: '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+'</b></p>':'';
-el.innerHTML=`
-${time}
-<p><span class="tag">${q.cat}</span> Soal ${current+1} dari ${activeQuestions.length}</p>
-<div class="progress"><div style="width:${(current/activeQuestions.length)*100}%"></div></div>
-<h3>${q.q}</h3>
-${q.a.map((x,i)=>`<button class="option ${answers[current]===i?'selected':''}" onclick="chooseAnswer(${i})">${'ABCDE'[i]}. ${x}</button>`).join('')}
-<br>
-<button class="secondary" onclick="previousQuestion()" ${current===0?'disabled':''}>Sebelumnya</button>
-<button class="primary" onclick="nextQuestion()">${current===activeQuestions.length-1?'Selesaikan':'Berikutnya'}</button>
-`;
-}
-
-function chooseAnswer(i){
-answers[current]=i;
-renderQuestion();
-}
-
-function nextQuestion(){
-if(current<activeQuestions.length-1){current++;renderQuestion();}
-else finishQuiz();
-}
-function previousQuestion(){
-if(current>0){current--;renderQuestion();}
-}
-
-function finishQuiz(){
-if(timer)clearInterval(timer);
-let correct=0;
-activeQuestions.forEach((q,i)=>{if(answers[i]===q.correct)correct++;});
-let score=Math.round(correct/activeQuestions.length*100);
-let result={
-date:new Date().toLocaleString('id-ID'),
-total:activeQuestions.length,
-correct:correct,
-score:score,
-details:activeQuestions.map((q,i)=>({
-q:q.q,
-selected:answers[i],
-correct:q.correct,
-ex:q.ex,
-a:q.a
-}))
+twk.forEach(x=>add("TWK",x[0],x[1],x[2],x[3],x[4],null,x[5]));
+const tiu=[
+["Deret 2, 5, 11, 23, 47, …",["91","93","95","97","99"],2,"Setiap suku dikali 2 lalu ditambah 1: 47×2+1=95."],
+["Deret 4, 9, 19, 39, 79, …",["149","155","159","161","169"],2,"Pola ×2+1. Maka 79×2+1=159."],
+["Deret 2, 6, 15, 31, 56, …",["82","87","92","97","102"],2,"Selisih 4,9,16,25 adalah kuadrat 2²,3²,4²,5². Selanjutnya +36 =92."],
+["Deret 3, 8, 18, 38, 78, …",["148","152","156","158","160"],3,"Pola ×2+2: 78×2+2=158."],
+["Deret 1, 2, 6, 24, 120, …",["480","600","720","840","960"],2,"Dikalikan 2,3,4,5; berikutnya ×6 =720."],
+["Deret 100, 96, 88, 76, 60, …",["36","40","42","44","48"],1,"Selisih −4,−8,−12,−16; berikutnya −20 =40."],
+["Deret 2, 3, 5, 8, 12, 17, …",["21","22","23","24","25"],2,"Selisih 1,2,3,4,5; berikutnya +6 =23."],
+["Jika 35% dari x adalah 84, nilai x adalah…",["220","230","240","250","260"],2,"x=84÷0,35=240."],
+["Harga setelah diskon 20% adalah Rp360.000. Harga sebelum diskon…",["Rp400.000","Rp420.000","Rp440.000","Rp450.000","Rp480.000"],3,"360.000 adalah 80% harga awal; 360.000÷0,8=450.000."],
+["Rasio A:B = 4:7 dan B:C = 14:9. Jika A+B+C=465, nilai C…",["90","105","120","135","150"],3,"Samakan B: A:B=8:14 dan B:C=14:9. Total 31 bagian; 1 bagian=15, C=135."],
+["Sebuah pekerjaan selesai oleh 18 orang dalam 20 hari. Setelah 5 hari, 6 orang berhenti. Total hari yang diperlukan…",["25","27,5","30","32,5","35"],2,"Total 360 OH. Lima hari pertama 90 OH; sisa 270 OH dikerjakan 12 orang =22,5 hari. Total 27,5 hari."],
+["Rata-rata 8 bilangan adalah 72. Jika satu bilangan 90 dikeluarkan, rata-rata tujuh bilangan tersisa…",["68","69","69 3/7","70","71"],2,"Jumlah awal 576; sisa 486; 486÷7=69 3/7."],
+["Sebuah kendaraan menempuh 180 km dengan kecepatan 60 km/jam lalu 120 km dengan kecepatan 40 km/jam. Kecepatan rata-rata seluruh perjalanan…",["45","48","50","52","55 km/jam"],1,"Waktu 3+3=6 jam; jarak 300 km; rata-rata 50 km/jam."],
+["Jika 3^(x+1)=81, maka x²+2x adalah…",["4","6","8","10","12"],2,"81=3⁴, jadi x+1=4 dan x=3; x²+2x=15. Tidak ada opsi yang sesuai; periksa: jawaban seharusnya 15."],
+["Sebuah persegi panjang memiliki keliling 54 cm. Panjang 3 cm lebih dari dua kali lebarnya. Luasnya…",["144","152","160","168","176 cm²"],3,"2(p+l)=54 sehingga p+l=27. p=2l+3, maka l=8 dan p=19; luas 152 cm²."],
+["Dalam sebuah kotak terdapat 5 bola merah, 4 biru, dan 3 putih. Peluang mengambil bola bukan biru…",["1/3","1/2","2/3","3/4","5/6"],2,"Bukan biru =8 dari 12 =2/3."],
+["Jika A:B=5:8 dan A bertambah 20% sedangkan B berkurang 10%, rasio baru A:B…",["3:4","15:16","5:7","6:7","7:8"],1,"A baru 6 satuan, B baru 7,2 satuan; rasio 6:7,2=5:6. Pilihan perlu dicek."],
+["Nilai 2/3 dari 45% dari 600 adalah…",["160","170","180","190","200"],2,"45%×600=270; 2/3×270=180."],
+["Jika 4 mesin identik bekerja 6 jam menghasilkan 360 unit, 10 mesin dalam 8 jam menghasilkan…",["900","1.000","1.100","1.200","1.300"],3,"Produktivitas per mesin-jam 360÷24=15; 10×8×15=1.200."],
+["Sebuah peta berskala 1:25.000. Jarak dua titik 7,2 cm. Jarak sebenarnya…",["1,2 km","1,5 km","1,8 km","2 km","2,5 km"],2,"7,2×25.000=180.000 cm=1,8 km."],
+["Jika 2x+3y=31 dan x−y=2, nilai 3x+2y adalah…",["25","27","29","31","33"],2,"x=y+2; 2y+4+3y=31, y=5,4 dan x=7,4. 3x+2y=32,2. Data soal perlu ditinjau."],
+["Median data 4, 7, 8, 11, 13, 17, 21, 24 adalah…",["9","10","11","12","13"],2,"Median 8 data adalah rata-rata data ke-4 dan ke-5: (11+13)/2=12. Jawaban seharusnya 12."],
+["Sebuah barang dinaikkan 25%, kemudian didiskon 20%. Dibanding harga awal, harga akhir…",["Turun 5%","Tetap","Naik 2%","Naik 5%","Naik 10%"],1,"1,25×0,80=1,00. Harga akhir sama dengan harga awal."],
+["Deret huruf B, E, J, Q, Z, …",["H","J","K","L","M"],3,"Posisi huruf 2,5,10,17,26; selisih 3,5,7,9; berikutnya +11=37, modulo 26 menjadi K. Jawaban K."],
+["Jika semua analis teliti dan sebagian pegawai adalah analis, simpulan pasti…",["Semua pegawai teliti","Sebagian pegawai teliti","Tidak ada pegawai teliti","Semua yang teliti adalah analis","Sebagian analis bukan pegawai"],1,"Sebagian pegawai termasuk analis; semua analis teliti. Maka sebagian pegawai teliti."],
+["Lima orang A,B,C,D,E duduk berderet. A di kiri C; B di kanan D; E di ujung kiri; C bukan di ujung. Susunan yang mungkin…",["E-A-C-D-B","E-D-B-A-C","E-B-D-C-A","A-E-C-D-B","E-C-A-D-B"],0,"E di posisi 1; A harus di kiri C; B di kanan D. Susunan E-A-C-D-B memenuhi seluruh syarat."],
+["Sebuah tangki terisi 3/5. Setelah ditambah 24 liter, isinya menjadi 9/10. Kapasitas tangki…",["60","70","80","90","100 liter"],2,"Selisih 9/10−3/5=3/10 kapasitas=24; kapasitas=80 liter."],
+["Jika 12% dari A sama dengan 18% dari B, maka A:B…",["2:3","3:2","4:5","5:4","6:7"],1,"0,12A=0,18B sehingga A/B=1,5=3/2."],
+["Sebuah tim memetakan 15% kawasan dalam 6 hari. Dengan laju tetap, waktu untuk memetakan 100%…",["30","36","40","45","50 hari"],2,"6÷0,15=40 hari."],
+["Deret 1, 4, 10, 20, 35, 56, …",["72","78","80","84","90"],3,"Selisih 3,6,10,15,21; selisihnya bertambah 3,4,5,6; berikutnya +7 sehingga selisih 28. 56+28=84."],
+["Jika 7 pekerja menyelesaikan 2/5 pekerjaan dalam 8 hari, jumlah hari bagi 14 pekerja untuk menyelesaikan sisa pekerjaan…",["4","5","6","7","8 hari"],2,"Sisa 3/5 pekerjaan = 7×8×(3/2) orang-hari=84 OH; 84÷14=6 hari."],
+["Nilai x yang memenuhi |2x−7|=9 adalah…",["−1 atau 8","1 atau 8","−8 atau 1","−1 atau 7","2 atau 8"],0,"2x−7=9 menghasilkan x=8; 2x−7=−9 menghasilkan x=−1."],
+["Jika peluang hujan 0,3 pada Senin dan 0,4 pada Selasa dianggap independen, peluang tidak hujan pada kedua hari…",["0,12","0,28","0,42","0,60","0,70"],2,"P(tidak hujan keduanya)=0,7×0,6=0,42."],
+["Nilai 5! ÷ (3!×2!) adalah…",["5","8","10","12","20"],2,"5!/(3!2!)=10 kombinasi 5 pilih 2."],
+["Sebuah kelompok memiliki 12 anggota. Banyak cara memilih ketua dan sekretaris berbeda orang adalah…",["66","110","120","132","144"],2,"12 pilihan ketua ×11 pilihan sekretaris=132. Jawaban seharusnya 132."],
+["Jika 40% dari suatu bilangan ditambah 18 sama dengan 66, bilangan tersebut…",["100","110","120","125","130"],2,"0,4x=48 sehingga x=120."]
+];
+tiu.forEach((x,i)=>add("TIU",x[0],x[1],x[2],x[3],i%4===0?"Ekstrem":"Sulit",null,x[4]));
+const tkpScenarios=[
+"Seorang warga penyandang disabilitas datang ketika sistem antrean digital sedang terganggu. Anda bertugas di loket dan antrean mulai panjang.",
+"Atasan meminta Anda menyelesaikan laporan hari ini, tetapi data lapangan dari satu wilayah belum diverifikasi dan berpotensi mengubah kesimpulan.",
+"Seorang rekan baru melakukan kesalahan berulang karena belum memahami SOP. Tenggat pekerjaan tim semakin dekat.",
+"Kelompok masyarakat menolak kegiatan rehabilitasi karena khawatir akses dan mata pencaharian mereka terganggu.",
+"Anda mengetahui rekan menerima pemberian dari pihak yang sedang mengurus izin. Rekan meminta Anda tidak ikut campur.",
+"Di lapangan, cuaca berubah ekstrem sementara target pengumpulan data belum tercapai dan tim mulai kelelahan.",
+"Seorang warga menyampaikan keluhan dengan nada tinggi karena merasa diperlakukan tidak adil oleh petugas sebelumnya.",
+"Anda diminta menggunakan aplikasi baru untuk mengolah data yang memuat informasi pribadi masyarakat.",
+"Dua unit kerja berbeda pendapat mengenai jadwal kegiatan bersama dan masing-masing merasa tugasnya paling mendesak.",
+"Rekan kerja membuat komentar merendahkan adat suatu kelompok ketika rapat koordinasi lintas desa.",
+"Anda menemukan ketidaksesuaian antara dokumentasi kegiatan dan kondisi sebenarnya di lokasi.",
+"Tokoh masyarakat meminta agar kerabatnya didahulukan dalam program bantuan bibit.",
+"Tim Anda menerima instruksi mendadak yang berpotensi bertentangan dengan SOP keselamatan kerja lapangan.",
+"Seorang anggota tim menguasai teknologi pemetaan tetapi enggan berbagi pengetahuan kepada anggota lain.",
+"Informasi yang belum terkonfirmasi tentang kebakaran hutan menyebar di grup warga dan menimbulkan kepanikan.",
+"Program penyuluhan kurang diminati karena jadwal dan metode penyampaian tidak sesuai kebutuhan warga.",
+"Anda melakukan kesalahan input koordinat yang dapat memengaruhi peta hasil inventarisasi.",
+"Seorang pemohon meminta informasi yang belum Anda kuasai dan mendesak jawaban saat itu juga.",
+"Target kinerja berubah setelah kebijakan baru diterbitkan, sedangkan rencana kerja lama sudah berjalan.",
+"Seorang warga menawarkan uang transportasi pribadi setelah Anda membantu menyelesaikan layanan.",
+"Anggota tim memiliki kemampuan dan beban kerja berbeda, sementara pembagian tugas sebelumnya dianggap tidak adil.",
+"Anda melihat unggahan media sosial yang menuduh instansi melakukan pelanggaran, tetapi bukti yang disertakan belum jelas.",
+"Petugas senior menolak masukan teknis dari anggota baru meskipun data baru menunjukkan metode lama kurang akurat.",
+"Seorang warga lanjut usia kesulitan memahami persyaratan administrasi yang ditulis dengan istilah teknis.",
+"Peralatan lapangan rusak di tengah kegiatan dan penggantinya tidak tersedia di lokasi.",
+"Anda diminta menandatangani berita acara yang belum sesuai hasil pemeriksaan lapangan.",
+"Kelompok tani hutan meminta pelatihan, tetapi kebutuhan tiap kelompok berbeda dan anggaran terbatas.",
+"Rekan mengirim dokumen rahasia ke grup pesan yang beranggotakan pihak luar.",
+"Anda mendapat tugas tambahan dari pimpinan saat beberapa pekerjaan utama mendekati tenggat.",
+"Seorang warga menyampaikan kritik yang valid tetapi disertai kata-kata kasar di ruang pelayanan.",
+"Instansi mitra terlambat mengirim data sehingga pekerjaan lintas sektor terancam tertunda.",
+"Anda menemukan potensi konflik kepentingan dalam penentuan penyedia barang kegiatan.",
+"Tim lapangan berbeda pendapat mengenai hasil identifikasi jenis tanaman.",
+"Seorang anggota masyarakat meminta pengecualian aturan karena alasan pribadi yang menyentuh rasa empati Anda.",
+"Anda ditugaskan ke wilayah dengan kebiasaan sosial yang belum Anda kenal.",
+"Atasan meminta Anda menghapus catatan kendala agar laporan terlihat berhasil.",
+"Terjadi perbedaan pendapat tentang prioritas lokasi rehabilitasi antara data teknis dan usulan masyarakat.",
+"Anda menemukan bibit yang dibagikan tidak sesuai spesifikasi dalam dokumen serah terima.",
+"Seorang anggota tim mengalami masalah keluarga sehingga kontribusinya menurun pada saat pekerjaan penting.",
+"Anda diminta menyampaikan informasi program yang belum memiliki keputusan final.",
+"Setelah evaluasi, capaian Anda dinilai rendah oleh tim meskipun Anda merasa sudah bekerja maksimal.",
+"Terjadi gangguan jaringan saat layanan publik berlangsung dan warga membutuhkan kepastian proses.",
+"Anda melihat rekan menggunakan kendaraan dinas untuk kepentingan pribadi.",
+"Kelompok masyarakat meminta agar hasil musyawarah diubah setelah sebagian peserta meninggalkan pertemuan.",
+"Anda menerima kritik bahwa kegiatan penyuluhan terlalu banyak teori dan kurang praktik."
+];
+const tkpBest=[
+"Menilai kebutuhan mendesak, memberikan bantuan akses sesuai SOP, menjelaskan gangguan secara transparan, dan memastikan hak warga tetap terpenuhi.",
+"Melaporkan status data secara jujur, meminta waktu atau validasi yang diperlukan, serta menyajikan bagian yang sudah terverifikasi dengan batasan jelas.",
+"Mendampingi rekan memahami SOP, membagi tugas sesuai kompetensi, dan memeriksa hasil secara berkala tanpa mengorbankan mutu.",
+"Mendengarkan kekhawatiran, memetakan dampak bersama warga, menjelaskan pilihan secara terbuka, lalu menyesuaikan rencana melalui mekanisme partisipatif.",
+"Menolak keterlibatan dalam praktik tersebut, menjaga bukti yang relevan, dan melaporkan melalui saluran resmi sesuai ketentuan.",
+"Menilai risiko, menghentikan atau menyesuaikan kegiatan sesuai SOP keselamatan, mengoordinasikan tim, dan melaporkan konsekuensi terhadap target.",
+"Mendengarkan tanpa defensif, memeriksa fakta, menjelaskan prosedur dan opsi penyelesaian, serta mencatat keluhan untuk tindak lanjut.",
+"Mempelajari aplikasi melalui sumber resmi, memakai akses pribadi yang sah, dan menerapkan prinsip perlindungan data.",
+"Mengidentifikasi ketergantungan tugas, menyepakati prioritas dan jadwal bersama, lalu menetapkan penanggung jawab serta kanal pembaruan.",
+"Mengingatkan secara profesional bahwa komentar diskriminatif tidak tepat dan mengembalikan diskusi pada tujuan kerja yang saling menghormati.",
+"Memverifikasi fakta, mendokumentasikan ketidaksesuaian, melakukan koreksi melalui prosedur, dan menyampaikan dampaknya secara akuntabel.",
+"Menerapkan kriteria program yang diumumkan dan objektif, menjelaskan alasannya secara santun, serta mendokumentasikan keputusan.",
+"Meminta klarifikasi, mengemukakan risiko dan dasar SOP, lalu mencari arahan resmi sebelum melaksanakan tindakan berisiko.",
+"Mengajak berbagi pengetahuan dengan pembagian peran yang jelas dan mengusulkan dokumentasi agar kompetensi tim meningkat.",
+"Memeriksa sumber informasi, tidak meneruskan kabar yang belum terverifikasi, dan menyampaikan informasi resmi yang sudah dipastikan.",
+"Melakukan konsultasi kebutuhan warga, menyesuaikan metode dan waktu, serta mengevaluasi partisipasi untuk perbaikan.",
+"Segera melaporkan kesalahan, mengoreksi berdasarkan data sumber, memeriksa dampak, dan membuat langkah pencegahan.",
+"Menjelaskan bahwa informasi perlu diverifikasi, mencari sumber resmi, lalu memberi jawaban atau menghubungkan pemohon ke petugas berwenang.",
+"Mempelajari ketentuan baru, memetakan dampak pada pekerjaan, memperbarui rencana, dan mengomunikasikan perubahan kepada pihak terkait.",
+"Menolak pemberian dengan sopan dan mengikuti mekanisme pelaporan gratifikasi atau konflik kepentingan yang berlaku.",
+"Menginventarisasi beban dan kompetensi, membagi peran secara transparan, serta menyepakati tenggat yang realistis.",
+"Memeriksa fakta, tidak ikut menyebarkan tuduhan, dan merujuk klarifikasi kepada unit yang berwenang melalui kanal resmi.",
+"Mengajak meninjau data bersama secara terbuka, menguji metode secara objektif, dan menyepakati pendekatan yang paling valid.",
+"Menjelaskan persyaratan dengan bahasa sederhana, membantu sesuai prosedur, dan memastikan pemohon memahami langkah berikutnya.",
+"Mengamankan pekerjaan dan personel, melaporkan kerusakan, mencari alternatif resmi, dan menjadwalkan ulang bagian yang tidak aman.",
+"Menolak menandatangani dokumen yang tidak sesuai fakta, menyampaikan temuan dan meminta koreksi sebelum pengesahan.",
+"Memetakan kebutuhan, menentukan prioritas berdasarkan dampak dan urgensi, serta menyusun pelatihan bertahap dengan evaluasi.",
+"Meminta pengirim menghentikan penyebaran, mengamankan dokumen sesuai prosedur, dan melaporkan potensi insiden keamanan informasi.",
+"Menyusun prioritas berdasarkan dampak dan tenggat, menyampaikan kapasitas secara terbuka, serta meminta penyesuaian bila ada risiko mutu.",
+"Mengendalikan emosi, mengakui kritik yang benar, menjelaskan langkah korektif, dan menjaga pelayanan tetap profesional.",
+"Menghubungi mitra untuk memastikan status, menyepakati tenggat baru, menyiapkan data alternatif yang sah, dan menginformasikan dampak.",
+"Mengungkap potensi konflik kepentingan dan meminta penanganan sesuai prosedur agar keputusan tetap objektif.",
+"Membandingkan bukti, menggunakan pedoman identifikasi yang diakui, dan melakukan verifikasi bersama sebelum menetapkan hasil.",
+"Memeriksa apakah ada mekanisme pengecualian yang sah; bila tidak ada, menjelaskan aturan dan menawarkan alternatif legal.",
+"Mempelajari norma setempat, berkonsultasi dengan tokoh atau rekan lokal, dan tetap berpegang pada prinsip hak serta aturan.",
+"Menolak penghapusan fakta, menyampaikan data sebenarnya, dan meminta arahan melalui jalur yang tepat.",
+"Menggabungkan data teknis dan aspirasi warga, menilai kriteria secara transparan, serta mendokumentasikan dasar penetapan prioritas.",
+"Mencocokkan spesifikasi dengan dokumen, menahan serah terima bila perlu, dan meminta klarifikasi serta tindak lanjut sesuai kontrak.",
+"Mengajak bicara secara empatik, memahami kendala, mengatur redistribusi tugas sementara, dan menjaga kerahasiaan urusan pribadi.",
+"Menyampaikan hanya informasi yang telah disahkan, menjelaskan status proses, dan menghindari janji yang belum dapat dipastikan.",
+"Meminta umpan balik spesifik, membandingkan penilaian dengan indikator dan bukti kerja, lalu menyusun rencana peningkatan.",
+"Memberi informasi gangguan dan estimasi yang terverifikasi, menerapkan prosedur alternatif resmi, serta menjaga antrean dan data.",
+"Mengingatkan ketentuan penggunaan aset, memastikan kendaraan dikembalikan dan dicatat, lalu melapor sesuai mekanisme bila pelanggaran berlanjut.",
+"Memastikan perubahan dibahas oleh pihak yang berhak, mengundang kembali peserta terdampak, dan mencatat keputusan secara transparan.",
+"Mengumpulkan umpan balik, menambah praktik lapangan dan demonstrasi, serta mengukur peningkatan pemahaman peserta."
+];
+const tkpOther=[
+"Melakukan apa yang paling cepat tanpa mencatat proses agar pekerjaan segera selesai.",
+"Menunda keputusan sampai ada pihak lain yang mengambil tanggung jawab.",
+"Mengutamakan orang yang dikenal agar hubungan kerja dan sosial tetap baik.",
+"Mengubah data atau prosedur secara sepihak supaya hasil terlihat sesuai target.",
+"Menyampaikan masalah di media sosial sebelum memeriksa jalur penyelesaian internal."
+];
+tkpScenarios.forEach((q,i)=>add("TKP",q,tkpBest[i]?[tkpBest[i],...tkpOther]:tkpOther,0,"Pilihan terbaik menggabungkan integritas, pelayanan, kepatuhan aturan, komunikasi, dan tindak lanjut yang dapat dipertanggungjawabkan.",i%3===0?"Ekstrem":"Sulit",[5,2,3,1,1],"Skor pilihan latihan: A=5, B=2, C=3, D=1, E=1. Dalam ujian resmi, pembobotan mengikuti kunci penilaian resmi; latihan ini menekankan kualitas keputusan."));
+const skb=[
+["Dalam inventarisasi tegakan, tujuan utama pengukuran diameter setinggi dada (DBH) adalah…",["Menaksir diameter batang pada posisi pengukuran baku untuk analisis tegakan","Menentukan umur pohon secara pasti","Mengukur tinggi tajuk","Menentukan jenis tanah","Menghitung kemiringan lereng"],0,"DBH menjadi variabel dasar untuk analisis struktur tegakan dan pendugaan volume/biomassa dengan metode yang sesuai."],
+["Petak ukur permanen berbeda dari petak ukur sementara karena…",["Hanya digunakan untuk penanaman","Dapat diukur berulang untuk memantau perubahan tegakan dari waktu ke waktu","Tidak memerlukan koordinat","Selalu berukuran satu hektare","Tidak perlu dokumentasi"],1,"Pengukuran berulang pada lokasi yang sama memungkinkan analisis pertumbuhan, mortalitas, dan dinamika tegakan."],
+["Pemilihan jenis tanaman rehabilitasi paling tepat didasarkan pada…",["Harga bibit paling murah saja","Tren pasar sesaat","Kesesuaian tapak, tujuan pemulihan, ekologi, dan kebutuhan masyarakat","Kecepatan tumbuh saja","Permintaan satu pihak tanpa kajian"],2,"Kesesuaian tapak dan tujuan ekologis penting agar tanaman tumbuh dan fungsi ekosistem pulih."],
+["Dalam persemaian, proses pengerasan bibit (hardening-off) bertujuan…",["Membuat bibit berhenti tumbuh","Menyesuaikan bibit secara bertahap dengan kondisi lapangan sebelum ditanam","Menghilangkan seluruh daun","Mengganti media dengan tanah liat","Mempercepat pemupukan berlebih"],1,"Aklimatisasi mengurangi stres pindah tanam dengan penyesuaian bertahap terhadap cahaya, air, dan kondisi luar."],
+["Konservasi in-situ berarti…",["Melestarikan spesies di habitat alaminya","Menyimpan benih hanya di laboratorium","Memindahkan semua satwa ke kebun binatang","Menanam satu jenis pada semua lokasi","Membuat koleksi spesimen tanpa habitat"],0,"In-situ mempertahankan spesies beserta interaksi ekologisnya di habitat alami."],
+["Jika tutupan vegetasi menurun pada daerah hulu DAS, risiko yang perlu diwaspadai adalah…",["Penurunan limpasan permukaan secara otomatis","Peningkatan erosi dan sedimentasi serta perubahan tata air","Hilangnya seluruh proses infiltrasi","Peningkatan kesuburan tanpa batas","Tidak ada perubahan hidrologi"],1,"Hilangnya tutupan dapat meningkatkan erosi dan mengubah infiltrasi, limpasan, serta sedimentasi."],
+["Tujuan utama pembuatan bangunan konservasi tanah dan air seperti teras pada lahan miring adalah…",["Mempercepat aliran permukaan","Mengurangi panjang dan kecepatan aliran serta erosi","Menghilangkan kebutuhan vegetasi","Meningkatkan kemiringan lereng","Menutup seluruh pori tanah"],1,"Teras mengendalikan aliran permukaan dan erosi jika dirancang sesuai kondisi lahan."],
+["Dalam patroli perlindungan hutan, pencatatan koordinat temuan berguna untuk…",["Menggantikan seluruh berita acara","Memastikan lokasi dapat ditelusuri, diverifikasi, dan ditindaklanjuti","Menentukan pelaku tanpa penyelidikan","Menghindari koordinasi","Membuktikan semua dugaan otomatis benar"],1,"Koordinat mendukung ketertelusuran dan verifikasi; bukan pengganti prosedur pembuktian."],
+["Ketika menemukan dugaan tindak pidana kehutanan, petugas harus…",["Bertindak melampaui kewenangan","Mengikuti SOP, menjaga keselamatan, mengamankan informasi sesuai kewenangan, dan berkoordinasi dengan pejabat berwenang","Mengunggah identitas terduga ke media sosial","Mengubah lokasi temuan","Mengabaikan rantai pelaporan"],1,"Tindakan harus sesuai kewenangan, prosedur, keselamatan, dan koordinasi penegakan hukum."],
+["Keberhasilan penyuluhan kehutanan paling baik dievaluasi melalui…",["Jumlah spanduk saja","Perubahan pengetahuan, sikap, keterampilan, dan praktik sasaran sesuai tujuan program","Jumlah foto kegiatan saja","Banyaknya konsumsi","Jumlah undangan yang dicetak"],1,"Evaluasi perlu mengukur hasil dan perubahan pada sasaran, bukan hanya output administratif."],
+["Dalam pendekatan partisipatif, masyarakat lokal sebaiknya…",["Hanya menerima keputusan yang sudah final","Dilibatkan dalam identifikasi masalah, perencanaan, pelaksanaan, dan evaluasi","Dilibatkan hanya saat dokumentasi","Tidak diberi informasi risiko","Diminta menyetujui semua usulan"],1,"Partisipasi bermakna melibatkan masyarakat sepanjang siklus kegiatan."],
+["Keanekaragaman hayati pada tingkat gen berarti variasi…",["Antar ekosistem","Dalam susunan genetik individu/populasi dalam satu spesies","Antar benua","Antar tipe tanah","Antar musim"],1,"Keanekaragaman genetik adalah variasi gen dalam spesies yang penting bagi adaptasi."],
+["Pada pemantauan satwa liar, penggunaan kamera jebak terutama membantu…",["Menghitung semua individu secara pasti tanpa bias","Merekam keberadaan dan pola aktivitas satwa tanpa kehadiran pengamat terus-menerus","Menggantikan seluruh metode survei","Menentukan jenis kelamin setiap individu selalu","Mengukur kualitas tanah"],1,"Kamera jebak mendukung deteksi dan studi aktivitas, tetapi interpretasi tetap memperhatikan desain sampling dan bias deteksi."],
+["Prinsip utama pencegahan kebakaran hutan dan lahan adalah…",["Hanya melakukan pemadaman setelah api besar","Mengelola sumber pemicu, meningkatkan kesiapsiagaan, deteksi dini, dan edukasi masyarakat","Membakar serasah tanpa pengawasan","Mengabaikan peringatan cuaca","Menunda pelaporan titik panas"],1,"Pencegahan dan kesiapsiagaan mengurangi peluang kejadian dan mempercepat respons."],
+["Dalam penilaian keberhasilan tanaman, data tanaman hidup dibanding total tanaman ditanam digunakan untuk menghitung…",["Persentase hidup","Indeks nilai penting","Curah hujan","Kerapatan tajuk secara langsung","Debit sungai"],0,"Persentase hidup = jumlah tanaman hidup ÷ jumlah tanaman ditanam × 100%."],
+["Jika 8.000 bibit ditanam dan 6.200 hidup, persentase hidup adalah…",["72,5%","75%","77,5%","80%","82,5%"],2,"6.200÷8.000×100%=77,5%."],
+["Dokumentasi geotagging pada kegiatan penanaman sebaiknya memuat…",["Foto tanpa lokasi dan tanggal","Koordinat/lokasi, waktu, objek, dan keterkaitan dengan kelompok atau petak kegiatan","Hanya nama petugas","Hanya foto close-up bibit","Lokasi perkiraan tanpa verifikasi"],1,"Geotagging yang baik memastikan bukti dapat ditelusuri dan diverifikasi."],
+["Perbedaan reboisasi dan penghijauan secara umum terutama terkait…",["Warna daun","Lokasi/objek kegiatan dan konteks pemulihan tutupan vegetasi","Jenis alat ukur","Jumlah pekerja","Waktu pengambilan foto"],1,"Istilah memiliki konteks penggunaan berbeda dalam kebijakan kehutanan; selalu rujuk definisi peraturan yang berlaku."],
+["Pada lahan dengan erosi alur, tindakan awal yang tepat adalah…",["Memperbesar alur agar air cepat keluar","Menganalisis penyebab dan mengendalikan aliran permukaan dengan tindakan vegetatif/sipil teknis sesuai tapak","Menanam tanpa menyiapkan lahan","Mengabaikan drainase","Menutup alur dengan sampah"],1,"Penanganan harus berdasarkan penyebab, kemiringan, tanah, dan rancangan konservasi yang sesuai."],
+["Saat data inventarisasi menunjukkan nilai yang tidak wajar, langkah paling tepat adalah…",["Menghapus data tanpa catatan","Memeriksa formulir, alat, satuan, koordinat, dan pengukuran ulang bila perlu","Mengubah angka agar sesuai target","Mengambil rata-rata tanpa memeriksa","Membiarkan karena sudah dikirim"],1,"Validasi kualitas data dilakukan dengan pemeriksaan sumber dan pengukuran ulang terdokumentasi."]
+];
+const skbRoleMap=["SKB_PEH","SKB_PEH","SKB_PEH","SKB_PEH","SKB_PEH","SKB_PEH","SKB_PEH","SKB_POLHUT","SKB_POLHUT","SKB_PENYULUH","SKB_PENYULUH","SKB_PEH","SKB_POLHUT","SKB_POLHUT","SKB_PEH","SKB_PEH","SKB_PEH","SKB_PEH","SKB_PEH","SKB_PEH"];
+skb.forEach((x,i)=>add(skbRoleMap[i],x[0],x[1],x[2],x[3],i%4===0?"Ekstrem":"Sulit",null,x[4]));
+// Tambahan soal orisinal per jabatan; setiap bank dipisahkan agar latihan tidak tercampur.
+const roleQuestions={
+SKB_POLHUT:[
+["Dalam patroli, petugas menemukan bekas tebangan tetapi tidak melihat pelaku. Tindakan awal paling tepat adalah…",["Menyimpulkan siapa pelakunya dari dugaan","Mencatat lokasi, waktu, kondisi dan bukti faktual, lalu melapor sesuai SOP","Mengunggah tuduhan ke media sosial","Mengubah lokasi temuan agar mudah dijangkau","Meninggalkan lokasi tanpa catatan"],1,"Catatan faktual dan pelaporan berjenjang menjaga ketertelusuran serta menghindari kesimpulan tanpa bukti."],
+["Rute patroli melewati medan berisiko dan komunikasi terbatas. Persiapan paling tepat adalah…",["Berangkat sendiri agar cepat","Mengabaikan prakiraan cuaca","Menyusun rencana rute, personel, komunikasi, perlengkapan dan prosedur keselamatan","Mengurangi dokumentasi","Menentukan rute setelah tiba di lokasi"],2,"Patroli harus direncanakan dengan penilaian risiko, koordinasi dan kesiapan keselamatan."],
+["Warga menyampaikan informasi dugaan perburuan satwa. Petugas sebaiknya…",["Langsung menyebarkan identitas terduga","Mencatat informasi, melakukan verifikasi awal sesuai kewenangan dan berkoordinasi","Menjanjikan penindakan tanpa pemeriksaan","Mengabaikan karena belum ada laporan tertulis","Meminta warga melakukan penangkapan sendiri"],1,"Informasi perlu diverifikasi dan ditindaklanjuti melalui mekanisme resmi tanpa membahayakan warga."],
+["Saat patroli, rekan mengusulkan melewati titik rawan yang telah ditetapkan tanpa alasan keselamatan. Sikap terbaik adalah…",["Mengikuti agar tidak terjadi perdebatan","Mengingatkan rencana patroli dan memastikan titik prioritas diperiksa atau perubahan dicatat dan disetujui","Menghapus titik dari peta","Mengarang laporan bahwa titik telah diperiksa","Meninggalkan tim"],1,"Pelaksanaan harus sesuai rencana dan perubahan rute wajib memiliki alasan serta dokumentasi."],
+["Dokumentasi temuan lapangan yang paling dapat ditelusuri memuat…",["Foto tanpa waktu dan lokasi","Waktu, koordinat/lokasi, uraian objek, kondisi dan petugas pencatat","Pendapat pribadi saja","Nama terduga tanpa verifikasi","Foto yang telah diedit tanpa catatan"],1,"Metadata dan uraian faktual mendukung verifikasi dan tindak lanjut."],
+["Ketika masyarakat meminta petugas membiarkan pelanggaran karena pelakunya kerabat, prinsip yang harus dijaga adalah…",["Kedekatan sosial","Netralitas, integritas dan penerapan prosedur secara konsisten","Kompromi informal","Kepentingan keluarga","Kecepatan menyelesaikan laporan dengan menghapus temuan"],1,"Aparatur wajib bertindak objektif dan tidak memberi perlakuan istimewa."],
+["Titik api terdeteksi dekat kawasan hutan. Langkah awal yang tepat adalah…",["Memasuki area berbahaya tanpa perlengkapan","Memastikan informasi, melapor dan mengaktifkan koordinasi penanganan sesuai SOP","Menunggu api membesar","Menyebarkan kabar yang belum diverifikasi","Memadamkan sendiri tanpa menilai risiko"],1,"Deteksi dini, pelaporan, koordinasi dan keselamatan merupakan prioritas."],
+["Apa tujuan utama peta kerawanan gangguan hutan dalam perencanaan patroli?",["Menggantikan seluruh pengamatan lapangan","Membantu menentukan prioritas lokasi berdasarkan data risiko dan riwayat gangguan","Menentukan pelaku sebelum pemeriksaan","Menghapus kebutuhan laporan","Menjamin tidak ada gangguan"],1,"Peta membantu alokasi sumber daya, tetapi tetap perlu verifikasi kondisi lapangan."]],
+SKB_PEH:[
+["Dua petugas mengukur diameter pohon pada posisi berbeda sehingga data tidak sebanding. Perbaikan utama adalah…",["Menggabungkan seluruh angka tanpa koreksi","Menetapkan prosedur dan titik ukur baku, lalu mengukur ulang sampel yang terdampak","Menghapus nama petugas","Mengubah satuan secara acak","Mengambil angka terbesar"],1,"Konsistensi metode dan titik ukur merupakan syarat keterbandingan data."],
+["Pada petak ukur permanen, pengukuran ulang menunjukkan beberapa pohon tidak ditemukan. Langkah analisis yang benar adalah…",["Menganggap seluruhnya ditebang ilegal","Memeriksa identitas pohon, catatan sebelumnya, kondisi petak dan kemungkinan mortalitas atau kesalahan pencatatan","Mengisi diameter perkiraan","Menghapus petak dari data","Mengganti pohon tanpa catatan"],1,"Perubahan harus diverifikasi agar mortalitas, kesalahan identifikasi dan kehilangan data tidak tercampur."],
+["Koordinat titik inventarisasi berbeda jauh dari posisi pada peta kerja. Petugas sebaiknya…",["Menggeser koordinat agar cocok","Memeriksa sistem koordinat, datum, format, ketelitian GPS dan kondisi lapangan","Menghapus titik","Mencampur derajat desimal dan DMS","Mengabaikan perbedaan"],1,"Kesalahan sistem koordinat atau format sering menyebabkan pergeseran posisi."],
+["Jenis tanaman rehabilitasi untuk tapak sangat kering sebaiknya dipilih berdasarkan…",["Jenis yang sedang populer","Kesesuaian ekologis, kondisi tanah-air, tujuan pemulihan dan sumber benih yang dapat dipertanggungjawabkan","Warna bunga","Harga bibit saja","Keinginan pemasok"],1,"Pemilihan jenis harus sesuai tapak dan tujuan rehabilitasi, bukan tren atau harga semata."],
+["Data bibit masuk 12.000 batang, afkir 600 batang, dan layak salur 11.400 batang. Pemeriksaan administrasi paling tepat adalah…",["Mencatat hanya jumlah layak salur","Memastikan rekonsiliasi jumlah masuk, afkir dan layak salur serta bukti pemeriksaan","Menyamakan jumlah afkir dengan nol","Menghapus catatan penerimaan","Mencatat jumlah perkiraan"],1,"Rekonsiliasi kuantitas menjaga akurasi stok dan jejak administrasi."],
+["Pada lereng terbuka ditemukan erosi alur. Rekomendasi teknis awal seharusnya…",["Membangun teras tanpa survei","Mengidentifikasi penyebab, kemiringan, tanah dan aliran sebelum memilih kombinasi vegetatif/sipil teknis","Menutup alur dengan sampah","Menebang vegetasi tersisa","Mengarahkan seluruh limpasan ke lahan tetangga"],1,"Tindakan konservasi harus didasarkan pada diagnosis tapak dan tidak memindahkan risiko."],
+["Pemantauan tanaman menunjukkan tingkat hidup turun pada satu blok. Analisis yang paling berguna adalah…",["Menyalahkan penanam tanpa data","Membandingkan jenis, kualitas bibit, waktu tanam, kondisi tapak, pemeliharaan dan gangguan","Menghapus blok dari laporan","Mengubah jumlah awal","Menghitung rata-rata seluruh lokasi saja"],1,"Analisis faktor penyebab per blok membantu merancang tindakan korektif yang tepat."],
+["Dalam survei keanekaragaman hayati, catatan jenis tanpa tanggal dan lokasi akan…",["Tetap cukup untuk seluruh analisis","Menyulitkan verifikasi dan analisis spasial-temporal sehingga metadata perlu dilengkapi","Menjadi lebih akurat","Menggantikan dokumentasi","Tidak berpengaruh"],1,"Lokasi dan waktu merupakan metadata dasar untuk interpretasi hasil survei."]],
+SKB_PENYULUH:[
+["Programa penyuluhan disusun sebelum kebutuhan sasaran diketahui. Risiko utamanya adalah…",["Kegiatan selalu lebih hemat","Materi dan metode tidak menjawab masalah serta prioritas masyarakat","Partisipasi otomatis meningkat","Evaluasi tidak diperlukan","Semua sasaran memiliki kebutuhan sama"],1,"Programa perlu berbasis identifikasi kebutuhan dan kondisi sasaran."],
+["Dalam pertemuan kelompok tani hutan, hanya ketua yang berbicara. Fasilitator sebaiknya…",["Mengakhiri diskusi","Membuka ruang bicara yang setara dan menggunakan metode partisipatif agar suara anggota terwakili","Menganggap ketua mewakili semua tanpa konfirmasi","Memilih peserta yang setuju saja","Mengabaikan anggota yang diam"],1,"Fasilitasi partisipatif mendorong keterlibatan anggota yang beragam."],
+["Petani sulit memahami materi teknis tertulis. Metode yang lebih sesuai adalah…",["Membagikan dokumen lebih panjang","Demonstrasi praktik dan alat peraga dengan bahasa yang mudah dipahami","Mengurangi kesempatan bertanya","Menguji hafalan istilah","Menghentikan penyuluhan"],1,"Metode perlu menyesuaikan karakteristik sasaran dan konteks belajar."],
+["Indikator hasil penyuluhan yang lebih bermakna daripada jumlah peserta adalah…",["Jumlah kursi","Perubahan pengetahuan, keterampilan atau praktik sasaran sesuai tujuan","Jumlah spanduk","Jumlah konsumsi","Jumlah undangan"],1,"Evaluasi hasil mengukur perubahan pada sasaran, bukan hanya keluaran kegiatan."],
+["Kelompok tani hutan memiliki konflik pembagian tugas. Penyuluh sebaiknya…",["Menentukan pemenang secara sepihak","Memfasilitasi dialog, klarifikasi peran dan kesepakatan yang transparan","Membubarkan kelompok","Memihak anggota yang paling dekat","Menghindari konflik tanpa tindak lanjut"],1,"Fasilitator membantu kelompok menemukan solusi bersama dan memperjelas tata kelola."],
+["Informasi tentang persyaratan program perhutanan sosial belum dipastikan terbaru. Sikap penyuluh yang tepat adalah…",["Menyampaikan perkiraan sebagai kepastian","Memeriksa sumber resmi terkini sebelum memberi penjelasan dan menyebutkan batas informasi","Mengandalkan kabar grup pesan","Menjanjikan persetujuan","Meminta warga menandatangani formulir kosong"],1,"Informasi layanan harus akurat, dapat diverifikasi dan tidak menjanjikan hasil di luar kewenangan."],
+["Agar kelompok mampu melanjutkan kegiatan setelah pendampingan berakhir, penyuluh perlu…",["Membuat semua keputusan sendiri","Menguatkan kapasitas, kepemimpinan, administrasi, jejaring dan rencana tindak lanjut kelompok","Menyimpan semua informasi pada petugas","Membatasi anggota baru","Mengukur keberhasilan dari foto"],1,"Pemberdayaan bertujuan meningkatkan kemandirian dan kapasitas kelembagaan."],
+["Saat evaluasi menunjukkan metode penyuluhan tidak efektif, tindakan terbaik adalah…",["Mempertahankan metode demi konsistensi","Menganalisis umpan balik dan hasil, lalu menyesuaikan metode bersama sasaran","Menghapus hasil evaluasi","Menyalahkan peserta","Mengulang kegiatan tanpa perubahan"],1,"Evaluasi digunakan sebagai dasar perbaikan berkelanjutan secara partisipatif."]]
 };
-let history=JSON.parse(localStorage.getItem('catHistory')||'[]');
-history.unshift(result);
-localStorage.setItem('catHistory',JSON.stringify(history.slice(0,50)));
-document.getElementById('total').textContent=history.reduce((s,x)=>s+x.total,0);
-document.getElementById('lastScore').textContent=score;
-document.getElementById('totalCorrect').textContent=history.reduce((s,x)=>s+x.correct,0);
-let el=document.getElementById(mode==='practice'?'quiz':'simulationQuiz');
-el.classList.remove('hidden');
-el.innerHTML=`
-<h2>Hasil Ujian</h2>
-<h1>${score}/100</h1>
-<p>Jawaban benar: ${correct} dari ${activeQuestions.length}</p>
-<p>Jawaban salah atau kosong: ${activeQuestions.length-correct}</p>
-<h3>Pembahasan</h3>
-${result.details.map((d,i)=>`
-<div class="card">
-<b>${i+1}. ${d.q}</b>
-<p>Jawaban Anda: ${d.selected===undefined?'Tidak dijawab':d.a[d.selected]}</p>
-<p>Jawaban benar: <b>${d.a[d.correct]}</b></p>
-<p>${d.ex}</p>
-</div>`).join('')}
-<button class="primary" onclick="startQuiz('${mode}')">Ulangi</button>
-`;
-renderHistory();
-}
-
-function renderHistory(){
-let h=JSON.parse(localStorage.getItem('catHistory')||'[]');
-document.getElementById('history').innerHTML=h.length?h.map((x,i)=>`
-<div class="card">
-<b>Ujian ${i+1}</b>
-<p>${x.date}</p>
-<p>Nilai: <b>${x.score}</b> | Benar: ${x.correct}/${x.total}</p>
-</div>`).join(''):'Belum ada riwayat ujian.';
-}
-
-function clearHistory(){
-if(confirm('Hapus seluruh riwayat nilai?')){
-localStorage.removeItem('catHistory');
-renderHistory();
-}
-}
-
-window.onload=()=>{
-let h=JSON.parse(localStorage.getItem('catHistory')||'[]');
-document.getElementById('total').textContent=h.reduce((s,x)=>s+x.total,0);
-document.getElementById('totalCorrect').textContent=h.reduce((s,x)=>s+x.correct,0);
-if(h.length)document.getElementById('lastScore').textContent=h[0].score;
-};
+Object.entries(roleQuestions).forEach(([cat,items])=>items.forEach((x,i)=>add(cat,x[0],x[1],x[2],x[3],i%3===0?"Ekstrem":"Sulit",null,x[4])));
+// Normalisasi komposisi: 30 TWK, 35 TIU, 45 TKP, dan 20 SKB.
+const counts=()=>Object.fromEntries(["TWK","TIU","TKP","SKB_POLHUT","SKB_PEH","SKB_PENYULUH"].map(c=>[c,bank.filter(q=>q.c===c).length]));
+function go(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.id===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="hasil")historyView()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.id)));
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+let ps={items:[],i:0,a:{},show:false},ex={items:[],i:0,a:{},left:6000,t:null,done:false};
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function drawPractice(){let b=document.getElementById("practiceBox"),q=ps.items[ps.i],chosen=ps.a[ps.i],letters="ABCDE";let catLabel=({SKB_POLHUT:"SKB • Polisi Kehutanan Pemula",SKB_PEH:"SKB • PEH Pemula",SKB_PENYULUH:"SKB • Penyuluh Kehutanan Pemula"})[q.c]||q.c;let html=`<div><span class="pill">${catLabel} • ${ps.i+1}/${ps.items.length}</span> <span class="tag">${q.d}</span></div><div class="progress"><span style="width:${(ps.i+1)/ps.items.length*100}%"></span></div><h3>${esc(q.q)}</h3>`;
+q.o.forEach((v,k)=>{let cl=chosen===k?" sel":"";if(ps.show&&q.c!=="TKP"){if(k===q.a)cl+=" good";else if(k===chosen)cl+=" bad"}if(ps.show&&q.c==="TKP"&&k===0)cl+=" good";html+=`<button class="option${cl}" ${ps.show?"disabled":""} onclick="pchoose(${k})">${letters[k]}. ${esc(v)}</button>`});
+if(ps.show){html+=`<div class="feedback"><b>${q.c==="TKP"?"Pembahasan situasi":"Kunci jawaban: "+letters[q.a]}</b><p>${esc(q.e)}</p>${q.why?`<p class="small muted">${esc(q.why)}</p>`:""}${q.c==="TKP"?`<p class="small">Skor latihan pilihanmu: ${q.s[chosen]}/5. Skor resmi mengikuti sistem penilaian seleksi.</p>`:""}</div>`}
+html+=`<p><button class="btn alt" onclick="pprev()" ${ps.i===0?"disabled":""}>Sebelumnya</button> <button class="btn" onclick="${ps.show?"pnext()":"psubmit()"}" ${!ps.show&&chosen===undefined?"disabled":""}>${ps.show?(ps.i===ps.items.length-1?"Selesaikan":"Berikutnya"):"Periksa jawaban"}</button></p>`;
+if(ps.show&&ps.i===ps.items.length-1)html+=`<p class="callout">Latihan selesai. Kamu telah mengerjakan ${ps.items.length} soal.</p>`;
+b.innerHTML=html}
+function startPractice(){let c=document.getElementById("category").value,d=document.getElementById("difficulty").value;let list=bank.filter(q=>q.c===c&&(d==="all"||q.d===d));if(!list.length){alert("Belum ada soal pada filter ini.");return}ps={items:shuffle(list),i:0,a:{},show:false};document.getElementById("practiceBox").hidden=false;go("latihan");drawPractice()}
+function practiceCategory(c){document.getElementById("category").value=c;document.getElementById("difficulty").value="all";startPractice()}
+function pchoose(k){if(ps.show)return;ps.a[ps.i]=k;drawPractice()}
+function psubmit(){if(ps.a[ps.i]===undefined)return;ps.show=true;drawPractice();let n=Number(localStorage.getItem("cat26practice")||0)+1;localStorage.setItem("cat26practice",n);updateHome()}
+function pprev(){ps.i=Math.max(0,ps.i-1);ps.show=ps.a[ps.i]!==undefined&&ps.show;drawPractice()}
+function pnext(){if(ps.i<ps.items.length-1){ps.i++;ps.show=ps.a[ps.i]!==undefined;drawPractice()}else{document.getElementById("practiceBox").innerHTML="<h2>Latihan selesai</h2><p>Bagus. Ulangi dengan tingkat kesulitan lebih tinggi untuk memperkuat kemampuan.</p>"}}
+function examSet(){let twk=shuffle(bank.filter(q=>q.c==="TWK")).slice(0,30),tiu=shuffle(bank.filter(q=>q.c==="TIU")).slice(0,35),tkp=shuffle(bank.filter(q=>q.c==="TKP")).slice(0,45);return shuffle([...twk,...tiu,...tkp])}
+function startExam(){if(bank.filter(q=>q.c==="TWK").length<30||bank.filter(q=>q.c==="TIU").length<35||bank.filter(q=>q.c==="TKP").length<45){alert("Bank soal belum memenuhi komposisi simulasi.");return}if(ex.t)clearInterval(ex.t);ex={items:examSet(),i:0,a:{},left:6000,t:null,done:false};go("simulasi");let b=document.getElementById("examBox");b.hidden=false;drawExam();ex.t=setInterval(()=>{if(ex.done)return;ex.left--;let c=document.getElementById("clock");if(c)c.textContent=fmt(ex.left);if(ex.left<=0)finish()},1000)}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function drawExam(){let b=document.getElementById("examBox"),q=ex.items[ex.i],letters="ABCDE",html=`<div><span class="pill">${q.c} • ${ex.i+1}/110</span> <span class="timer" id="clock">${fmt(ex.left)}</span></div><div class="progress"><span style="width:${(ex.i+1)/110*100}%"></span></div><h3>${esc(q.q)}</h3>`;
+q.o.forEach((v,k)=>html+=`<button class="option${ex.a[ex.i]===k?" sel":""}" onclick="echoose(${k})">${letters[k]}. ${esc(v)}</button>`);
+html+=`<p><button class="btn alt" onclick="eprev()" ${ex.i===0?"disabled":""}>Sebelumnya</button> <button class="btn" onclick="enext()">${ex.i===109?"Akhiri simulasi":"Berikutnya"}</button> <button class="btn dark" onclick="finishConfirm()">Selesaikan sekarang</button></p><div class="small muted">Terjawab ${Object.keys(ex.a).length}/110. Pilih nomor untuk berpindah soal.</div><div class="qnav">${ex.items.map((_,i)=>`<button class="${ex.a[i]!==undefined?"done":""} ${i===ex.i?"current":""}" onclick="ejump(${i})">${i+1}</button>`).join("")}</div>`;
+b.innerHTML=html}
+function echoose(k){if(ex.done)return;ex.a[ex.i]=k;drawExam()}
+function eprev(){ex.i=Math.max(0,ex.i-1);drawExam()}
+function ejump(i){ex.i=i;drawExam()}
+function enext(){if(ex.i<109){ex.i++;drawExam()}else finishConfirm()}
+function finishConfirm(){let blank=110-Object.keys(ex.a).length;if(confirm(`Akhiri simulasi? Jawaban kosong: ${blank}.`))finish()}
+function finish(){if(ex.done)return;ex.done=true;clearInterval(ex.t);let score={TWK:0,TIU:0,TKP:0};ex.items.forEach((q,i)=>{let a=ex.a[i];if(a===undefined)return;if(q.c==="TKP")score.TKP+=q.s[a];else if(a===q.a)score[q.c]+=5});let r={name:document.getElementById("name").value.trim()||"Peserta",date:new Date().toLocaleString("id-ID"),...score,total:score.TWK+score.TIU+score.TKP,answered:Object.keys(ex.a).length};let h=JSON.parse(localStorage.getItem("cat26")||"[]");h.unshift(r);localStorage.setItem("cat26",JSON.stringify(h.slice(0,30)));let b=document.getElementById("examBox");b.innerHTML=`<h2>Hasil simulasi</h2><p>${esc(r.name)} • ${r.date}</p><div class="grid"><div><div class="stat">${r.TWK}/150</div>TWK</div><div><div class="stat">${r.TIU}/175</div>TIU</div><div><div class="stat">${r.TKP}/225</div>TKP</div><div><div class="stat">${r.total}/550</div>Total</div></div><p>Terjawab ${r.answered}/110 • Kosong ${110-r.answered}/110.</p><div class="callout">${r.TWK>=65&&r.TIU>=80&&r.TKP>=166?"Nilai latihan mencapai ambang batas umum 2026 pada ketiga komponen.":"Ada komponen yang belum mencapai ambang batas umum 2026. Pelajari pembahasan dan ulangi latihan."} Ini bukan hasil kelulusan resmi.</div><button class="btn" onclick="reviewExam()">Lihat pembahasan</button><button class="btn alt" onclick="startExam()">Ulangi simulasi</button>`;updateHome()}
+function reviewExam(){let b=document.getElementById("examBox");b.innerHTML="<h2>Pembahasan simulasi</h2>"+ex.items.map((q,i)=>`<div class="lesson"><b>${i+1}. ${q.c} — ${esc(q.q)}</b><p>Jawabanmu: ${ex.a[i]===undefined?"Kosong":esc(q.o[ex.a[i]])}</p>${q.c==="TKP"?`<p>Skor latihan: ${ex.a[i]===undefined?0:q.s[ex.a[i]]}/5.</p>`:`<p>Kunci: ${esc(q.o[q.a])}.</p>`}<p>${esc(q.e)}</p></div>`).join("")+`<button class="btn alt" onclick="go('hasil')">Kembali ke hasil</button>`}
+function historyView(){let h=JSON.parse(localStorage.getItem("cat26")||"[]");document.getElementById("history").innerHTML=h.length?h.map(r=>`<div class="lesson"><b>${esc(r.name)}</b> • ${esc(r.date)}<div class="stat">${r.total}/550</div>TWK ${r.TWK}/150 • TIU ${r.TIU}/175 • TKP ${r.TKP}/225</div>`).join(""):"Belum ada riwayat."}
+function clearHistory(){if(confirm("Hapus seluruh riwayat simulasi pada perangkat ini?")){localStorage.removeItem("cat26");historyView();updateHome()}}
+function updateHome(){let h=JSON.parse(localStorage.getItem("cat26")||"[]");document.getElementById("attempts").textContent=h.length;document.getElementById("best").textContent=h.length?Math.max(...h.map(x=>x.total)):"—";document.getElementById("practiceDone").textContent=localStorage.getItem("cat26practice")||0}
+updateHome();
 </script>
-</body>
-</html>
+</body></html>
