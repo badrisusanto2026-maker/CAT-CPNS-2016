@@ -27,6 +27,20 @@ label{font-weight:700}table{width:100%;border-collapse:collapse}td,th{padding:8p
 footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 @media(max-width:600px){.card{padding:14px}nav button{padding:10px;font-size:13px}.stat{font-size:25px}}
 </style>
+
+<style>
+.deep-framework{margin:14px 0;padding:16px;border:1px solid #cfe0d4;border-radius:14px;background:#fbfefb}
+.deep-framework h3{margin:0 0 8px;color:#145c38}
+.deep-framework .framework-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.deep-framework details{background:#fff;border:1px solid #dce7df;border-radius:10px;padding:10px}
+.deep-framework summary{font-weight:700;cursor:pointer;color:#174c32}
+.deep-framework details p{margin:8px 0 0;font-size:14px}
+.deep-framework .done-line{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px}
+.deep-framework progress{width:100%;height:10px;accent-color:#16834b}
+.skd-deep-card{border-left:5px solid #16834b;background:#f7fbf8;padding:14px;border-radius:10px;margin:12px 0}
+.skd-deep-card h3{margin-top:0}
+</style>
+
 </head>
 <body>
 <header><div class="wrap"><b>🌳 RUANG BELAJAR ASN</b><h1>CAT CPNS 2026</h1><p>Materi mendalam • 1.000+ soal orisinal • Mode ekstrem/HOTS • Pembahasan • Simulasi CAT • Evaluasi otomatis • SKB Kehutanan</p></div></header>
@@ -1125,5 +1139,49 @@ refreshStats();
 
 try{if($('bankCount'))renderEvaluation();}catch(e){}
 </script>
+
+<script>
+(function installDeepLearningStandard(){
+ const names=[
+  ["Pendahuluan dan latar belakang","Uraikan konteks, sejarah perkembangan, urgensi, dan hubungan topik dengan tugas jabatan."],
+  ["Tujuan pembelajaran","Rumuskan kompetensi yang harus dikuasai dan indikator keberhasilan belajar."],
+  ["Landasan teori secara mendalam","Jelaskan teori, definisi operasional, hubungan antar-konsep, dan bukti atau rujukan yang mendukung."],
+  ["Konsep dan prinsip utama","Jabarkan prinsip, asumsi, batas penerapan, serta alasan teknis di balik setiap prinsip."],
+  ["Klasifikasi dan jenis","Susun klasifikasi, ciri pembeda, contoh, dan kondisi penggunaan masing-masing jenis."],
+  ["Prosedur teknis pelaksanaan","Tuliskan tahapan kerja, titik kendali mutu, dokumentasi, serta kondisi eskalasi sesuai SOP."],
+  ["Peralatan dan metode kerja","Jelaskan alat, fungsi, cara penggunaan aman, kalibrasi/perawatan bila relevan, dan metode alternatif."],
+  ["Dasar hukum dan pasal terkait","Cantumkan peraturan, pasal, status berlaku, sumber JDIH resmi, dan makna penerapannya. Jangan mengarang."],
+  ["Contoh penerapan di lapangan","Berikan contoh alur kerja nyata, kondisi lokasi, data yang dicatat, dan hasil yang diharapkan."],
+  ["Studi kasus pekerjaan ASN","Sajikan skenario, fakta, pemangku kepentingan, risiko, pilihan tindakan, dan dasar keputusan."],
+  ["Permasalahan dan penyelesaiannya","Petakan akar masalah, dampak, pilihan mitigasi, tindakan korektif, dan tindak lanjut."],
+  ["Kesalahan yang sering terjadi","Jelaskan kekeliruan konsep/prosedur, akibatnya, cara mendeteksi, dan pencegahannya."],
+  ["Rangkuman materi","Sajikan sintesis konsep dan prosedur penting, bukan sekadar mengulang judul."],
+  ["Istilah penting","Berikan glosarium istilah, definisi tepat, dan konteks penggunaannya."],
+  ["Minimal 20 soal HOTS dan pembahasan","Sediakan sedikitnya 20 soal orisinal per bab, opsi A–E, kunci, alasan tiap opsi, dan pembahasan."],
+  ["Evaluasi pemahaman bab","Ukur penguasaan konsep, prosedur, analisis kasus, dan rekomendasi belajar ulang."]
+ ];
+ const storageKey='catcpns_deep_framework_v1';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){}
+ document.querySelectorAll('#kehutanan details.lesson').forEach((lesson,index)=>{
+   if(lesson.querySelector('.deep-framework'))return;
+   const title=(lesson.querySelector('summary')?.textContent||('Bab '+(index+1))).trim();
+   const id='lesson_'+index+'_'+title.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,35);
+   const wrap=document.createElement('div');wrap.className='deep-framework';
+   const items=names.map((item,i)=>`<details><summary>${i+1}. ${item[0]}</summary><p>${item[1]}</p><p class="small muted">Status isi: kerangka standar. Isi substantif bab harus disusun dan diverifikasi sebelum dinyatakan lengkap.</p></details>`).join('');
+   wrap.innerHTML=`<h3>Standar wajib pembelajaran mendalam — ${escapeHtmlFramework(title)}</h3>
+   <p class="small muted">Kerangka 16 bagian berlaku untuk setiap bab SKB. Checklist ini membantu memantau penyusunan materi; kerangka bukan pengganti isi teori, prosedur, sumber hukum, atau 20 soal lengkap.</p>
+   <div class="framework-grid">${items}</div>
+   <div class="done-line"><label><input type="checkbox" class="framework-complete" ${saved[id]?'checked':''}> Tandai bab ini selesai setelah seluruh isi benar-benar tersedia dan diverifikasi.</label></div>`;
+   lesson.appendChild(wrap);
+   wrap.querySelector('.framework-complete').addEventListener('change',e=>{
+     saved[id]=e.target.checked;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch(err){}
+   });
+ });
+ function escapeHtmlFramework(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+})();
+</script>
+
+
+<!-- Standar pembelajaran mendalam v2: struktur 16 bagian SKB dan pendalaman SKD -->
 </body>
 </html>
