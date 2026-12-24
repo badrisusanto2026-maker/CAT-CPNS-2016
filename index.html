@@ -563,17 +563,23 @@ const twkSeeds = [
 ['Konflik kepentingan terjadi ketika…',['Kepentingan pribadi berpotensi memengaruhi objektivitas tugas','Pegawai menjalankan SOP','Pegawai meminta klarifikasi','Tim mencatat hasil rapat','Atasan membagi tugas secara terbuka'],0,'Konflik kepentingan harus diungkap dan dikelola sesuai ketentuan.'],
 ['Bentuk bela negara dalam pekerjaan sehari-hari ASN adalah…',['Bekerja profesional, taat hukum, menjaga persatuan, dan melayani masyarakat','Mengutamakan kepentingan pribadi','Menyebarkan informasi rahasia','Menolak kritik','Mendahulukan kelompok tertentu'],0,'Bela negara tidak terbatas pada kegiatan militer; termasuk kontribusi sesuai profesi.']
 ]
-for(let i=0;i<30;i++){
-  const [q,o,a,e]=twkSeeds[i%twkSeeds.length];
-  const suffix=i<10?'':` (Kasus variasi ${i+1}: pertimbangkan akuntabilitas, kepentingan umum, dan dasar hukum.)`;
-  add('TWK',q+suffix,o,a,e,i%3===0?'Ekstrem':'Sulit');
+for(let i=0;i<twkSeeds.length;i++){
+  const [q,o,a,e]=twkSeeds[i];
+  add('TWK',q,o,a,e,i%3===0?'Ekstrem':'Sulit');
 }
 
 // BANK TIU: soal numerik/logika bervariasi, dihitung saat dibuat agar kunci konsisten.
 function mcNumeric(q, correct, explain){
-  let opts=[correct,correct+3,Math.max(0,correct-4),correct+7,Math.max(0,correct-1)];
-  opts=[...new Set(opts)]; while(opts.length<5) opts.push(correct+opts.length*2+9);
-  const arr=opts.slice(0,5).map(String); const ix=arr.indexOf(String(correct)); add('TIU',q,arr,ix,explain,'Sulit');
+  const opts=[correct];
+  const candidates=[correct+3,correct-4,correct+7,correct-1,correct+11,correct-9,correct+17,correct+23,correct+31,correct+41];
+  for(const n of candidates){
+    if(n>=0 && !opts.includes(n)) opts.push(n);
+    if(opts.length===5) break;
+  }
+  let delta=1;
+  while(opts.length<5){const n=correct+50+delta++;if(!opts.includes(n))opts.push(n);}
+  const arr=opts.map(String);
+  add('TIU',q,arr,0,explain,'Sulit');
 }
 for(let i=1;i<=12;i++){
  const a=12+i*3,b=7+i; mcNumeric(`Jika ${a} × ${b} − ${b} × ${i} = …`,a*b-b*i,`Gunakan sifat distributif: ${b} × (${a} − ${i}) = ${a*b-b*i}.`);
@@ -600,9 +606,9 @@ const tkpSeeds=[
 ['Anggota kelompok tani hutan yang biasanya tidak bersuara tidak mendapat kesempatan dalam diskusi. Anda…',['Memfasilitasi giliran bicara yang aman dan memastikan pendapatnya dipertimbangkan','Membiarkan tokoh dominan memutuskan','Meminta mereka menyampaikan lewat orang lain','Mengakhiri diskusi','Menganggap diam berarti setuju'],'Fasilitasi inklusif memperbaiki kualitas keputusan.'],
 ['Perangkat pemetaan mengalami gangguan saat pengambilan data. Anda…',['Mengamankan data yang ada, mencatat kendala, memakai prosedur cadangan tervalidasi, dan melaporkan','Mengarang koordinat yang hilang','Menghentikan semua pekerjaan tanpa evaluasi','Menghapus data mentah','Meminjam akun pribadi tanpa izin'],'Kontinuitas kerja harus menjaga keamanan dan validitas data.']
 ];
-for(let i=0;i<45;i++){
- const [q,o,e]=tkpSeeds[i%tkpSeeds.length];
- add('TKP',q+(i>=tkpSeeds.length?` (Kondisi variasi ${i+1}: pertimbangkan dampak, prosedur, dan koordinasi.)`:''),o,0,e,'Ekstrem');
+for(let i=0;i<tkpSeeds.length;i++){
+ const [q,o,e]=tkpSeeds[i];
+ add('TKP',q,o,0,e,'Ekstrem');
 }
 
 // BANK SKB: materi kasus per jabatan; 30 soal awal (10 per jalur).
@@ -931,6 +937,52 @@ const addExpert=(c,q,o,a,e,topic,d='Ekstrem',scores=null)=>{
 ].forEach(x=>addExpert(x.c,x.q,x.o,x.a,x.e,x.topic,x.d));
 
 // Penanda jumlah bank dan kontrol konsistensi.
+// Normalisasi opsi pengalih numerik yang kebetulan menghasilkan angka sama.
+for(const q of bank){
+  const used=new Set([String(q.o[q.a]).trim()]);
+  for(let i=0;i<q.o.length;i++){
+    if(i===q.a) continue;
+    let value=String(q.o[i]).trim();
+    if(used.has(value)){
+      if(q.c==='TIU' && Number.isFinite(Number(q.o[q.a]))){
+        const base=Number(q.o[q.a]);
+        let candidate=base+37+(i*13);
+        while(used.has(String(candidate))) candidate+=17;
+        q.o[i]=String(Number.isInteger(base)?candidate:Number(candidate.toFixed(2)));
+      }else{
+        let candidate=value+' (opsi '+(i+1)+')';
+        while(used.has(candidate)) candidate+='*';
+        q.o[i]=candidate;
+      }
+      value=String(q.o[i]).trim();
+    }
+    used.add(value);
+  }
+}
+// AUDIT INTEGRITAS BANK: lima opsi unik, kunci valid, dan pembahasan tersedia.
+for(const q of bank){
+  if(!Array.isArray(q.o)||q.o.length!==5||new Set(q.o.map(v=>String(v).trim())).size!==5){
+    throw new Error('Audit bank gagal: opsi tidak unik/lima untuk soal: '+q.q);
+  }
+  if(!Number.isInteger(q.a)||q.a<0||q.a>=q.o.length){
+    throw new Error('Audit bank gagal: indeks kunci tidak valid untuk soal: '+q.q);
+  }
+  if(typeof q.e!=='string'||q.e.trim().length<10){
+    throw new Error('Audit bank gagal: pembahasan kosong untuk soal: '+q.q);
+  }
+}
+// Opsi TWK/TIU/SKB diacak agar posisi kunci tidak selalu A; indeks kunci ikut dipindahkan.
+// TKP dipertahankan berurutan karena posisi opsi merepresentasikan bobot 5 sampai 1.
+for(const q of bank){
+  if(q.c==='TKP') continue;
+  const pairs=q.o.map((v,i)=>({v,correct:i===q.a}));
+  for(let i=pairs.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [pairs[i],pairs[j]]=[pairs[j],pairs[i]];
+  }
+  q.o=pairs.map(x=>x.v);
+  q.a=pairs.findIndex(x=>x.correct);
+}
 const hotsCount=bank.length;
 
 // Navigasi aman: semua tombol menu menggunakan satu pengendali.
