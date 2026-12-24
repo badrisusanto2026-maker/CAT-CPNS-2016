@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAB 2 - UUD 1945 | CAT CPNS 2026</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f7f4;color:#26352e;margin:0;line-height:1.7}
+header{background:#145c38;color:white;padding:25px 18px}
+main{max-width:850px;margin:22px auto;padding:15px}
+.card{background:white;padding:22px;margin-bottom:18px;border-radius:15px;box-shadow:0 2px 8px #0001}
+h2{color:#145c38}
+h3{color:#176b45}
+li{margin:9px 0}
+.question{padding:15px;border:1px solid #ddd;border-radius:12px;margin:15px 0}
+.option{display:block;background:#f2f7f4;padding:12px;margin:8px 0;border-radius:8px;cursor:pointer}
+button{background:#145c38;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;margin:5px}
+.result{background:#e5f4e9;padding:15px;margin-top:15px;border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>BAB 2 – UUD 1945</h1>
+<p>Materi TWK dan Latihan CAT CPNS 2026</p>
+</header>
+
+<main>
+<div class="card">
+<h2>1. Pengertian UUD 1945</h2>
+<p>Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 merupakan hukum dasar tertulis dan konstitusi negara Indonesia.</p>
+<p>UUD 1945 menjadi landasan penyelenggaraan pemerintahan serta mengatur hubungan antara negara dan warga negara.</p>
+</div>
+
+<div class="card">
+<h2>2. Sejarah Perumusan UUD 1945</h2>
+<ul>
+<li>BPUPKI dibentuk pada 29 April 1945.</li>
+<li>Sidang pertama BPUPKI berlangsung pada 29 Mei–1 Juni 1945.</li>
+<li>Panitia Sembilan menghasilkan Piagam Jakarta pada 22 Juni 1945.</li>
+<li>Sidang kedua BPUPKI berlangsung pada 10–17 Juli 1945.</li>
+<li>PPKI mengesahkan UUD 1945 pada 18 Agustus 1945.</li>
+</ul>
+<div class="result"><b>Hafalan TWK:</b> 18 Agustus 1945 = Pengesahan UUD 1945.</div>
+</div>
+
+<div class="card">
+<h2>3. Sistematika UUD 1945</h2>
+<p>UUD 1945 setelah perubahan terdiri atas:</p>
+<ul>
+<li>Pembukaan.</li>
+<li>Pasal-pasal.</li>
+</ul>
+<p>Pembukaan UUD 1945 terdiri atas empat alinea.</p>
+</div>
+
+<div class="card">
+<h2>4. Empat Alinea Pembukaan UUD 1945</h2>
+<ul>
+<li><b>Alinea 1:</b> Kemerdekaan adalah hak segala bangsa.</li>
+<li><b>Alinea 2:</b> Perjuangan bangsa Indonesia menuju negara merdeka, bersatu, berdaulat, adil dan makmur.</li>
+<li><b>Alinea 3:</b> Kemerdekaan atas berkat rahmat Allah Yang Maha Kuasa.</li>
+<li><b>Alinea 4:</b> Tujuan negara, bentuk negara, kedaulatan rakyat dan dasar negara Pancasila.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>5. Tujuan Negara Indonesia</h2>
+<p>Menurut Pembukaan UUD 1945 alinea keempat, tujuan negara Indonesia adalah:</p>
+<ol>
+<li>Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia.</li>
+<li>Memajukan kesejahteraan umum.</li>
+<li>Mencerdaskan kehidupan bangsa.</li>
+<li>Ikut melaksanakan ketertiban dunia.</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>6. Amandemen UUD 1945</h2>
+<p>UUD 1945 mengalami empat kali perubahan.</p>
+<ul>
+<li>Perubahan pertama: 1999.</li>
+<li>Perubahan kedua: 2000.</li>
+<li>Perubahan ketiga: 2001.</li>
+<li>Perubahan keempat: 2002.</li>
+</ul>
+<div class="result"><b>Hafalan TWK:</b> Amandemen UUD 1945 berlangsung empat kali pada 1999–2002.</div>
+</div>
+
+<div class="card">
+<h2>7. Pasal Penting UUD 1945</h2>
+<ul>
+<li>Pasal 1 ayat (1): Negara Indonesia adalah negara kesatuan yang berbentuk republik.</li>
+<li>Pasal 1 ayat (2): Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD.</li>
+<li>Pasal 1 ayat (3): Indonesia adalah negara hukum.</li>
+<li>Pasal 27: Persamaan kedudukan warga negara di dalam hukum dan pemerintahan.</li>
+<li>Pasal 28A–28J: Hak asasi manusia.</li>
+<li>Pasal 29: Agama.</li>
+<li>Pasal 30: Pertahanan dan keamanan negara.</li>
+<li>Pasal 31: Pendidikan.</li>
+<li>Pasal 33: Perekonomian nasional dan kesejahteraan sosial.</li>
+<li>Pasal 34: Fakir miskin dan anak terlantar dipelihara oleh negara.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>8. Latihan CAT TWK – UUD 1945</h2>
+<p>Pilih satu jawaban paling tepat. Setiap soal memiliki pilihan A sampai E.</p>
+<div id="quiz"></div>
+<button onclick="check()">PERIKSA JAWABAN</button>
+<button onclick="resetQuiz()">ULANGI</button>
+<div id="hasil"></div>
+</div>
+
+</main>
+
+<script>
+const questions=[
+["Kapan UUD 1945 disahkan?","17 Agustus 1945","18 Agustus 1945","19 Agustus 1945","20 Agustus 1945","22 Agustus 1945",1,"UUD 1945 disahkan oleh PPKI pada 18 Agustus 1945."],
+["Siapa yang mengesahkan UUD 1945?","BPUPKI","MPR","PPKI","DPR","KNIP",2,"PPKI mengesahkan UUD 1945."],
+["Pembukaan UUD 1945 terdiri atas berapa alinea?","Dua","Tiga","Empat","Lima","Enam",2,"Pembukaan UUD 1945 terdiri atas empat alinea."],
+["Indonesia adalah negara hukum tercantum dalam pasal?","Pasal 1 ayat 1","Pasal 1 ayat 2","Pasal 1 ayat 3","Pasal 2","Pasal 3",2,"Pasal 1 ayat (3) menyatakan Indonesia adalah negara hukum."],
+["Berapa kali UUD 1945 mengalami perubahan?","Satu kali","Dua kali","Tiga kali","Empat kali","Lima kali",3,"UUD 1945 mengalami empat kali perubahan."],
+["Amandemen pertama UUD 1945 dilakukan tahun?","1998","1999","2000","2001","2002",1,"Perubahan pertama dilakukan pada 1999."],
+["Hak asasi manusia diatur terutama dalam pasal?","Pasal 25–27","Pasal 28A–28J","Pasal 29–30","Pasal 31–32","Pasal 33–34",1,"Pasal 28A sampai 28J mengatur HAM."],
+["Pendidikan diatur dalam pasal?","Pasal 27","Pasal 28","Pasal 29","Pasal 31","Pasal 33",3,"Pasal 31 mengatur pendidikan."],
+["Pertahanan dan keamanan negara diatur dalam pasal?","Pasal 27","Pasal 28","Pasal 29","Pasal 30","Pasal 34",3,"Pasal 30 mengatur pertahanan dan keamanan negara."],
+["Perekonomian nasional diatur dalam pasal?","Pasal 27","Pasal 29","Pasal 30","Pasal 32","Pasal 33",4,"Pasal 33 mengatur perekonomian nasional."],
+["Kedaulatan berada di tangan rakyat tercantum dalam?","Pasal 1 ayat 1","Pasal 1 ayat 2","Pasal 1 ayat 3","Pasal 2 ayat 1","Pasal 3",1,"Pasal 1 ayat (2) mengatur kedaulatan rakyat."],
+["Kemerdekaan adalah hak segala bangsa terdapat pada alinea?","Pertama","Kedua","Ketiga","Keempat","Kelima",0,"Alinea pertama menyatakan kemerdekaan adalah hak segala bangsa."],
+["Tujuan mencerdaskan kehidupan bangsa terdapat pada alinea?","Pertama","Kedua","Ketiga","Keempat","Tidak ada",3,"Tujuan negara terdapat dalam alinea keempat."],
+["Panitia Sembilan menghasilkan dokumen?","Dekrit Presiden","Piagam Jakarta","Supersemar","Tritura","Maklumat Pemerintah",1,"Panitia Sembilan menghasilkan Piagam Jakarta pada 22 Juni 1945."],
+["Sidang pertama BPUPKI berlangsung pada?","29 Mei–1 Juni 1945","10–17 Juli 1945","17–18 Agustus 1945","1–10 Juni 1945","20–25 Juli 1945",0,"Sidang pertama berlangsung pada 29 Mei sampai 1 Juni 1945."],
+["Negara Indonesia berbentuk republik tercantum dalam?","Pasal 1 ayat 1","Pasal 1 ayat 2","Pasal 1 ayat 3","Pasal 27","Pasal 29",0,"Pasal 1 ayat (1) menyatakan Indonesia adalah negara kesatuan berbentuk republik."],
+["Agama diatur dalam pasal?","Pasal 27","Pasal 28","Pasal 29","Pasal 30","Pasal 31",2,"Pasal 29 mengatur agama."],
+["Amandemen keempat dilakukan pada tahun?","1999","2000","2001","2002","2003",3,"Perubahan keempat berlangsung pada 2002."],
+["Fakir miskin dan anak terlantar dipelihara oleh negara terdapat dalam?","Pasal 30","Pasal 31","Pasal 32","Pasal 33","Pasal 34",4,"Ketentuan tersebut terdapat dalam Pasal 34."],
+["Dasar negara Pancasila tercantum dalam?","Pembukaan alinea pertama","Pembukaan alinea kedua","Pembukaan alinea ketiga","Pembukaan alinea keempat","Batang tubuh Pasal 1",3,"Rumusan Pancasila tercantum dalam Pembukaan alinea keempat."]
+];
+
+function render(){
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="question"><b>Soal ${i+1}. ${q[0]}</b>`;
+for(let j=1;j<=5;j++){
+html+=`<label class="option"><input type="radio" name="q${i}" value="${j-1}"> ${"ABCDE"[j-1]}. ${q[j]}</label>`;
+}
+html+="</div>";
+});
+document.getElementById("quiz").innerHTML=html;
+}
+function check(){
+let score=0,answered=0,detail="";
+questions.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
+if(selected){
+answered++;
+if(Number(selected.value)===q[6])score++;
+}
+});
+if(answered!==questions.length){
+alert("Jawab semua soal terlebih dahulu.");
+return;
+}
+questions.forEach((q,i)=>{
+detail+=`<p><b>Soal ${i+1}: Jawaban ${"ABCDE"[q[6]]}</b><br>${q[7]}</p>`;
+});
+document.getElementById("hasil").innerHTML=
+`<div class="result"><h2>HASIL SIMULASI</h2><h2>Nilai: ${score*5}</h2><p>Benar: ${score} | Salah: ${20-score}</p><hr><h3>Pembahasan</h3>${detail}</div>`;
+}
+function resetQuiz(){
+render();
+document.getElementById("hasil").innerHTML="";
+}
+render();
+</script>
+</body>
+</html>
