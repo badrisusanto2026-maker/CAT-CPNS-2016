@@ -544,7 +544,11 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 const $ = id => document.getElementById(id);
 const bank = [];
 const add = (c,q,o,a,e,d='Sulit',why='') => bank.push({c,q,o,a,e,d,why});
-const shuffle = arr => [...arr].sort(()=>Math.random()-.5);
+const shuffle = arr => {
+  const out=[...arr];
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+  return out;
+};
 
 // BANK TWK: soal orisinal berbasis penerapan nilai, konstitusi, dan tata kelola.
 const twkSeeds = [
@@ -716,7 +720,7 @@ skbAllTracks.forEach((x,i)=>add('SKB',x[0],x[1],x[2],x[3],i%4===0?'Ekstrem':'Sul
 
 // ===== PENGEMBANGAN BESAR: BANK HOTS DINAMIS, EVALUASI, DAN ANALISIS =====
 const addHots=(c,q,o,a,e,d='Ekstrem',topic='HOTS')=>{
-  bank.push({c,q,o,a,e,d,why:'Uji seluruh informasi pada soal. Pisahkan fakta, asumsi, aturan, risiko, dan konsekuensi sebelum memilih jawaban.',topic});
+  bank.push({c,q,o,a,e,d,why:'',topic});
 };
 const rotateOptions=(correct,wrong,seed)=>{
   const arr=[correct,...wrong]; const shift=seed%arr.length;
@@ -804,6 +808,128 @@ skbRoles.forEach((r,ri)=>skbFactors.forEach((factor,fi)=>[0,1,2,3].forEach((v)=>
  const {o,a}=rotateOptions(r[3],r.slice(4), (ri+fi+v)%5);
  addHots('SKB',`${r[0]} — kasus ${fi+1}.${v+1}: Dalam ${r[1]}, tim menghadapi ${r[2]}; ${factor}. Tindakan paling tepat adalah…`,o,a,`Untuk ${r[0]}, keputusan harus sesuai mandat dan SOP. ${r[3]}. Catat metode, bukti, keterbatasan, dan tindak lanjut agar hasil dapat ditelusuri.`,'Ekstrem',r[1]);
 })));
+
+// ===== BANK PENDALAMAN TERKURASI: soal multi-langkah dengan pembahasan spesifik =====
+const addExpert=(c,q,o,a,e,topic,d='Ekstrem',scores=null)=>{
+  bank.push({c,q,o,a,e,d,topic,why:'',...(scores?{scores}:{})});
+};
+[
+  {
+    c:'TIU', topic:'Persentase bertingkat',
+    q:'Sebuah program menargetkan 2.400 bibit. Sebanyak 15% tidak memenuhi mutu dan dikeluarkan. Dari bibit yang tersisa, 20% rusak saat pengangkutan. Berapa bibit yang siap ditanam?',
+    o:['1.632','1.680','1.728','1.920','2.040'], a:0,
+    e:'Langkah 1: bibit lolos mutu = 2.400 × 85% = 2.040. Langkah 2: bibit rusak saat angkut = 2.040 × 20% = 408. Langkah 3: siap tanam = 2.040 − 408 = 1.632. Persentase kedua dihitung dari sisa setelah penyaringan pertama, bukan dari 2.400.'
+  },
+  {
+    c:'TIU', topic:'Perbandingan berbalik nilai',
+    q:'Enam petugas menyelesaikan inventarisasi dalam 15 hari. Setelah 5 hari bekerja, dua petugas dialihkan. Dengan produktivitas setiap petugas tetap dan pekerjaan tersisa sama, berapa hari tambahan yang diperlukan empat petugas?',
+    o:['10 hari','12 hari','15 hari','18 hari','20 hari'], a:2,
+    e:'Total beban = 6 × 15 = 90 orang-hari. Dalam 5 hari pertama terselesaikan 6 × 5 = 30 orang-hari, sehingga sisa 60 orang-hari. Dengan 4 petugas, waktu tambahan = 60 ÷ 4 = 15 hari.'
+  },
+  {
+    c:'TIU', topic:'Laju kerja gabungan',
+    q:'Regu A dapat memetakan satu blok dalam 6 jam, sedangkan regu B dalam 9 jam. Keduanya bekerja bersama selama 2 jam, lalu regu B berhenti. Berapa jam lagi yang dibutuhkan regu A untuk menyelesaikan sisanya?',
+    o:['1 jam 20 menit','2 jam','2 jam 40 menit','3 jam','3 jam 20 menit'], a:2,
+    e:'Laju A = 1/6 blok/jam dan B = 1/9 blok/jam. Dalam 2 jam bersama, pekerjaan = 2 × (1/6 + 1/9) = 5/9 blok. Sisa = 4/9 blok. Regu A memerlukan (4/9) ÷ (1/6) = 8/3 jam = 2 jam 40 menit.'
+  },
+  {
+    c:'TIU', topic:'Deret selisih bertingkat',
+    q:'Tentukan suku berikutnya: 5, 11, 23, 45, 81, 135, …',
+    o:['189','201','211','217','225'], a:2,
+    e:'Selisih pertama: 6, 12, 22, 36, 54. Selisih kedua: 6, 10, 14, 18; bertambah 4. Selisih kedua berikutnya 22, sehingga selisih pertama berikutnya 54 + 22 = 76. Suku berikutnya = 135 + 76 = 211.'
+  },
+  {
+    c:'TIU', topic:'Aljabar dan persamaan',
+    q:'Jika 3(2x − 5) − 2(x + 4) = 17, nilai 2x + 1 adalah…',
+    o:['18','20','21','24','26'], a:2,
+    e:'Uraikan: 6x − 15 − 2x − 8 = 17. Maka 4x − 23 = 17, sehingga 4x = 40 dan x = 10. Jadi 2x + 1 = 21.'
+  },
+  {
+    c:'TIU', topic:'Analisis rasio',
+    q:'Perbandingan bibit jenis A dan B adalah 5 : 7. Setelah 120 bibit jenis A ditambahkan, perbandingan menjadi 8 : 7. Berapa jumlah bibit jenis B semula?',
+    o:['140','168','196','280','320'], a:3,
+    e:'Misalkan A = 5k dan B = 7k. (5k + 120) : 7k = 8 : 7, sehingga 7(5k + 120) = 56k. Jadi 35k + 840 = 56k, k = 40. B = 7 × 40 = 280.'
+  },
+  {
+    c:'TIU', topic:'Geometri dan skala',
+    q:'Pada peta skala 1 : 25.000, panjang jalur patroli tergambar 7,2 cm. Jika regu berjalan dengan kecepatan rata-rata 3 km/jam, berapa waktu tempuh tanpa istirahat?',
+    o:['24 menit','30 menit','36 menit','42 menit','48 menit'], a:2,
+    e:'Jarak sebenarnya = 7,2 × 25.000 cm = 180.000 cm = 1,8 km. Waktu = 1,8 ÷ 3 jam = 0,6 jam = 36 menit.'
+  },
+  {
+    c:'TIU', topic:'Statistika dan rata-rata',
+    q:'Rata-rata diameter 8 pohon adalah 24 cm. Setelah satu data yang salah dicatat 18 cm dikoreksi menjadi 30 cm, berapa rata-rata yang benar?',
+    o:['24,5 cm','25 cm','25,25 cm','25,5 cm','26 cm'], a:3,
+    e:'Jumlah awal = 8 × 24 = 192 cm. Koreksi menaikkan jumlah sebesar 30 − 18 = 12 cm. Jumlah benar = 204 cm. Rata-rata benar = 204 ÷ 8 = 25,5 cm.'
+  },
+  {
+    c:'TWK', topic:'Konstitusi dan pembatasan HAM',
+    q:'Pemerintah daerah membatasi akses warga ke suatu lokasi dengan alasan keselamatan. Warga meminta dasar dan jangka waktu pembatasan. Sikap aparatur yang paling sesuai prinsip negara hukum adalah…',
+    o:['Menjelaskan dasar hukum, tujuan keselamatan, cakupan, jangka waktu, dan mekanisme keberatan secara terbuka','Menyatakan keputusan pejabat tidak boleh dipertanyakan','Memperluas larangan tanpa evaluasi karena keselamatan selalu membenarkan semua tindakan','Menolak memberi informasi apa pun','Meminta warga menerima keputusan tanpa alasan tertulis'], a:0,
+    e:'Pembatasan hak harus memiliki dasar hukum dan tujuan yang sah, diperlukan serta proporsional. Aparatur perlu menjelaskan ruang lingkup dan mekanisme peninjauan/keberatan; alasan keselamatan tidak menghapus kewajiban akuntabilitas.'
+  },
+  {
+    c:'TWK', topic:'Kewenangan lembaga negara',
+    q:'Sebuah undang-undang diduga bertentangan dengan UUD NRI Tahun 1945. Jalur pengujian konstitusional yang tepat adalah…',
+    o:['Pengujian oleh Mahkamah Konstitusi','Pengujian oleh Mahkamah Agung','Pembatalan langsung oleh kementerian','Keputusan sepihak DPRD','Pemeriksaan oleh BPK'], a:0,
+    e:'Mahkamah Konstitusi berwenang menguji undang-undang terhadap UUD. Mahkamah Agung menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang.'
+  },
+  {
+    c:'TWK', topic:'Integritas dan konflik kepentingan',
+    q:'Seorang ASN diminta menjadi anggota tim verifikasi proposal yang diajukan perusahaan milik kerabat dekatnya. Tidak ada bukti bahwa ia akan memihak. Tindakan paling tepat adalah…',
+    o:['Mengungkap potensi konflik kepentingan dan meminta penilaian/penanganan sesuai mekanisme instansi','Tetap menjadi penilai karena belum terbukti ada keberpihakan','Menyembunyikan hubungan keluarga agar proses cepat','Memberi nilai tinggi sebagai bentuk dukungan keluarga','Membocorkan proposal kepada pesaing'], a:0,
+    e:'Konflik kepentingan dinilai dari potensi pengaruh kepentingan pribadi terhadap objektivitas, bukan hanya setelah terbukti ada kecurangan. Pengungkapan dini memungkinkan atasan menentukan mitigasi atau penggantian penilai.'
+  },
+  {
+    c:'TWK', topic:'Akuntabilitas kebijakan',
+    q:'Dua unit menyampaikan angka luas kegiatan berbeda karena memakai batas areal dan tanggal pengukuran berbeda. Sebelum angka digabung ke laporan pimpinan, tindakan paling akuntabel adalah…',
+    o:['Menyamakan definisi objek, periode, metode, dan sumber data; menelusuri selisih; lalu mencatat rekonsiliasi','Mengambil angka yang paling besar agar capaian terlihat baik','Menghitung rata-rata kedua angka tanpa memeriksa penyebab','Menghapus data unit yang lebih kecil','Mengubah tanggal agar kedua angka tampak sebanding'], a:0,
+    e:'Angka hanya dapat dibandingkan jika definisi objek, periode, satuan, dan metode sepadan. Rekonsiliasi harus menelusuri sumber dan meninggalkan catatan perubahan, bukan menghaluskan perbedaan secara arbitrer.'
+  },
+  {
+    c:'TKP', topic:'Pelayanan publik dan inklusi',
+    q:'Warga lanjut usia kesulitan mengisi formulir digital, sementara antrean sedang padat. Tindakan paling efektif adalah…',
+    o:['Memberi bantuan sesuai prosedur atau mengarahkan ke kanal pendampingan, sambil menjaga antrean dan privasi data','Mengisi dengan data perkiraan agar cepat','Meminta warga pulang dan kembali saat sepi','Melewati verifikasi identitas','Meminta warga lain memegang akun dan kata sandinya'], a:0,
+    e:'Respons terbaik tetap inklusif, akurat, dan aman. Bantuan harus mengikuti prosedur, menjaga kerahasiaan data, serta tidak mengorbankan verifikasi.'
+  },
+  {
+    c:'TKP', topic:'Kolaborasi dan penyelesaian konflik',
+    q:'Dua unit saling menyalahkan atas keterlambatan laporan, padahal keduanya memakai format data berbeda. Sebagai koordinator, langkah pertama yang paling produktif adalah…',
+    o:['Memfasilitasi pemeriksaan alur data, menyepakati definisi dan format bersama, menetapkan penanggung jawab serta tenggat koreksi','Menentukan unit yang bersalah sebelum memeriksa dokumen','Mengambil alih seluruh pekerjaan tanpa pembagian peran','Meneruskan saling menyalahkan kepada pimpinan','Mengirim laporan yang belum konsisten agar tenggat terpenuhi'], a:0,
+    e:'Koordinator perlu mengalihkan konflik personal menjadi pemecahan masalah berbasis bukti. Standarisasi format, pembagian tanggung jawab, dan tenggat tindak lanjut mencegah pengulangan.'
+  },
+  {
+    c:'SKB', topic:'PEH — desain sampling',
+    q:'Areal hutan terdiri atas tiga tipe tutupan yang luasnya sangat berbeda. Tujuan inventarisasi adalah memperoleh estimasi kondisi tiap tipe tutupan. Desain sampling yang paling dapat dipertanggungjawabkan adalah…',
+    o:['Sampling berstrata dengan strata berdasarkan tipe tutupan dan alokasi sampel yang dirancang sesuai tujuan','Menempatkan seluruh petak di dekat jalan agar biaya rendah','Memilih petak yang vegetasinya paling rapat','Mengukur satu petak lalu menganggap mewakili seluruh areal','Menggabungkan seluruh tipe tanpa mencatat strata'], a:0,
+    e:'Stratifikasi memastikan tiap tipe tutupan terwakili dan memungkinkan estimasi per strata. Alokasi sampel perlu mempertimbangkan luas, keragaman, tujuan presisi, serta sumber daya; akses mudah saja bukan dasar representativitas.'
+  },
+  {
+    c:'SKB', topic:'PEH — kerapatan tegakan',
+    q:'Dalam 4 petak contoh masing-masing 0,05 ha tercatat 8, 10, 7, dan 11 pohon. Jika seluruh petak memiliki luas sama, estimasi kerapatan rata-rata sederhana adalah…',
+    o:['160 pohon/ha','170 pohon/ha','180 pohon/ha','190 pohon/ha','200 pohon/ha'], a:2,
+    e:'Jumlah pohon = 8 + 10 + 7 + 11 = 36. Luas total contoh = 4 × 0,05 = 0,20 ha. Kerapatan = 36 ÷ 0,20 = 180 pohon/ha.'
+  },
+  {
+    c:'SKB', topic:'Polhut — verifikasi temuan',
+    q:'Saat patroli, petugas pemula menemukan bekas tebangan di dekat batas kawasan, tetapi posisi batas pada peta kerja dan tanda lapangan belum cocok. Tindakan paling tepat adalah…',
+    o:['Mencatat koordinat dan kondisi secara faktual, mengamankan keselamatan, mendokumentasikan, lalu meminta verifikasi batas melalui pejabat berwenang','Langsung menyatakan lokasi pasti berada di kawasan hutan','Memindahkan tanda batas agar sesuai peta kerja','Menuduh pihak yang paling dekat sebagai pelaku','Mengambil keputusan penindakan tanpa verifikasi dan penugasan'], a:0,
+    e:'Temuan fisik dan status hukum harus dibedakan. Ketidakcocokan batas merupakan temuan yang perlu diverifikasi dengan dokumen dan pejabat berwenang; petugas pemula tidak boleh menetapkan status atau melakukan tindakan di luar kewenangan.'
+  },
+  {
+    c:'SKB', topic:'RHL — evaluasi keberhasilan',
+    q:'Dari 1.250 tanaman yang menjadi dasar penilaian, 875 memenuhi kriteria hidup yang ditetapkan. Berapa persentase tanaman yang memenuhi kriteria?',
+    o:['65%','68%','70%','72%','75%'], a:2,
+    e:'Persentase = jumlah yang memenuhi kriteria ÷ jumlah yang dinilai × 100%. Jadi 875 ÷ 1.250 × 100% = 70%. Pastikan penyebut adalah jumlah yang benar-benar menjadi dasar penilaian, bukan otomatis jumlah bibit yang disalurkan.'
+  },
+  {
+    c:'SKB', topic:'Penyuluh — evaluasi outcome',
+    q:'Sebelum penyuluhan, 18 dari 60 anggota telah menerapkan teknik konservasi tanah. Tiga bulan setelah pendampingan, 39 anggota menerapkannya. Berapa kenaikan proporsi penerapan dalam poin persentase?',
+    o:['25 poin','30 poin','35 poin','40 poin','45 poin'], a:2,
+    e:'Proporsi awal = 18/60 = 30%. Proporsi akhir = 39/60 = 65%. Kenaikan = 65% − 30% = 35 poin persentase. Ini berbeda dari kenaikan relatif sebesar 116,7%.'
+  }
+].forEach(x=>addExpert(x.c,x.q,x.o,x.a,x.e,x.topic,x.d));
+
 // Penanda jumlah bank dan kontrol konsistensi.
 const hotsCount=bank.length;
 
