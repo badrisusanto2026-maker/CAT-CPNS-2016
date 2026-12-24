@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#145c38">
-<title>CAT CPNS 2026 — Ruang Belajar ASN | Modul SKB Lengkap</title>
+<title>CAT CPNS 2026 — Ruang Belajar ASN | Materi dan Regulasi Diperbarui</title>
 <style>
 :root{--g:#145c38;--g2:#0b4228;--bg:#f2f7f3;--ink:#203027;--muted:#65756a;--line:#dce7df;--gold:#d69e2e;--red:#b42318}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,Arial,sans-serif}
@@ -142,6 +142,74 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
  .page#peh details.lesson > div,
  .page#penyuluh details.lesson > div { padding:17px 17px 22px 23px; min-height:230px; }
 }
+</style>
+
+
+<style>
+/* RUANG BELAJAR ASN — standar buku digital landscape untuk seluruh materi */
+:root{--paper:#fffdf6;--paper-edge:#e7dcc5;--book-ink:#302b22;--book-green:#245b3c}
+/* Area kurikulum tidak lagi berupa deretan kartu sempit; menjadi hamparan buku. */
+.curriculum-standard{
+  position:relative; margin:20px 0 24px; padding:18px 20px 20px;
+  border:1px solid #d8cbb2; border-radius:10px;
+  background:linear-gradient(90deg,#eee3cc 0,#fffdf6 22px,#fffdf6 50%,#f7f0e2 50.2%,#fffdf6 52%,#fffdf6 100%);
+  box-shadow:0 8px 22px rgba(62,48,25,.12);
+}
+.curriculum-standard:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#e2d7c3;box-shadow:3px 0 7px rgba(70,50,20,.07)}
+.curriculum-shell>summary{position:relative;z-index:1;display:block;padding:10px 14px;margin:0 0 12px;border-bottom:1px solid var(--paper-edge);background:rgba(255,253,246,.88);font-size:16px;color:var(--book-green)}
+.curriculum-standard>.small.muted{position:relative;z-index:1;background:rgba(255,253,246,.88);padding:8px 12px}
+.curriculum-progress{position:relative;z-index:1;padding:5px 12px;background:rgba(255,253,246,.88)}
+.curriculum-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:8px 10px;background:rgba(255,253,246,.76)}
+.curriculum-item{min-width:0;margin:0;padding:13px 14px 12px;border:0;border-bottom:1px solid #e9e0ce;border-radius:0;background:transparent;break-inside:avoid}
+.curriculum-item:nth-child(odd){border-right:1px solid #e9e0ce}
+.curriculum-item summary{font-size:14px;line-height:1.55;color:#244e36;padding:2px 0}
+.curriculum-item p{font-size:13px;line-height:1.75;color:#514b40;margin:9px 0}
+.curriculum-check{display:flex;align-items:flex-start;gap:8px;padding-top:8px;color:#31563d;font-size:12px}
+.curriculum-check input{accent-color:#287348;flex:0 0 auto;margin-top:3px}
+.curriculum-warning{position:relative;z-index:1;margin:12px 10px 0;padding:10px 13px;background:#fff7e8}
+/* Bab/subbab materi utama tampil sebagai halaman buku, bukan tile ringkas. */
+.page#materi .grid,.page#twk .grid,.page#tiu .grid,.page#tkp .grid,
+.page#kehutanan .grid,.page#polhut .grid,.page#peh .grid,.page#penyuluh .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch
+}
+.page#materi .grid>.card,.page#twk .grid>.card,.page#tiu .grid>.card,.page#tkp .grid>.card,
+.page#kehutanan .grid>.card,.page#polhut .grid>.card,.page#peh .grid>.card,.page#penyuluh .grid>.card{
+  background:linear-gradient(90deg,#f0e5cf 0,#fffdf7 16px,#fffdf7 100%);
+  border:1px solid #dfd2b9;border-radius:8px;box-shadow:0 5px 15px rgba(65,48,20,.09);
+}
+.page#materi .grid>.card h3,.page#twk .grid>.card h3,.page#tiu .grid>.card h3,
+.page#tkp .grid>.card h3,.page#kehutanan .grid>.card h3,.page#polhut .grid>.card h3,
+.page#peh .grid>.card h3,.page#penyuluh .grid>.card h3{color:#28583c}
+@media(min-width:1000px){
+  .curriculum-standard{padding-left:28px;padding-right:28px}
+  .curriculum-grid{column-gap:34px}
+}
+@media(max-width:760px){
+  .curriculum-standard{padding:12px 10px;background:linear-gradient(90deg,#eee3cc 0,#fffdf6 13px,#fffdf6 100%)}
+  .curriculum-standard:before{display:none}
+  .curriculum-grid{grid-template-columns:1fr;padding:5px 8px}
+  .curriculum-item:nth-child(odd){border-right:0}
+  .page#materi .grid,.page#twk .grid,.page#tiu .grid,.page#tkp .grid,
+  .page#kehutanan .grid,.page#polhut .grid,.page#peh .grid,.page#penyuluh .grid{grid-template-columns:1fr}
+}
+@media print{
+  nav,button{display:none!important}
+  .curriculum-standard{box-shadow:none;break-inside:avoid}
+  .curriculum-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+
+
+<style>
+.legal-focus{background:linear-gradient(135deg,#f7fbf7,#fffdf6)!important;border:1px solid #cbdccf!important;border-left:5px solid #286342!important;margin:16px 0!important}
+.legal-focus h3{color:#20583a;margin-top:0}
+.legal-focus p{line-height:1.75}
+.legal-focus a{font-weight:700;color:#155e39}
+#aturan .lesson{margin:14px 0}
+#aturan .lesson>div{padding:16px 20px}
+#aturan h3{color:#20583a;margin:18px 0 7px}
+#aturan li{margin:6px 0}
+@media(max-width:760px){#aturan .lesson>div{padding:14px 12px}.legal-focus{padding:14px!important}}
 </style>
 
 </head>
@@ -756,6 +824,11 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </div><p><b>Standar soal:</b> skenario realistis, opsi A–E, skor setiap opsi sesuai pola penilaian latihan, alasan tiap skor, dan penjelasan tindakan paling tepat.</p><button class="btn" onclick="go('latihan')">Kerjakan latihan TKP</button></div></section>
 
 <section id="polhut" class="page"><div class="card"><h2>SKB Polisi Kehutanan Pemula</h2><p>Ruang belajar khusus jabatan Polisi Kehutanan Pemula. Materi teknis harus disesuaikan dengan uraian tugas, SOP, dan peraturan resmi yang berlaku.</p>
+<div class="card legal-focus"><h3>Landasan kompetensi dan batas praktik</h3>
+<p><b>Rujukan kompetensi:</b> KepmenPANRB 30/2023 tentang Standar Kompetensi JF Polisi Kehutanan. Pelajari standar kompetensi bersama kerangka umum JF pada PermenPANRB 1/2023 dan ketentuan kehutanan yang berlaku.</p>
+<p><b>Fokus profesional:</b> pencegahan dan deteksi dini gangguan; perencanaan patroli berbasis risiko; observasi dan pencatatan fakta; koordinasi; pelaporan berjenjang; keselamatan petugas dan masyarakat; etika; serta pemahaman batas kewenangan.</p>
+<p><b>Analisis kasus:</b> peserta harus mampu membedakan temuan faktual, dugaan, dan kesimpulan; menjaga keselamatan; tidak merusak atau memanipulasi bukti; serta meneruskan penanganan melalui pejabat/instansi berwenang sesuai SOP.</p>
+<p><a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-30-tahun-2023-tentang-1784" target="_blank" rel="noopener">Dokumen standar kompetensi Polhut</a></p></div>
 <div class="grid">
 <div class="card"><h3>Bab 1. Dasar perlindungan hutan</h3><p>Fungsi hutan, ancaman, prinsip perlindungan, pencegahan gangguan, dan peran petugas.</p></div>
 <div class="card"><h3>Bab 2. Patroli dan pengamanan</h3><p>Perencanaan patroli berbasis risiko, observasi, pencatatan temuan, koordinasi, dan pelaporan.</p></div>
@@ -766,6 +839,11 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </div><p><b>Setiap bab wajib memenuhi 24 unsur standar pembelajaran dan minimal 20 soal HOTS orisinal dengan pembahasan seluruh opsi A–E.</b></p><button class="btn" onclick="go('kehutanan')">Lihat pustaka SKB umum</button></div></section>
 
 <section id="peh" class="page"><div class="card"><h2>SKB Pengendali Ekosistem Hutan Pemula</h2><p>Ruang belajar khusus PEH Pemula dengan fokus pengumpulan data, pengukuran, pemantauan, dan evaluasi ekosistem hutan.</p>
+<div class="card legal-focus"><h3>Landasan kompetensi dan praktik teknis</h3>
+<p><b>Rujukan kompetensi:</b> KepmenPANRB SKJ.8/2024 tentang Standar Kompetensi JF Pengendali Ekosistem Hutan, dibaca bersama PermenPANRB 1/2023 tentang Jabatan Fungsional.</p>
+<p><b>Fokus profesional:</b> perumusan tujuan inventarisasi; penentuan unit contoh dan metode; pengukuran konsisten; pencatatan koordinat dan metadata; kendali mutu; analisis ekologi; pemantauan perubahan; evaluasi hasil; serta rekomendasi teknis yang menyebutkan keterbatasan data.</p>
+<p><b>Analisis kasus:</b> peserta harus dapat memilih metode yang sesuai tujuan, menjelaskan potensi bias sampling, membedakan data primer dan sekunder, memeriksa satuan dan kelengkapan data, serta tidak menggeneralisasi hasil sampel sebagai sensus seluruh kawasan.</p>
+<p><a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-skj8-tahun-2024-tenta-1889" target="_blank" rel="noopener">Dokumen standar kompetensi PEH</a></p></div>
 <div class="grid">
 <div class="card"><h3>Bab 1. Ekologi dan ekosistem hutan</h3><p>Komponen biotik-abiotik, interaksi, struktur, fungsi, dan dinamika ekosistem.</p></div>
 <div class="card"><h3>Bab 2. Inventarisasi dan pengukuran</h3><p>Petak ukur, diameter, tinggi, kerapatan, sampling, pencatatan, dan kendali mutu data.</p></div>
@@ -776,6 +854,11 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </div><p><b>Setiap bab wajib memenuhi 24 unsur standar pembelajaran dan minimal 20 soal HOTS orisinal dengan pembahasan seluruh opsi A–E.</b></p><button class="btn" onclick="go('kehutanan')">Lihat pustaka SKB umum</button></div></section>
 
 <section id="penyuluh" class="page"><div class="card"><h2>SKB Penyuluh Kehutanan Pemula</h2><p>Ruang belajar khusus penyuluhan, komunikasi, pendampingan, dan pemberdayaan masyarakat di bidang kehutanan.</p>
+<div class="card legal-focus"><h3>Landasan kompetensi dan praktik penyuluhan</h3>
+<p><b>Rujukan kompetensi:</b> KepmenPANRB 29/2023 tentang Standar Kompetensi JF Penyuluh Kehutanan; PermenLHK 4/2022 tentang Petunjuk Pelaksanaan dan Petunjuk Teknis JF Penyuluh Kehutanan; serta kerangka umum JF dalam PermenPANRB 1/2023.</p>
+<p><b>Fokus profesional:</b> identifikasi kebutuhan secara partisipatif; pemetaan sosial; penyusunan programa; pemilihan metode dan media; komunikasi dua arah; fasilitasi kelompok; pendampingan; monitoring dan evaluasi; serta pelaporan hasil dan perubahan perilaku.</p>
+<p><b>Analisis kasus:</b> peserta harus mampu menghindari pendekatan top-down yang mengabaikan masyarakat, melibatkan kelompok rentan/kurang terwakili, memfasilitasi keputusan berbasis informasi, dan menetapkan indikator proses maupun hasil yang dapat diukur.</p>
+<p><a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-29-tahun-2023-tentang-1783" target="_blank" rel="noopener">Dokumen standar kompetensi Penyuluh</a> · <a href="https://peraturan.bpk.go.id/Details/210851/permen-lhk-no-4-tahun-2022" target="_blank" rel="noopener">Petunjuk teknis JF Penyuluh</a></p></div>
 <div class="grid">
 <div class="card"><h3>Bab 1. Dasar penyuluhan kehutanan</h3><p>Falsafah, prinsip, tujuan, sasaran, peran, dan etika penyuluhan.</p></div>
 <div class="card"><h3>Bab 2. Identifikasi kebutuhan masyarakat</h3><p>Pengumpulan data, pemetaan sosial, analisis kebutuhan, dan penentuan prioritas.</p></div>
@@ -795,7 +878,105 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </div>
 <div class="card"><h2>Bank soal tersedia</h2><p class="stat" id="bankCount">0</p><p class="muted">Soal orisinal lintas TWK, TIU, TKP, dan SKB. Soal dibuat untuk latihan, bukan bocoran atau soal resmi.</p></div>
 </section>
-<section id="aturan" class="page"><div class="card"><h2>Acuan aturan dan sumber resmi</h2><p><b>Keputusan Menteri PANRB Nomor 674 Tahun 2026</b> tentang Mekanisme Seleksi Pengadaan Pegawai Negeri Sipil dan Nilai Ambang Batas SKD Tahun Anggaran 2026.</p><p><a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">Buka dokumen resmi KepmenPANRB 674/2026 (PDF)</a></p><ul><li>TWK: 30 soal; TIU: 35 soal; TKP: 45 soal.</li><li>Durasi standar: 100 menit; peserta disabilitas sensorik netra pada kebutuhan khusus: 130 menit.</li><li>Bobot TWK/TIU: benar 5, salah/kosong 0.</li><li>Bobot TKP: pilihan bernilai 1–5; kosong 0.</li><li>Nilai kumulatif maksimal: 550 (TWK 150, TIU 175, TKP 225).</li><li>Ambang batas kebutuhan umum: TWK 65, TIU 80, TKP 166.</li></ul><p>Sumber tambahan: <a href="https://www.bkn.go.id/" target="_blank" rel="noopener">BKN</a> • <a href="https://jdih.menpan.go.id/" target="_blank" rel="noopener">JDIH Kementerian PANRB</a> • <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">SSCASN</a> • <a href="https://cat.bkn.go.id/" target="_blank" rel="noopener">Portal CAT BKN</a>.</p><div class="warn">Website ini adalah media belajar mandiri, bukan aplikasi resmi pemerintah/BKN. Soal bersifat orisinal untuk latihan, bukan bocoran atau soal resmi. Ketentuan seleksi dapat berubah; selalu periksa pengumuman resmi dan persyaratan jabatan/instansi.</div></div></section>
+<section id="aturan" class="page">
+<div class="card">
+  <h2>Pusat Regulasi dan Acuan Resmi</h2>
+  <p><b>Pembaruan materi: 25 Desember 2026.</b> Bagian ini memisahkan aturan seleksi ASN, aturan umum kehutanan, dan standar kompetensi jabatan. Status serta naskah konsolidasi tetap harus diperiksa kembali pada JDIH sebelum digunakan sebagai dasar tindakan kedinasan.</p>
+  <div class="callout"><b>Prinsip membaca regulasi:</b> periksa judul, nomor, tahun, tanggal berlaku, status (berlaku/diubah/dicabut), pasal yang diubah, ketentuan peralihan, dan aturan pelaksana. Jangan mengutip aturan lama seolah-olah seluruh pasalnya masih berlaku apabila sudah diubah sebagian.</div>
+
+  <details class="lesson" open>
+    <summary>A. Seleksi CPNS Tahun Anggaran 2026</summary>
+    <div>
+      <h3>Keputusan Menteri PANRB Nomor 674 Tahun 2026</h3>
+      <p>Menjadi acuan khusus mekanisme seleksi pengadaan PNS dan nilai ambang batas SKD Tahun Anggaran 2026. Jangan mencampur ketentuan ini dengan komposisi atau passing grade tahun seleksi yang berbeda.</p>
+      <ul>
+        <li>TWK: 30 soal; TIU: 35 soal; TKP: 45 soal.</li>
+        <li>Durasi standar: 100 menit; kebutuhan khusus bagi peserta disabilitas sensorik netra: 130 menit.</li>
+        <li>TWK dan TIU: jawaban benar bernilai 5; salah atau tidak dijawab bernilai 0.</li>
+        <li>TKP: nilai pilihan jawaban 1–5; tidak dijawab bernilai 0.</li>
+        <li>Nilai kumulatif maksimal: 550 (TWK 150, TIU 175, TKP 225).</li>
+        <li>Ambang batas kebutuhan umum: TWK 65, TIU 80, TKP 166. Kategori kebutuhan khusus dapat memiliki ketentuan tersendiri dalam keputusan.</li>
+      </ul>
+      <p><a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">Baca KepmenPANRB 674/2026 (PDF resmi)</a> · <a href="https://jdih.menpan.go.id/dokumen-hukum/jenis?jenis=KEPUTUSAN+MENTERI" target="_blank" rel="noopener">Daftar Keputusan Menteri pada JDIH PANRB</a></p>
+      <p><b>Catatan pembelajaran:</b> skor latihan di website ini adalah simulasi. Penetapan kelulusan mengikuti aturan resmi, jenis kebutuhan, pemeringkatan, formasi, dan pengumuman panitia seleksi nasional.</p>
+    </div>
+  </details>
+
+  <details class="lesson">
+    <summary>B. Kerangka hukum Aparatur Sipil Negara dan Jabatan Fungsional</summary>
+    <div>
+      <h3>UU Nomor 20 Tahun 2023 tentang ASN</h3>
+      <p>Menjadi undang-undang pokok ASN dan menggantikan UU Nomor 5 Tahun 2014. Materi ASN perlu menjelaskan peran ASN sebagai pelaksana kebijakan publik, pelayan publik, serta perekat dan pemersatu bangsa; nilai dasar ASN BerAKHLAK; profesionalitas; sistem merit; dan manajemen ASN.</p>
+      <p><a href="https://peraturan.bpk.go.id/details/269470/uu-no-20-tahun-2023" target="_blank" rel="noopener">Buka UU 20/2023 pada JDIH BPK</a></p>
+
+      <h3>PermenPANRB Nomor 1 Tahun 2023 tentang Jabatan Fungsional</h3>
+      <p>Mengatur kedudukan, tanggung jawab, tugas, klasifikasi, kategori dan jenjang JF, pengangkatan, pengelolaan kinerja, kompetensi, instansi pembina, serta organisasi profesi. Aturan ini menjadi kerangka umum penting saat mempelajari jabatan fungsional kehutanan.</p>
+      <p><a href="https://peraturan.bpk.go.id/Details/240815/permen-pan-rb-no-1-tahun-2023" target="_blank" rel="noopener">Buka PermenPANRB 1/2023</a></p>
+
+      <h3>PermenPANRB Nomor 6 Tahun 2024 tentang Pengadaan Pegawai ASN</h3>
+      <p>Menjadi kerangka umum pengadaan Pegawai ASN dan mencabut ketentuan pengadaan PNS pada PermenPANRB 27/2021 serta ketentuan PPPK tertentu sebagaimana disebutkan dalam ketentuan penutupnya. Untuk seleksi 2026, baca bersama keputusan seleksi tahun anggaran 2026 yang lebih khusus.</p>
+      <p><a href="https://peraturan.bpk.go.id/Details/294203/permen-panrb-no-6-tahun-2024" target="_blank" rel="noopener">Buka PermenPANRB 6/2024</a></p>
+    </div>
+  </details>
+
+  <details class="lesson">
+    <summary>C. Kerangka hukum kehutanan dan perubahan yang perlu diperhatikan</summary>
+    <div>
+      <h3>UU Nomor 41 Tahun 1999 tentang Kehutanan</h3>
+      <p>Pelajari sebagai undang-undang pokok kehutanan dengan membaca perubahan dan putusan pengadilan yang memengaruhi ketentuan tertentu. Jangan menggunakan naskah awal 1999 secara terpisah dari perubahan, khususnya perubahan melalui UU 6/2023.</p>
+      <p><a href="https://peraturan.bpk.go.id/Details/45373/uu-no-41-tahun-1999" target="_blank" rel="noopener">Buka UU 41/1999 dan status perubahannya</a></p>
+
+      <h3>PP Nomor 23 Tahun 2021 tentang Penyelenggaraan Kehutanan</h3>
+      <p>Merupakan peraturan pelaksanaan penting yang mencakup antara lain perencanaan kehutanan, perubahan peruntukan/fungsi kawasan hutan, penggunaan kawasan hutan, tata hutan, pemanfaatan hutan, perhutanan sosial, perlindungan, dan pengawasan kehutanan. Bacalah bersama perubahan yang berlaku.</p>
+
+      <h3>PP Nomor 8 Tahun 2026</h3>
+      <p>PP ini mengubah PP 23/2021 dengan menambahkan Pasal 293A di antara Pasal 293 dan Pasal 294. Ruang lingkup perubahan yang dijelaskan dalam abstraknya berkaitan dengan penyesuaian penyelenggaraan kehutanan di Kawasan Perdagangan Bebas dan Pelabuhan Bebas Batam. <b>Jangan menyimpulkan bahwa seluruh ketentuan PP 23/2021 berubah atau bahwa Pasal 293A otomatis berlaku untuk semua kawasan hutan di Indonesia.</b></p>
+      <p><a href="https://peraturan.bpk.go.id/Details/347927/pp-no-8-tahun-2026" target="_blank" rel="noopener">Buka PP 8/2026 dan abstrak resmi</a> · <a href="https://jdih.setneg.go.id/detailperaturan?jns=PP&no=8&thn=2026" target="_blank" rel="noopener">Buka detail PP 8/2026 pada JDIH Setneg</a></p>
+
+      <h3>Permenhut Nomor 23 Tahun 2025</h3>
+      <p>Mengubah beberapa ketentuan PermenLHK 8/2021 mengenai tata hutan, penyusunan rencana pengelolaan hutan, serta pemanfaatan hutan di hutan lindung dan hutan produksi. Perubahan yang disebutkan antara lain terkait ketentuan umum, dokumen RKUPH, dan rencana aksi mitigasi perubahan iklim. Berlaku sejak 26 November 2025 menurut data JDIH.</p>
+      <p><a href="https://peraturan.bpk.go.id/Details/334454/permenhut-no-23-tahun-2025" target="_blank" rel="noopener">Buka Permenhut 23/2025 pada JDIH BPK</a> · <a href="https://jdih.kehutanan.go.id/new2/home/portfolioDetails3/PERMENHUT_23_2025.pdf/23/2025/5/1314" target="_blank" rel="noopener">Buka naskah pada JDIH Kementerian Kehutanan</a></p>
+    </div>
+  </details>
+
+  <details class="lesson">
+    <summary>D. Standar kompetensi jabatan kehutanan yang menjadi rujukan belajar</summary>
+    <div>
+      <h3>Polisi Kehutanan</h3>
+      <p>Gunakan standar kompetensi jabatan fungsional Polisi Kehutanan dalam Keputusan Menteri PANRB Nomor 30 Tahun 2023 sebagai salah satu rujukan kompetensi. Materi harus menekankan perlindungan dan pengamanan hutan, deteksi dini, pencegahan gangguan, patroli, komunikasi dan pelaporan, keselamatan, integritas, serta batas kewenangan. Tindakan penegakan hukum tidak boleh diajarkan sebagai tindakan bebas di luar kewenangan dan prosedur.</p>
+      <p><a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-30-tahun-2023-tentang-1784" target="_blank" rel="noopener">Buka KepmenPANRB 30/2023</a></p>
+
+      <h3>Pengendali Ekosistem Hutan (PEH)</h3>
+      <p>Gunakan standar kompetensi JF PEH dalam Keputusan Menteri PANRB Nomor SKJ.8 Tahun 2024. Pembelajaran perlu menghubungkan pengetahuan ekologi dengan keterampilan inventarisasi, pengumpulan dan validasi data, pemantauan, analisis, evaluasi, serta penyusunan rekomendasi teknis sesuai jenjang dan penugasan.</p>
+      <p><a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-skj8-tahun-2024-tenta-1889" target="_blank" rel="noopener">Buka KepmenPANRB SKJ.8/2024</a></p>
+
+      <h3>Penyuluh Kehutanan</h3>
+      <p>Gunakan standar kompetensi JF Penyuluh Kehutanan dalam Keputusan Menteri PANRB Nomor 29 Tahun 2023. Materi perlu menekankan identifikasi kebutuhan sasaran, perencanaan/programa, metode dan media penyuluhan, komunikasi partisipatif, fasilitasi kelembagaan, pendampingan, evaluasi, serta pelaporan.</p>
+      <p><a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-29-tahun-2023-tentang-1783" target="_blank" rel="noopener">Buka KepmenPANRB 29/2023</a> · <a href="https://peraturan.bpk.go.id/Details/210851/permen-lhk-no-4-tahun-2022" target="_blank" rel="noopener">PermenLHK 4/2022 tentang petunjuk pelaksanaan dan teknis JF Penyuluh Kehutanan</a></p>
+      <p class="muted small">Peraturan jabatan lama dapat masih relevan pada bagian yang belum dicabut atau diubah. Untuk setiap modul, cantumkan status aturan secara spesifik dan cocokkan dengan standar kompetensi, uraian jabatan, kualifikasi pendidikan, serta pengumuman formasi yang dilamar.</p>
+    </div>
+  </details>
+
+  <details class="lesson">
+    <summary>E. Cara belajar regulasi dan analisis soal HOTS</summary>
+    <div>
+      <ol>
+        <li>Identifikasi isu dan kewenangan instansi/pejabat.</li>
+        <li>Temukan dasar hukum yang tepat, termasuk pasal dan ayat yang relevan.</li>
+        <li>Periksa status aturan dan perubahan terakhirnya pada JDIH.</li>
+        <li>Bedakan norma wajib, larangan, kewenangan, prosedur, dan diskresi.</li>
+        <li>Terapkan norma pada fakta kasus; jangan menambah fakta yang tidak tersedia.</li>
+        <li>Nilai risiko, keselamatan, dampak ekologis/sosial, serta hak masyarakat.</li>
+        <li>Pilih tindakan yang sah, proporsional, terdokumentasi, dan dapat dipertanggungjawabkan.</li>
+      </ol>
+      <p>Setiap pembahasan soal idealnya menjelaskan mengapa opsi benar sesuai norma, mengapa empat opsi lain keliru, pasal atau prinsip yang diuji, dan jebakan penalarannya.</p>
+    </div>
+  </details>
+
+  <p><b>Portal pemeriksaan:</b> <a href="https://jdih.kehutanan.go.id/" target="_blank" rel="noopener">JDIH Kementerian Kehutanan</a> · <a href="https://peraturan.bpk.go.id/" target="_blank" rel="noopener">Database Peraturan BPK</a> · <a href="https://jdih.menpan.go.id/" target="_blank" rel="noopener">JDIH Kementerian PANRB</a> · <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">SSCASN</a>.</p>
+  <div class="warn"><b>Penting:</b> Website ini adalah media belajar mandiri, bukan aplikasi resmi pemerintah/BKN. Materi dan soal bukan bocoran atau soal resmi. Untuk keputusan hukum, pekerjaan lapangan, dan persyaratan seleksi, utamakan naskah peraturan resmi, pengumuman instansi, uraian jabatan, serta SOP yang berlaku.</div>
+</div>
+</section>
 </main>
 <footer>CAT CPNS 2026 • Media belajar mandiri • Tidak berafiliasi dengan BKN atau Kementerian PANRB</footer>
 
