@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145c38">
+<title>Pusat Materi CAT CPNS 2026</title>
+<style>
+:root{--green:#145c38;--deep:#0b4228;--mint:#eaf4ed;--bg:#f3f7f4;--ink:#1e2b23;--muted:#637168;--line:#dce6df;--gold:#d39a2c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(125deg,var(--deep),#26784a);color:white;padding:30px 18px 24px}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:800;opacity:.85}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:9px 0}header p{max-width:760px;margin:10px 0 0;color:#e7f3ea}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap;padding:9px max(12px,calc((100% - 1088px)/2))}
+nav button{border:0;background:transparent;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:750;cursor:pointer}
+nav button.active,nav button:hover{background:var(--mint);color:var(--green)}
+main{padding:22px 0 50px}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 4px 16px #12351d0a}
+h2,h3,h4{color:var(--green);line-height:1.35}h2{margin:0 0 12px;font-size:25px}h3{margin:22px 0 8px}h4{margin:16px 0 5px}
+p{margin:8px 0 12px}.muted{color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:var(--mint);color:var(--green);padding:3px 10px;border-radius:30px;font-size:12px;font-weight:800}
+.callout{background:#eff7f1;border-left:4px solid var(--green);padding:13px 15px;border-radius:8px;margin:14px 0}
+.warning{background:#fff8e8;border-left:4px solid var(--gold);padding:13px 15px;border-radius:8px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{border:1px solid var(--line);background:#fbfdfb;border-radius:12px;padding:15px}
+.tile button{width:100%;text-align:left;background:var(--mint);color:var(--green)}
+button{border:0;background:var(--green);color:#fff;padding:11px 15px;border-radius:9px;font-weight:750;cursor:pointer}
+button.secondary{background:#edf4ef;color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}
+input[type=search]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit}
+details{border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin:10px 0;background:#fcfefc}
+summary{cursor:pointer;color:var(--green);font-weight:800}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#eff6f0;color:var(--green)}
+.lesson{border-top:1px solid var(--line);padding:15px 0}.lesson:first-child{border-top:0}
+.options label{display:block;padding:9px 11px;margin:7px 0;border:1px solid var(--line);border-radius:9px;background:#fafcfa;cursor:pointer}
+.options label:has(input:checked){border-color:var(--green);background:var(--mint)}
+.result{display:none;background:var(--mint);border-radius:12px;padding:15px;margin-top:14px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+@media(max-width:600px){.card{padding:15px}h2{font-size:22px}table{font-size:14px}td,th{padding:7px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="eyebrow">RUANG BELAJAR ASN • PUSAT PEMBELAJARAN</div>
+<h1>CAT CPNS 2026</h1><p>Materi TWK, TIU, TKP, dan SKB Kehutanan dalam satu tempat. Belajar konsep, pahami contoh, berlatih soal, dan evaluasi kemampuan.</p>
+<p><span class="tag">100% GRATIS</span> <span class="tag">Belajar bersama, lulus bersama</span></p></div></header>
+<nav id="nav">
+<button class="active" data-tab="beranda">Beranda</button><button data-tab="twk">TWK</button><button data-tab="tiu">TIU</button><button data-tab="tkp">TKP</button><button data-tab="skb">SKB Kehutanan</button><button data-tab="latihan">Latihan & Evaluasi</button><button data-tab="referensi">Referensi</button>
+</nav>
+<main class="wrap">
+<section id="beranda" class="panel active">
+<div class="card"><span class="tag">PUSAT MATERI TERPADU</span><h2>Belajar lebih mendalam. Berlatih lebih terarah.</h2>
+<p>Setiap bab dirancang dengan pengertian, konsep inti, contoh penerapan, strategi menjawab, dan latihan. Materi ini adalah bahan belajar mandiri, bukan kisi-kisi resmi atau bocoran soal CPNS 2026.</p>
+<div class="callout"><b>Prinsip belajar:</b> pahami konsep sebelum menghafal, hubungkan teori dengan kasus, lalu evaluasi alasan di balik setiap jawaban.</div>
+</div>
+<div class="grid">
+<div class="tile"><span class="tag">TWK</span><h3>Wawasan Kebangsaan</h3><p>Pancasila, UUD 1945, sejarah, NKRI, Bhinneka Tunggal Ika, nasionalisme, integritas, bela negara.</p><button onclick="go('twk')">Buka materi TWK</button></div>
+<div class="tile"><span class="tag">TIU</span><h3>Intelegensia Umum</h3><p>Verbal, numerik, aritmetika, deret, logika, analitis, dan figural.</p><button onclick="go('tiu')">Buka materi TIU</button></div>
+<div class="tile"><span class="tag">TKP</span><h3>Karakteristik Pribadi</h3><p>Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, antiradikalisme.</p><button onclick="go('tkp')">Buka materi TKP</button></div>
+<div class="tile"><span class="tag">SKB</span><h3>Kehutanan</h3><p>Ekologi, silvikultur, konservasi, perlindungan hutan, penyuluhan, dan satwa liar.</p><button onclick="go('skb')">Buka materi SKB</button></div>
+</div>
+<div class="card"><h2>Standar setiap bab</h2><div class="grid">
+<div class="tile"><b>01 • Konsep</b><p class="muted">Pengertian dan istilah penting.</p></div><div class="tile"><b>02 • Pendalaman</b><p class="muted">Uraian konsep, hubungan, dan perbedaan.</p></div><div class="tile"><b>03 • Penerapan</b><p class="muted">Contoh nyata dan studi kasus.</p></div><div class="tile"><b>04 • Evaluasi</b><p class="muted">Soal latihan dan pembahasan.</p></div></div></div>
+</section>
+
+<section id="twk" class="panel">
+<div class="card"><span class="tag">TES WAWASAN KEBANGSAAN</span><h2>Materi TWK lengkap</h2><p>Pelajari dasar negara, konstitusi, sejarah kebangsaan, persatuan, dan nilai ASN. Buka setiap bab untuk membaca penjelasan.</p>
+<input type="search" placeholder="Cari materi TWK..." oninput="filterLessons('twk-list',this.value)"></div>
+<div id="twk-list">
+<article class="card lesson" data-search="pancasila dasar negara ideologi pandangan hidup nilai dasar instrumental praksis">
+<h3>1. Pancasila: kedudukan, fungsi, dan nilai</h3>
+<p><b>Pengertian.</b> Pancasila adalah dasar negara dan pandangan hidup bangsa Indonesia. Rumusan lima sila tercantum dalam alinea keempat Pembukaan UUD 1945. Pancasila menjadi orientasi nilai dalam penyelenggaraan negara dan kehidupan masyarakat.</p>
+<h4>Kedudukan dan fungsi</h4><ul><li><b>Dasar negara:</b> landasan filosofis penyelenggaraan negara.</li><li><b>Pandangan hidup:</b> pedoman bersikap dalam kehidupan bersama.</li><li><b>Ideologi negara:</b> cita-cita dan nilai bersama yang menjadi arah kehidupan berbangsa.</li><li><b>Sumber segala sumber hukum negara:</b> prinsip Pancasila menjiwai pembentukan hukum.</li></ul>
+<h4>Lima sila dan nilai utamanya</h4><table><tr><th>Sila</th><th>Pokok nilai</th><th>Contoh penerapan</th></tr><tr><td>Ketuhanan Yang Maha Esa</td><td>Keimanan dan toleransi</td><td>Menghormati ibadah dan keyakinan orang lain.</td></tr><tr><td>Kemanusiaan yang Adil dan Beradab</td><td>Martabat dan kesetaraan manusia</td><td>Menolak diskriminasi dan perundungan.</td></tr><tr><td>Persatuan Indonesia</td><td>Persatuan dalam kebinekaan</td><td>Mengutamakan kepentingan bangsa.</td></tr><tr><td>Kerakyatan ... Permusyawaratan/Perwakilan</td><td>Musyawarah dan kebijaksanaan</td><td>Mendengar pendapat sebelum mengambil keputusan.</td></tr><tr><td>Keadilan Sosial bagi Seluruh Rakyat Indonesia</td><td>Keadilan dan kesejahteraan</td><td>Memberi akses layanan secara adil.</td></tr></table>
+<h4>Nilai dasar, instrumental, dan praksis</h4><p><b>Dasar</b> adalah prinsip pokok; <b>instrumental</b> adalah penjabaran dalam aturan dan kebijakan; <b>praksis</b> adalah pelaksanaan nyata dalam perilaku dan tindakan.</p>
+<div class="callout"><b>Contoh kasus ASN:</b> petugas tidak boleh mendahulukan kerabat pejabat. Pelayanan harus mengikuti prosedur dan standar yang adil. Kasus ini menguji kemanusiaan, keadilan sosial, integritas, dan profesionalisme.</div>
+<div class="warning"><b>Ingat:</b> ideologi terbuka memungkinkan penerapan menjawab perkembangan zaman, tetapi bukan berarti nilai dasar Pancasila dapat diganti sesuka hati.</div>
+</article>
+<article class="card lesson" data-search="uud 1945 konstitusi pembukaan batang tubuh pasal amandemen">
+<h3>2. UUD Negara Republik Indonesia Tahun 1945</h3><p><b>Pengertian.</b> Konstitusi adalah hukum dasar yang mengatur organisasi negara, kewenangan lembaga, hubungan negara dan warga, serta prinsip penyelenggaraan pemerintahan. UUD 1945 merupakan hukum dasar tertulis Indonesia.</p>
+<h4>Struktur dan pokok isi</h4><ul><li><b>Pembukaan:</b> memuat dasar filosofis, tujuan negara, bentuk negara yang berkedaulatan rakyat, dan rumusan Pancasila.</li><li><b>Pasal-pasal:</b> mengatur bentuk dan kedaulatan negara, lembaga negara, pemerintahan, DPR, pemilu, keuangan negara, kekuasaan kehakiman, warga negara, HAM, agama, pendidikan, perekonomian, kesejahteraan sosial, pertahanan-keamanan, serta perubahan UUD.</li><li><b>Aturan peralihan dan aturan tambahan:</b> ketentuan transisi dan pelengkap sebagaimana naskah UUD hasil perubahan.</li></ul>
+<h4>Empat tahap perubahan UUD</h4><p>Perubahan UUD 1945 dilakukan dalam empat tahap pada 1999, 2000, 2001, dan 2002. Pelajari substansi perubahan, bukan hanya tahunnya: penguatan pembatasan kekuasaan, pengaturan HAM, pemilihan Presiden, pembentukan lembaga baru, dan penataan hubungan antarlembaga.</p>
+<div class="callout"><b>Contoh:</b> ketika pejabat menggunakan kewenangan, tindakan tersebut harus memiliki dasar konstitusional dan hukum. Kekuasaan negara tidak bersifat tanpa batas.</div>
+</article>
+<article class="card lesson" data-search="nkri negara kesatuan kedaulatan wilayah desentralisasi otonomi">
+<h3>3. Negara Kesatuan Republik Indonesia (NKRI)</h3><p>NKRI adalah bentuk negara Indonesia. Dalam negara kesatuan, kedaulatan negara berada pada negara secara keseluruhan; pembagian urusan kepada daerah dilakukan menurut konstitusi dan undang-undang, bukan sebagai pembentukan negara-negara bagian berdaulat.</p>
+<h4>Konsep penting</h4><ul><li><b>Negara kesatuan:</b> satu negara dengan satu konstitusi dan kedaulatan nasional.</li><li><b>Desentralisasi:</b> penyerahan urusan pemerintahan tertentu kepada daerah otonom.</li><li><b>Dekonsentrasi:</b> pelimpahan sebagian urusan pemerintah pusat kepada pejabat pusat di daerah atau instansi vertikal sesuai aturan.</li><li><b>Tugas pembantuan:</b> penugasan dari tingkat pemerintahan yang lebih tinggi kepada tingkat lebih rendah atau desa untuk melaksanakan tugas tertentu.</li></ul>
+<p><b>Contoh penerapan:</b> pemerintah daerah mengelola urusan otonomi sesuai kewenangannya, tetapi tetap berada dalam kerangka NKRI dan peraturan nasional.</p>
+</article>
+<article class="card lesson" data-search="bhinneka tunggal ika keberagaman toleransi persatuan">
+<h3>4. Bhinneka Tunggal Ika</h3><p>Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu. Semboyan ini menegaskan bahwa keragaman suku, bahasa, agama, budaya, dan adat merupakan kenyataan bangsa yang harus dikelola dengan penghormatan dan persatuan.</p>
+<h4>Prinsip penerapan</h4><ul><li>Menghormati perbedaan tanpa memaksakan identitas kelompok.</li><li>Menolak diskriminasi dan kekerasan berbasis identitas.</li><li>Membangun kerja sama lintas kelompok.</li><li>Menjaga persatuan tanpa menghapus keragaman budaya.</li></ul>
+<div class="callout"><b>Contoh:</b> dalam tim kerja yang anggotanya berasal dari daerah berbeda, pembagian tugas dilakukan berdasarkan kompetensi dan kesepakatan, bukan stereotip asal daerah.</div>
+</article>
+<article class="card lesson" data-search="nasionalisme patriotisme cinta tanah air wawasan nusantara">
+<h3>5. Nasionalisme, patriotisme, dan wawasan kebangsaan</h3><p><b>Nasionalisme</b> adalah kesadaran menjadi bagian dari bangsa dan komitmen menjaga kepentingan bersama. <b>Patriotisme</b> adalah sikap cinta tanah air yang diwujudkan dalam tindakan. Nasionalisme yang sehat tidak merendahkan bangsa lain.</p><p><b>Wawasan Nusantara</b> memandang wilayah dan rakyat Indonesia sebagai satu kesatuan politik, ekonomi, sosial budaya, serta pertahanan-keamanan. Konsep ini membantu memahami keterhubungan wilayah kepulauan.</p>
+<h4>Contoh perilaku</h4><ul><li>Mematuhi hukum dan berkontribusi kepada masyarakat.</li><li>Menjaga fasilitas umum dan lingkungan.</li><li>Menghargai produk, bahasa, dan budaya Indonesia tanpa merendahkan budaya lain.</li><li>Menolak provokasi yang mengancam persatuan.</li></ul>
+</article>
+<article class="card lesson" data-search="integritas kejujuran akuntabilitas antikorupsi konflik kepentingan">
+<h3>6. Integritas, etika publik, dan antikorupsi</h3><p>Integritas adalah keselarasan antara nilai, ucapan, dan tindakan. Dalam pelayanan publik, integritas tampak melalui kejujuran, objektivitas, tanggung jawab, transparansi, dan penolakan terhadap penyalahgunaan jabatan.</p><h4>Konsep yang perlu dibedakan</h4><ul><li><b>Konflik kepentingan:</b> situasi ketika kepentingan pribadi/relasi berpotensi memengaruhi objektivitas tugas.</li><li><b>Gratifikasi:</b> pemberian dalam arti luas; penerimaan oleh pegawai negeri/penyelenggara negara dapat terkait ketentuan tindak pidana korupsi dan wajib dipahami sesuai aturan.</li><li><b>Akuntabilitas:</b> kewajiban menjelaskan dan mempertanggungjawabkan keputusan serta penggunaan sumber daya.</li><li><b>Transparansi:</b> keterbukaan informasi sesuai ketentuan, dengan tetap melindungi informasi yang dikecualikan.</li></ul>
+<div class="callout"><b>Respons tepat:</b> hindari keputusan yang dipengaruhi kepentingan pribadi, ungkapkan potensi konflik melalui mekanisme yang berlaku, dan ikuti aturan instansi.</div>
+</article>
+<article class="card lesson" data-search="bela negara dasar hukum hak kewajiban kesadaran berbangsa">
+<h3>7. Bela negara</h3><p>Bela negara merupakan sikap dan perilaku warga negara yang dijiwai kecintaan kepada NKRI berdasarkan Pancasila dan UUD 1945. Bela negara tidak terbatas pada pertahanan bersenjata; kontribusi sesuai profesi dan peran warga juga penting.</p><h4>Nilai dasar yang sering diajarkan</h4><ol><li>Cinta tanah air.</li><li>Kesadaran berbangsa dan bernegara.</li><li>Setia kepada Pancasila sebagai ideologi negara.</li><li>Rela berkorban untuk bangsa dan negara.</li><li>Memiliki kemampuan awal bela negara.</li></ol><p><b>Contoh:</b> ASN menjaga data negara, bekerja profesional, menaati hukum, membantu penanganan bencana sesuai tugas, dan menjaga persatuan.</p>
+</article>
+<article class="card lesson" data-search="bahasa indonesia ejaan kalimat efektif paragraf ide pokok">
+<h3>8. Bahasa Indonesia dan komunikasi kebangsaan</h3><p>Bahasa Indonesia berkedudukan sebagai bahasa persatuan dan bahasa negara. Dalam komunikasi kedinasan, gunakan bahasa baku, kalimat efektif, logis, santun, dan tidak ambigu.</p><h4>Kalimat efektif</h4><p>Kalimat efektif menyampaikan satu gagasan dengan jelas, hemat, sejajar, dan sesuai kaidah. Hindari pemborosan kata, ketidaklogisan, dan subjek yang tidak jelas.</p><p><b>Contoh kurang efektif:</b> “Para peserta-peserta diminta untuk agar hadir.”<br><b>Perbaikan:</b> “Para peserta diminta hadir.”</p>
+</article>
+</div></section>
+
+<section id="tiu" class="panel">
+<div class="card"><span class="tag">TES INTELEGENSIA UMUM</span><h2>Materi TIU dan teknik penyelesaian</h2><input type="search" placeholder="Cari materi TIU..." oninput="filterLessons('tiu-list',this.value)"><p class="muted">Fokus TIU adalah memahami pola, hubungan, dan penalaran. Biasakan menuliskan langkah singkat agar tidak terjebak menebak.</p></div>
+<div id="tiu-list">
+<article class="card lesson" data-search="verbal sinonim antonim analogi pemahaman bacaan">
+<h3>1. Kemampuan verbal</h3><p>Kemampuan verbal mengukur pemahaman hubungan kata, makna, dan informasi tertulis.</p><h4>Jenis soal</h4><ul><li><b>Sinonim:</b> mencari kata yang maknanya sepadan.</li><li><b>Antonim:</b> mencari lawan makna dalam konteks.</li><li><b>Analogi:</b> menemukan hubungan antara pasangan kata.</li><li><b>Pemahaman bacaan:</b> menentukan ide pokok, simpulan, informasi tersurat, dan makna kata.</li></ul><div class="callout"><b>Teknik analogi:</b> ucapkan hubungan pasangan pertama dalam kalimat. Contoh: “dokter mengobati pasien”; cari pasangan dengan relasi pelaku–objek yang sama, bukan sekadar kata yang berhubungan umum.</div></article>
+<article class="card lesson" data-search="numerik aritmetika pecahan persen perbandingan">
+<h3>2. Numerik: aritmetika, pecahan, dan persentase</h3><p>Gunakan urutan operasi: kurung, pangkat/akar, kali/bagi, tambah/kurang. Samakan satuan sebelum menghitung perbandingan.</p><h4>Rumus dasar</h4><ul><li>Persentase = (bagian ÷ keseluruhan) × 100%.</li><li>Nilai bagian = persentase × keseluruhan.</li><li>Perbandingan a:b berarti a/b; jumlah bagian = a+b.</li><li>Kecepatan = jarak ÷ waktu; jarak = kecepatan × waktu.</li></ul><div class="callout"><b>Contoh:</b> 25% dari 8.000 = 0,25 × 8.000 = 2.000. Jika 300 pohon terdiri dari 25% pinus, jumlah pinus = 75 pohon.</div><h4>Trik pembagian</h4><p>1440 ÷ 12 dapat dihitung sebagai 144 ÷ 12 × 10 = 12 × 10 = 120. Sederhanakan pembilang dan penyebut dengan faktor yang sama jika memungkinkan.</p></article>
+<article class="card lesson" data-search="deret angka pola selisih rasio fibonacci">
+<h3>3. Deret angka</h3><p>Deret angka menguji kemampuan menemukan aturan pembentuk urutan. Jangan langsung menebak; uji beberapa pola.</p><h4>Urutan pemeriksaan</h4><ol><li>Hitung selisih antarangka.</li><li>Jika belum tampak, periksa rasio/perkalian.</li><li>Periksa pola selisih bertingkat.</li><li>Periksa pola berselang-seling posisi ganjil dan genap.</li><li>Uji kombinasi operasi, kuadrat, kubik, atau bilangan prima.</li></ol><div class="callout"><b>Contoh:</b> 3, 7, 13, 21, 31, ... Selisihnya 4, 6, 8, 10; selisih berikutnya 12, sehingga angka selanjutnya 43.</div></article>
+<article class="card lesson" data-search="logika silogisme premis kesimpulan">
+<h3>4. Logika dan silogisme</h3><p>Silogisme menarik kesimpulan dari premis. Kesimpulan harus mengikuti informasi yang diberikan, bukan asumsi dunia nyata.</p><p><b>Contoh:</b> Semua penyuluh adalah pegawai. Sebagian pegawai mengikuti pelatihan. Tidak otomatis dapat disimpulkan bahwa sebagian penyuluh mengikuti pelatihan, karena premis tidak menyatakan irisan tersebut.</p><div class="warning"><b>Kesalahan umum:</b> membalik pernyataan “semua A adalah B” menjadi “semua B adalah A”. Itu tidak sah.</div></article>
+<article class="card lesson" data-search="analitis penjadwalan urutan posisi tabel">
+<h3>5. Penalaran analitis</h3><p>Soal analitis biasanya memuat beberapa orang/objek dan batasan urutan, posisi, jadwal, atau pengelompokan.</p><h4>Metode</h4><ol><li>Catat seluruh objek dan posisi.</li><li>Ubah setiap kalimat menjadi aturan singkat.</li><li>Tempatkan aturan pasti terlebih dahulu.</li><li>Uji opsi satu per satu terhadap seluruh aturan.</li><li>Jangan membuat asumsi yang tidak disebutkan.</li></ol></article>
+<article class="card lesson" data-search="figural gambar rotasi refleksi pencerminan">
+<h3>6. Figural: pola gambar</h3><p>Perhatikan perubahan bentuk, jumlah unsur, arah, rotasi, pencerminan, posisi, arsiran, dan ukuran. Pisahkan perubahan pada baris dan kolom bila soal berbentuk matriks.</p><h4>Checklist analisis</h4><ul><li>Apakah bentuk berputar 90°, 180°, atau 270°?</li><li>Apakah gambar dicerminkan?</li><li>Apakah jumlah objek bertambah/berkurang?</li><li>Apakah arsiran berpindah secara teratur?</li><li>Apakah dua pola bergantian?</li></ul></article>
+<article class="card lesson" data-search="pangkat akar eksponen">
+<h3>7. Pangkat dan akar</h3><p>Aturan penting: aᵐ × aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ (a ≠ 0); (aᵐ)ⁿ = aᵐⁿ; a⁰ = 1 untuk a ≠ 0; a⁻ⁿ = 1/aⁿ.</p><p><b>Contoh:</b> 2³ × 2⁴ = 2⁷ = 128. Jangan menjumlahkan pangkat jika basisnya berbeda.</p></article>
+</div></section>
+
+<section id="tkp" class="panel">
+<div class="card"><span class="tag">TES KARAKTERISTIK PRIBADI</span><h2>Materi TKP: prinsip memilih respons</h2><input type="search" placeholder="Cari materi TKP..." oninput="filterLessons('tkp-list',this.value)"><p>TKP berbasis situasi kerja. Pilih tindakan yang paling menunjukkan perilaku profesional, etis, berorientasi pelayanan, dan bertanggung jawab. Skor opsi mengikuti pedoman resmi ujian yang berlaku; jangan menganggap semua soal memiliki pola jawaban yang sama.</p></div>
+<div id="tkp-list">
+<article class="card lesson" data-search="pelayanan publik ramah cepat adil standar layanan">
+<h3>1. Pelayanan publik</h3><p>Pelayanan publik adalah kegiatan pemenuhan kebutuhan layanan warga sesuai ketentuan. Kualitas layanan menekankan kepastian prosedur, waktu, biaya, kompetensi petugas, aksesibilitas, dan perlakuan adil.</p><p><b>Respons kuat:</b> mendengarkan kebutuhan, menjelaskan prosedur dengan jelas, menjaga kesopanan, memberi solusi sesuai kewenangan, dan tidak menjanjikan hal di luar aturan.</p></article>
+<article class="card lesson" data-search="jejaring kerja kolaborasi komunikasi konflik">
+<h3>2. Jejaring kerja dan kerja sama</h3><p>Kerja sama yang baik membutuhkan tujuan bersama, pembagian peran, komunikasi terbuka, saling menghargai, dan tanggung jawab atas hasil.</p><p><b>Contoh:</b> ketika rekan terlambat menyerahkan data, klarifikasi kendala, sepakati tenggat realistis, bantu mengurai hambatan, dan eskalasi secara proporsional bila risiko pekerjaan meningkat.</p></article>
+<article class="card lesson" data-search="sosial budaya toleransi keberagaman">
+<h3>3. Sosial budaya dan keberagaman</h3><p>ASN melayani masyarakat majemuk. Perbedaan bahasa, adat, agama, usia, gender, kondisi fisik, dan latar sosial tidak boleh menjadi dasar diskriminasi.</p><p><b>Respons kuat:</b> menyesuaikan komunikasi dengan kebutuhan warga, tetap menghormati aturan, dan menghindari stereotip.</p></article>
+<article class="card lesson" data-search="teknologi informasi keamanan data adaptasi">
+<h3>4. Teknologi informasi</h3><p>Penggunaan teknologi dalam pekerjaan harus meningkatkan ketepatan dan efisiensi, sekaligus menjaga keamanan data, kerahasiaan, dan etika digital.</p><p><b>Contoh:</b> tidak membagikan kata sandi, memverifikasi tautan, menggunakan aplikasi resmi, dan melaporkan insiden keamanan melalui jalur yang ditetapkan.</p></article>
+<article class="card lesson" data-search="profesionalisme disiplin target perubahan">
+<h3>5. Profesionalisme dan pengembangan diri</h3><p>Profesionalisme tampak dari kompetensi, disiplin, objektivitas, pengelolaan waktu, kemauan belajar, dan tanggung jawab. Ketika mendapat tugas baru, petakan kebutuhan kompetensi, pelajari prosedur, minta arahan yang relevan, lalu evaluasi hasil.</p></article>
+<article class="card lesson" data-search="antiradikalisme intoleransi kekerasan">
+<h3>6. Antiradikalisme dan komitmen kebangsaan</h3><p>Dalam konteks penilaian perilaku, tunjukkan penolakan terhadap kekerasan, pemaksaan, intoleransi, dan tindakan yang merusak persatuan. Tetap bertindak berdasarkan hukum, bukti, dan prosedur; jangan melakukan persekusi atau menyebarkan tuduhan tanpa verifikasi.</p></article>
+<article class="card lesson" data-search="integritas tanggung jawab konflik kepentingan">
+<h3>7. Integritas dan tanggung jawab</h3><p>Akui kesalahan, laporkan fakta secara jujur, lindungi aset dan informasi kedinasan, hindari konflik kepentingan, serta selesaikan tugas sesuai standar. Menutupi kesalahan atau memindahkan tanggung jawab bukan perilaku profesional.</p></article>
+</div></section>
+
+<section id="skb" class="panel">
+<div class="card"><span class="tag">SKB BIDANG KEHUTANAN</span><h2>Materi teknis kehutanan</h2><p>Materi berikut merupakan fondasi lintas jabatan. Pendalaman jabatan harus disesuaikan dengan formasi, kualifikasi pendidikan, uraian tugas, dan regulasi yang berlaku.</p><input type="search" placeholder="Cari materi kehutanan..." oninput="filterLessons('skb-list',this.value)"></div>
+<div id="skb-list">
+<article class="card lesson" data-search="ekologi hutan ekosistem biotik abiotik rantai makanan">
+<h3>1. Ekologi hutan dan ekosistem</h3><p>Ekosistem hutan merupakan kesatuan antara komponen biotik (tumbuhan, satwa, mikroorganisme) dan abiotik (tanah, air, cahaya, suhu, udara) yang saling berinteraksi.</p><h4>Konsep inti</h4><ul><li><b>Populasi:</b> kumpulan individu satu spesies di area dan waktu tertentu.</li><li><b>Komunitas:</b> kumpulan populasi berbagai spesies yang berinteraksi.</li><li><b>Habitat:</b> tempat organisme hidup.</li><li><b>Niche/relung:</b> peran dan cara organisme memanfaatkan sumber daya dalam ekosistem.</li><li><b>Suksesi:</b> perubahan komposisi komunitas secara bertahap.</li></ul><p><b>Contoh:</b> hilangnya pohon pakan dapat memengaruhi satwa pemakan buah, penyebaran biji, regenerasi tumbuhan, dan struktur komunitas hutan.</p></article>
+<article class="card lesson" data-search="silvikultur permudaan penanaman pemeliharaan tegakan">
+<h3>2. Silvikultur dan pengelolaan tegakan</h3><p>Silvikultur adalah ilmu dan seni membangun, memelihara, dan mengelola tegakan hutan berdasarkan tujuan pengelolaan dan kondisi tapak.</p><h4>Tahapan umum</h4><ol><li>Analisis tapak dan tujuan pengelolaan.</li><li>Pemilihan jenis sesuai kesesuaian ekologis dan tujuan.</li><li>Persiapan lahan dan bahan tanaman secara tepat.</li><li>Penanaman dengan jarak dan teknik sesuai rancangan.</li><li>Pemeliharaan, penyulaman, pengendalian gulma, dan perlindungan tanaman.</li><li>Pemantauan pertumbuhan dan evaluasi keberhasilan.</li></ol><div class="warning">Tidak ada satu jarak tanam, jenis, atau teknik yang cocok untuk semua lokasi. Gunakan rancangan teknis, kondisi tapak, dan pedoman resmi kegiatan.</div></article>
+<article class="card lesson" data-search="rehabilitasi hutan lahan reboisasi revegetasi">
+<h3>3. Rehabilitasi hutan dan lahan</h3><p>Rehabilitasi hutan dan lahan bertujuan memulihkan, mempertahankan, dan meningkatkan fungsi lahan sehingga daya dukung, produktivitas, serta peran lingkungan membaik.</p><p><b>Reboisasi</b> berkaitan dengan penanaman pohon pada kawasan hutan yang memenuhi kriteria kegiatan; <b>penghijauan</b> umumnya dilakukan di luar kawasan hutan. Penentuan istilah dan tata cara harus mengikuti definisi dalam regulasi program yang digunakan.</p><h4>Indikator pemantauan</h4><ul><li>Luas areal yang ditangani dan kesesuaian batas.</li><li>Jumlah serta jenis tanaman yang ditanam.</li><li>Persentase hidup dan kondisi kesehatan tanaman.</li><li>Pemeliharaan, penyulaman, dan perlindungan.</li><li>Kesesuaian bukti lapangan, peta, dokumentasi, dan berita acara.</li></ul></article>
+<article class="card lesson" data-search="konservasi keanekaragaman hayati in situ ex situ">
+<h3>4. Konservasi sumber daya alam hayati</h3><p>Konservasi bertujuan menjaga keberadaan, keanekaragaman, dan keberlanjutan sumber daya alam hayati serta ekosistemnya.</p><h4>Pendekatan</h4><ul><li><b>In situ:</b> pelestarian di habitat alami, misalnya kawasan konservasi.</li><li><b>Ex situ:</b> pelestarian di luar habitat alami, misalnya penangkaran atau kebun botani sesuai ketentuan.</li><li><b>Perlindungan ekosistem:</b> menjaga habitat, konektivitas, proses ekologis, dan mengurangi ancaman.</li></ul><p><b>Contoh:</b> perlindungan koridor satwa membantu menjaga konektivitas habitat dan memungkinkan pergerakan satwa antarbagian lanskap.</p></article>
+<article class="card lesson" data-search="perlindungan hutan kebakaran perambahan pembalakan ilegal">
+<h3>5. Perlindungan dan pengamanan hutan</h3><p>Perlindungan hutan mencakup upaya mencegah dan menangani gangguan seperti kebakaran, perambahan, pembalakan liar, perburuan ilegal, hama, penyakit, dan kerusakan lainnya.</p><h4>Alur kerja umum</h4><ol><li>Identifikasi ancaman dan pemetaan risiko.</li><li>Pencegahan melalui patroli, sosialisasi, pengelolaan bahan bakar, dan kerja sama masyarakat.</li><li>Deteksi dini dan pelaporan yang akurat.</li><li>Penanganan sesuai kewenangan, keselamatan, dan SOP.</li><li>Dokumentasi, evaluasi, dan tindak lanjut.</li></ol></article>
+<article class="card lesson" data-search="penyuluhan kehutanan komunikasi partisipasi masyarakat">
+<h3>6. Penyuluhan kehutanan dan pemberdayaan masyarakat</h3><p>Penyuluhan adalah proses pembelajaran bagi pelaku utama dan pelaku usaha agar mampu mengorganisasikan diri, mengakses informasi, mengembangkan usaha, dan mengelola sumber daya secara berkelanjutan.</p><h4>Langkah penyuluhan partisipatif</h4><ol><li>Identifikasi kebutuhan dan potensi masyarakat.</li><li>Susun tujuan bersama dan rencana kegiatan.</li><li>Pilih metode sesuai sasaran: diskusi, demonstrasi, kunjungan, sekolah lapang.</li><li>Laksanakan dengan menghargai pengetahuan lokal.</li><li>Evaluasi perubahan pengetahuan, sikap, keterampilan, dan praktik.</li></ol></article>
+<article class="card lesson" data-search="satwa liar kesejahteraan pakan kandang perilaku kesehatan">
+<h3>7. Pemeliharaan dan perawatan satwa liar</h3><p>Perawatan satwa liar harus berorientasi pada kesejahteraan satwa, keselamatan petugas, kesehatan masyarakat, dan tujuan konservasi. Prosedur spesifik mengikuti arahan dokter hewan, ahli satwa, dan standar lembaga berwenang.</p><h4>Aspek utama</h4><ul><li><b>Pakan dan air:</b> sesuai spesies, umur, kondisi fisiologis, dan rekomendasi ahli.</li><li><b>Kandang/enclosure:</b> aman, sesuai kebutuhan ruang, substrat, tempat berlindung, dan perilaku alami.</li><li><b>Pengayaan lingkungan:</b> memberi kesempatan satwa melakukan perilaku alami.</li><li><b>Kesehatan:</b> observasi harian, pencatatan, biosekuriti, karantina sesuai protokol.</li><li><b>Perilaku:</b> amati stres, nafsu makan, aktivitas, interaksi, dan perubahan abnormal.</li></ul><div class="warning">Jangan menangani, memberi obat, atau melepasliarkan satwa tanpa penilaian dan kewenangan ahli. Pelepasliaran memerlukan kajian kesehatan, asal-usul, habitat, dan risiko ekologis.</div></article>
+<article class="card lesson" data-search="pemetaan gis gps inventarisasi hutan data spasial">
+<h3>8. Inventarisasi hutan, pemetaan, dan data lapangan</h3><p>Inventarisasi mengumpulkan data kondisi sumber daya hutan secara sistematis. Data dapat meliputi tutupan lahan, jenis pohon, diameter, tinggi, regenerasi, gangguan, dan kondisi sosial sekitar.</p><p><b>Prinsip data yang baik:</b> metode jelas, alat terkalibrasi, lokasi dan waktu tercatat, satuan konsisten, metadata tersedia, serta hasil dapat ditelusuri. GPS dan GIS membantu pencatatan lokasi dan analisis spasial, tetapi ketelitian tetap bergantung pada metode dan kualitas data.</p></article>
+<article class="card lesson" data-search="peraturan kehutanan uu 41 1999 uu 5 1990 perubahan">
+<h3>9. Kerangka regulasi kehutanan</h3><p>Pelajari peraturan kehutanan berdasarkan naskah resmi dan status berlakunya. Materi dasar dapat mencakup UU Kehutanan, konservasi sumber daya alam hayati dan ekosistemnya beserta perubahannya, peraturan pelaksanaan, serta ketentuan teknis sesuai jabatan.</p><div class="warning"><b>Catatan regulasi:</b> jangan mengandalkan nomor peraturan dari ringkasan internet. Verifikasi judul, perubahan, pencabutan, dan status berlaku di JDIH Kementerian Kehutanan atau database peraturan resmi.</div></article>
+</div></section>
+
+<section id="latihan" class="panel">
+<div class="card"><span class="tag">LATIHAN TERPADU</span><h2>Uji pemahaman 12 soal</h2><p>Soal latihan orisinal untuk pembelajaran, bukan soal resmi atau bocoran. Pilih jawaban terbaik; pembahasan tampil setelah semua jawaban diperiksa.</p><div id="quiz"></div><button onclick="grade()">Periksa jawaban</button> <button class="secondary" onclick="resetQuiz()">Ulangi latihan</button><div id="result" class="result"></div></div>
+</section>
+<section id="referensi" class="panel">
+<div class="card"><h2>Referensi resmi dan cara memverifikasi</h2><p>Gunakan sumber primer. Pastikan dokumen yang dibaca adalah versi terbaru dan masih berlaku. Materi ini tidak mewakili atau diterbitkan oleh lembaga yang ditautkan.</p>
+<ul>
+<li><a href="https://www.bkn.go.id/" target="_blank" rel="noopener">Badan Kepegawaian Negara (BKN)</a> — informasi dan kebijakan teknis kepegawaian/seleksi ASN.</li>
+<li><a href="https://www.menpan.go.id/" target="_blank" rel="noopener">Kementerian PANRB</a> — kebijakan reformasi birokrasi dan manajemen ASN.</li>
+<li><a href="https://bpip.go.id/" target="_blank" rel="noopener">Badan Pembinaan Ideologi Pancasila (BPIP)</a> — pembinaan ideologi Pancasila.</li>
+<li><a href="https://peraturan.bpk.go.id/" target="_blank" rel="noopener">Database Peraturan BPK RI</a> — penelusuran undang-undang dan peraturan.</li>
+<li><a href="https://jdih.mpr.go.id/" target="_blank" rel="noopener">JDIH MPR RI</a> — dokumen ketatanegaraan dan konstitusi.</li>
+<li><a href="https://jdih.setneg.go.id/" target="_blank" rel="noopener">JDIH Sekretariat Negara</a> — peraturan dan keputusan negara.</li>
+<li><a href="https://www.menlhk.go.id/" target="_blank" rel="noopener">Portal Kementerian Lingkungan Hidup dan Kehutanan</a> — publikasi dan informasi sektoral; cek juga portal/JDIH kementerian yang menangani kehutanan saat ini.</li>
+<li><a href="https://jdih.menlhk.go.id/" target="_blank" rel="noopener">JDIH KLHK</a> — arsip regulasi bidang lingkungan hidup dan kehutanan; periksa status dan pembaruan kelembagaan.</li>
+</ul>
+<div class="warning"><b>Catatan CPNS 2026:</b> jumlah soal, kisi-kisi, bobot, ambang batas, jadwal, dan ketentuan seleksi harus menunggu serta mengikuti pengumuman resmi tahun 2026. Komposisi tahun sebelumnya tidak otomatis berlaku.</div>
+<h3>Daftar regulasi awal untuk ditelusuri</h3><ul><li>UUD Negara Republik Indonesia Tahun 1945 (naskah hasil perubahan).</li><li>UU Nomor 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan beserta perubahannya.</li><li>UU Nomor 24 Tahun 2009 tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan.</li><li>UU Nomor 5 Tahun 2014 tentang ASN dan peraturan penggantinya/perubahan yang berlaku, termasuk UU Nomor 20 Tahun 2023 tentang ASN.</li><li>UU Nomor 41 Tahun 1999 tentang Kehutanan beserta perubahan dan peraturan pelaksanaannya.</li><li>UU Nomor 5 Tahun 1990 tentang Konservasi Sumber Daya Alam Hayati dan Ekosistemnya beserta perubahannya.</li></ul>
+</div></section>
+</main><footer>CAT CPNS 2026 • Ruang Belajar ASN • Seluruh materi pembelajaran terbuka dan gratis</footer>
+<script>
+function go(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function filterLessons(id,q){document.querySelectorAll('#'+id+' .lesson').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q.toLowerCase())?'block':'none');}
+const qs=[
+{q:"Petugas diminta mendahulukan kerabat pejabat meskipun warga lain lebih dahulu memenuhi syarat. Tindakan paling tepat?",o:["Mendahulukan kerabat","Mengikuti permintaan pejabat","Melayani sesuai prosedur dan urutan yang adil","Menunda semua layanan"],a:2,e:"Pelayanan harus objektif, adil, dan sesuai prosedur; relasi pribadi bukan dasar perlakuan istimewa."},
+{q:"Pidato Soekarno yang memperkenalkan istilah Pancasila disampaikan pada ...",o:["1 Juni 1945","22 Juni 1945","17 Agustus 1945","18 Agustus 1945"],a:0,e:"Pidato Soekarno tentang dasar negara disampaikan pada 1 Juni 1945. Piagam Jakarta dirumuskan 22 Juni dan UUD disahkan 18 Agustus 1945."},
+{q:"Penjabaran nilai Pancasila ke dalam undang-undang dan kebijakan disebut nilai ...",o:["Dasar","Instrumental","Praksis","Personal"],a:1,e:"Nilai instrumental adalah penjabaran nilai dasar ke dalam aturan, kebijakan, dan kelembagaan."},
+{q:"Semua rimbawan memahami konservasi. Sebagian pegawai adalah rimbawan. Kesimpulan yang pasti benar adalah ...",o:["Semua pegawai memahami konservasi","Sebagian pegawai memahami konservasi","Tidak ada pegawai memahami konservasi","Semua yang memahami konservasi adalah rimbawan"],a:1,e:"Sebagian pegawai termasuk rimbawan, dan semua rimbawan memahami konservasi; maka sebagian pegawai memahami konservasi."},
+{q:"Deret 3, 7, 13, 21, 31, ... angka berikutnya adalah ...",o:["39","41","43","45"],a:2,e:"Selisih berturut-turut 4, 6, 8, 10. Selisih berikutnya 12, jadi 31+12=43."},
+{q:"25% dari 8.000 adalah ...",o:["800","1.600","2.000","2.500"],a:2,e:"25% = 1/4; 8.000 ÷ 4 = 2.000."},
+{q:"Dalam rapat, dua kelompok berbeda pendapat. Ketua memberi kesempatan setara dan mengarahkan musyawarah. Nilai utama yang tampak ...",o:["Sila pertama","Sila kedua","Sila keempat","Sila kelima saja"],a:2,e:"Sila keempat menekankan permusyawaratan/perwakilan dan kebijaksanaan dalam pengambilan keputusan."},
+{q:"Warga yang tidak memiliki akses internet tetap perlu memperoleh layanan pemerintah. Respons terbaik ...",o:["Menghapus layanan tatap muka","Menyediakan kanal bantuan/alternatif sesuai aturan","Meminta warga membeli perangkat","Menolak permohonan"],a:1,e:"Layanan digital perlu inklusif; kanal alternatif menjaga akses dan keadilan bagi warga."},
+{q:"Komponen biotik dalam ekosistem hutan adalah ...",o:["Suhu udara","Cahaya matahari","Tanah mineral","Jamur"],a:3,e:"Jamur adalah organisme hidup sehingga termasuk komponen biotik. Suhu, cahaya, dan tanah merupakan faktor abiotik."},
+{q:"Pelestarian satwa liar di habitat alaminya disebut ...",o:["Ex situ","In situ","Domestikasi","Introduksi"],a:1,e:"In situ adalah konservasi di habitat alami; ex situ dilakukan di luar habitat alami."},
+{q:"Dalam penyuluhan kehutanan partisipatif, langkah awal yang tepat adalah ...",o:["Menentukan solusi tanpa konsultasi","Mengidentifikasi kebutuhan dan potensi masyarakat","Mewajibkan satu metode untuk semua","Mengukur hasil sebelum kegiatan"],a:1,e:"Analisis kebutuhan dan potensi menjadi dasar tujuan, metode, dan rencana penyuluhan yang relevan."},
+{q:"Ketika menemukan potensi konflik kepentingan dalam tugas, pegawai sebaiknya ...",o:["Menyembunyikannya","Tetap memutus sendiri","Mengungkapkan melalui mekanisme yang berlaku dan menghindari keputusan bias","Meminta imbalan"],a:2,e:"Konflik kepentingan harus dikelola secara transparan sesuai aturan agar objektivitas dan kepercayaan publik terjaga."}
+];
+function renderQuiz(){document.getElementById('quiz').innerHTML=qs.map((q,i)=>`<div class="lesson"><b>${i+1}. ${q.q}</b><div class="options">${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${'ABCD'[j]}. ${o}</label>`).join('')}</div></div>`).join('');document.getElementById('result').style.display='none';}
+function grade(){let score=0,missing=0;qs.forEach((q,i)=>{let p=document.querySelector('input[name="q'+i+'"]:checked');if(!p)missing++;else if(+p.value===q.a)score++;});if(missing){alert('Masih ada '+missing+' soal yang belum dijawab.');return;}let r=document.getElementById('result');r.style.display='block';r.innerHTML=`<h3>Nilai latihan: ${score}/${qs.length} (${Math.round(score/qs.length*100)})</h3>`+qs.map((q,i)=>`<div class="lesson"><b>Soal ${i+1} • Kunci ${'ABCD'[q.a]}</b><p>${q.e}</p></div>`).join('');r.scrollIntoView({behavior:'smooth'});}
+function resetQuiz(){renderQuiz();}
+renderQuiz();
+</script></body></html>
