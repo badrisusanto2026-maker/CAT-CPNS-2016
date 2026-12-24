@@ -56,6 +56,94 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 @media(max-width:600px){.curriculum-grid{grid-template-columns:1fr}.curriculum-standard{padding:9px}}
 </style>
 
+
+<style>
+/* Tampilan materi seperti lembar buku mendatar (landscape), tanpa mengubah isi/fungsi modul. */
+.page#materi > .card,
+.page#twk > .card,
+.page#tiu > .card,
+.page#tkp > .card,
+.page#kehutanan > .card,
+.page#polhut > .card,
+.page#peh > .card,
+.page#penyuluh > .card { max-width:100%; }
+.page#materi details.lesson,
+.page#twk details.lesson,
+.page#tiu details.lesson,
+.page#tkp details.lesson,
+.page#kehutanan details.lesson,
+.page#polhut details.lesson,
+.page#peh details.lesson,
+.page#penyuluh details.lesson {
+  background:linear-gradient(90deg,#f1e7d2 0,#fffdf7 18px,#fffdf7 100%);
+  border:1px solid #dfd2b8; border-radius:7px; margin:16px 0 20px;
+  padding:0; overflow:hidden; box-shadow:0 5px 14px rgba(65,48,20,.10);
+}
+.page#materi details.lesson > summary,
+.page#twk details.lesson > summary,
+.page#tiu details.lesson > summary,
+.page#tkp details.lesson > summary,
+.page#kehutanan details.lesson > summary,
+.page#polhut details.lesson > summary,
+.page#peh details.lesson > summary,
+.page#penyuluh details.lesson > summary {
+  display:block; padding:15px 20px 14px 28px; background:linear-gradient(90deg,#eee2c9,#fffaf0 26px);
+  border-bottom:1px solid #e5dac5; font-size:16px; line-height:1.45;
+}
+.page#materi details.lesson > div,
+.page#twk details.lesson > div,
+.page#tiu details.lesson > div,
+.page#tkp details.lesson > div,
+.page#kehutanan details.lesson > div,
+.page#polhut details.lesson > div,
+.page#peh details.lesson > div,
+.page#penyuluh details.lesson > div {
+  min-height:260px; padding:22px 28px 26px 32px; margin:0;
+  background-color:#fffdf7;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(190,178,151,.16) 32px);
+  line-height:1.85; overflow-wrap:anywhere;
+}
+/* Lembar landscape: dua kolom seperti buku terbuka pada layar lebar. */
+@media(min-width:900px){
+ .page#materi details.lesson[open] > div,
+ .page#twk details.lesson[open] > div,
+ .page#tiu details.lesson[open] > div,
+ .page#tkp details.lesson[open] > div,
+ .page#kehutanan details.lesson[open] > div,
+ .page#polhut details.lesson[open] > div,
+ .page#peh details.lesson[open] > div,
+ .page#penyuluh details.lesson[open] > div {
+   column-count:2; column-gap:46px; column-rule:1px solid #e5dac5;
+ }
+}
+.page#materi details.lesson p,
+.page#twk details.lesson p,
+.page#tiu details.lesson p,
+.page#tkp details.lesson p,
+.page#kehutanan details.lesson p,
+.page#polhut details.lesson p,
+.page#peh details.lesson p,
+.page#penyuluh details.lesson p { break-inside:avoid; margin:0 0 13px; }
+@media(max-width:600px){
+ .page#materi details.lesson > summary,
+ .page#twk details.lesson > summary,
+ .page#tiu details.lesson > summary,
+ .page#tkp details.lesson > summary,
+ .page#kehutanan details.lesson > summary,
+ .page#polhut details.lesson > summary,
+ .page#peh details.lesson > summary,
+ .page#penyuluh details.lesson > summary { padding:13px 14px 12px 23px; }
+ .page#materi details.lesson > div,
+ .page#twk details.lesson > div,
+ .page#tiu details.lesson > div,
+ .page#tkp details.lesson > div,
+ .page#kehutanan details.lesson > div,
+ .page#polhut details.lesson > div,
+ .page#peh details.lesson > div,
+ .page#penyuluh details.lesson > div { padding:17px 17px 22px 23px; min-height:230px; }
+}
+</style>
+
 </head>
 <body>
 <header><div class="wrap"><b>🌳 RUANG BELAJAR ASN</b><h1>CAT CPNS 2026</h1><p>Materi mendalam • 1.000+ soal orisinal • Mode ekstrem/HOTS • Pembahasan • Simulasi CAT • Evaluasi otomatis • SKB Kehutanan</p></div></header>
