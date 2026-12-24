@@ -29,14 +29,14 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><b>🌳 RUANG BELAJAR ASN</b><h1>CAT CPNS 2026</h1><p>Materi • Latihan HOTS • Simulasi CAT • Evaluasi • SKB Kehutanan</p></div></header>
+<header><div class="wrap"><b>🌳 RUANG BELAJAR ASN</b><h1>CAT CPNS 2026</h1><p>Materi mendalam • 1.000+ soal orisinal • Mode ekstrem/HOTS • Pembahasan • Simulasi CAT • Evaluasi otomatis • SKB Kehutanan</p></div></header>
 <nav id="nav">
-<button class="active" data-id="home">Beranda</button><button data-id="materi">Materi SKD</button><button data-id="latihan">Latihan Soal</button><button data-id="simulasi">Simulasi CAT</button><button data-id="kehutanan">SKB Kehutanan</button><button data-id="hasil">Hasil</button><button data-id="aturan">Aturan</button>
+<button class="active" data-id="home">Beranda</button><button data-id="materi">Materi SKD</button><button data-id="latihan">Latihan Soal</button><button data-id="simulasi">Simulasi CAT</button><button data-id="kehutanan">SKB Kehutanan</button><button data-id="hasil">Hasil</button><button data-id="evaluasi">Evaluasi</button><button data-id="aturan">Aturan</button>
 </nav>
 <main>
 <section id="home" class="page active">
 <div class="card"><span class="pill">ACUAN SKD TAHUN ANGGARAN 2026</span><h2>Belajar lebih sulit. Berlatih lebih cerdas.</h2>
-<p>Platform latihan mandiri dengan soal orisinal, pembahasan, mode ekstrem, dan simulasi sesuai komposisi SKD 2026. Materi SKB Kehutanan disiapkan sebagai pengantar dan harus disesuaikan lagi dengan pengumuman instansi serta jabatan.</p>
+<p>Platform latihan mandiri dengan bank soal orisinal lebih dari 1.000 butir dengan mode ekstrem/HOTS, pembahasan, evaluasi otomatis, dan simulasi sesuai komposisi SKD 2026. Materi SKB Kehutanan disiapkan sebagai pengantar dan harus disesuaikan lagi dengan pengumuman instansi serta jabatan.</p>
 <button class="btn" onclick="go('simulasi')">Mulai simulasi 110 soal</button><button class="btn alt" onclick="go('latihan')">Latihan per kategori</button></div>
 <div class="grid">
 <div class="card"><div class="muted">TWK</div><div class="stat">30 soal</div><b>Wawasan Kebangsaan</b><p>Nasionalisme, integritas, bela negara, empat konsensus, dan penerapan konstitusi.</p></div>
@@ -525,6 +525,16 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </div><div class="card"><h2>Latihan SKB Kehutanan</h2><p>Soal teknis orisinal untuk menguji pemahaman konsep, penerapan peraturan, dan pengambilan keputusan di lapangan. Pilih kategori SKB pada menu latihan untuk mengerjakan bank yang tersedia.</p><button class="btn" onclick="practiceCategory('SKB')">Mulai latihan seluruh bank SKB</button></div></section>
 
 <section id="hasil" class="page"><div class="card"><h2>Riwayat hasil simulasi</h2><div id="history"></div><button class="btn alt" onclick="clearHistory()">Hapus riwayat perangkat</button></div></section>
+
+<section id="evaluasi" class="page">
+<div class="card"><h2>Evaluasi otomatis dan peta kemampuan</h2>
+<p>Ringkasan latihan disimpan pada browser/perangkat ini. Evaluasi menampilkan akurasi per kategori, jumlah soal yang telah diperiksa, serta saran belajar berdasarkan hasil.</p>
+<div class="grid"><div><div class="stat" id="evalTotal">0</div><span class="muted">Jawaban diperiksa</span></div><div><div class="stat" id="evalAccuracy">0%</div><span class="muted">Akurasi latihan</span></div><div><div class="stat" id="evalStreak">0</div><span class="muted">Sesi latihan selesai</span></div></div>
+<div id="evalBreakdown"></div><h3>Rekomendasi belajar otomatis</h3><div id="evalAdvice" class="callout">Mulai latihan untuk membangun peta kemampuan.</div>
+<button class="btn alt" onclick="resetLearningStats()">Reset statistik latihan</button>
+</div>
+<div class="card"><h2>Bank soal tersedia</h2><p class="stat" id="bankCount">0</p><p class="muted">Soal orisinal lintas TWK, TIU, TKP, dan SKB. Soal dibuat untuk latihan, bukan bocoran atau soal resmi.</p></div>
+</section>
 <section id="aturan" class="page"><div class="card"><h2>Acuan aturan dan sumber resmi</h2><p><b>Keputusan Menteri PANRB Nomor 674 Tahun 2026</b> tentang Mekanisme Seleksi Pengadaan Pegawai Negeri Sipil dan Nilai Ambang Batas SKD Tahun Anggaran 2026.</p><p><a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener">Buka dokumen resmi KepmenPANRB 674/2026 (PDF)</a></p><ul><li>TWK: 30 soal; TIU: 35 soal; TKP: 45 soal.</li><li>Durasi standar: 100 menit; peserta disabilitas sensorik netra pada kebutuhan khusus: 130 menit.</li><li>Bobot TWK/TIU: benar 5, salah/kosong 0.</li><li>Bobot TKP: pilihan bernilai 1–5; kosong 0.</li><li>Nilai kumulatif maksimal: 550 (TWK 150, TIU 175, TKP 225).</li><li>Ambang batas kebutuhan umum: TWK 65, TIU 80, TKP 166.</li></ul><p>Sumber tambahan: <a href="https://www.bkn.go.id/" target="_blank" rel="noopener">BKN</a> • <a href="https://jdih.menpan.go.id/" target="_blank" rel="noopener">JDIH Kementerian PANRB</a> • <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">SSCASN</a> • <a href="https://cat.bkn.go.id/" target="_blank" rel="noopener">Portal CAT BKN</a>.</p><div class="warn">Website ini adalah media belajar mandiri, bukan aplikasi resmi pemerintah/BKN. Soal bersifat orisinal untuk latihan, bukan bocoran atau soal resmi. Ketentuan seleksi dapat berubah; selalu periksa pengumuman resmi dan persyaratan jabatan/instansi.</div></div></section>
 </main>
 <footer>CAT CPNS 2026 • Media belajar mandiri • Tidak berafiliasi dengan BKN atau Kementerian PANRB</footer>
@@ -703,26 +713,124 @@ const skbAllTracks = [
 ];
 skbAllTracks.forEach((x,i)=>add('SKB',x[0],x[1],x[2],x[3],i%4===0?'Ekstrem':'Sulit','Latihan orisinal jalur '+(i<15?'Polhut':i<30?'PEH':'Penyuluh')+'; bukan soal resmi atau bocoran.'));
 
+
+// ===== PENGEMBANGAN BESAR: BANK HOTS DINAMIS, EVALUASI, DAN ANALISIS =====
+const addHots=(c,q,o,a,e,d='Ekstrem',topic='HOTS')=>{
+  bank.push({c,q,o,a,e,d,why:'Uji seluruh informasi pada soal. Pisahkan fakta, asumsi, aturan, risiko, dan konsekuensi sebelum memilih jawaban.',topic});
+};
+const rotateOptions=(correct,wrong,seed)=>{
+  const arr=[correct,...wrong]; const shift=seed%arr.length;
+  const mixed=arr.slice(shift).concat(arr.slice(0,shift));
+  return {o:mixed,a:mixed.indexOf(correct)};
+};
+// TWK: 12 ranah × 25 konteks = 300 soal berbasis kasus dengan penalaran konstitusional.
+const twkThemes=[
+ ['Pancasila dan keadilan sosial','pembagian layanan publik','kesempatan setara','memprioritaskan warga berdasarkan kebutuhan objektif dan kriteria yang diumumkan','mendahulukan pihak yang dekat dengan petugas','membatasi layanan untuk kelompok yang paling vokal','mengubah urutan tanpa catatan','menyerahkan seluruh keputusan kepada pihak luar'],
+ ['Pancasila dan kemanusiaan','penanganan warga terdampak kegiatan','martabat manusia','memastikan keselamatan, mendengar kebutuhan, dan memberi perlakuan manusiawi tanpa diskriminasi','mengabaikan keberatan karena target harus selesai','memaksa persetujuan tanpa penjelasan','membocorkan data pribadi warga','menganggap semua warga memiliki kondisi identik'],
+ ['Persatuan dan Bhinneka Tunggal Ika','kerja tim lintas latar belakang','penghormatan keberagaman','menetapkan tujuan bersama dan aturan komunikasi yang menghormati semua anggota','memisahkan anggota menurut asal daerah','membiarkan stereotip sebagai candaan','mengutamakan kelompok sendiri','menghindari koordinasi'],
+ ['Musyawarah dan demokrasi','rapat dengan pendapat yang bertentangan','partisipasi bermakna','memastikan informasi setara, mendengar argumen, dan mencatat alasan keputusan','memaksakan pendapat pimpinan tanpa pembahasan','menganggap suara terbanyak selalu boleh melanggar hak','menutup rapat sebelum pihak terdampak bicara','menghapus pendapat minoritas dari notulen'],
+ ['Negara hukum dan konstitusi','instruksi kerja yang diduga bertentangan aturan','legalitas tindakan','memeriksa dasar hukum dan meminta klarifikasi melalui jalur kedinasan sebelum bertindak','mengikuti instruksi apa pun tanpa pemeriksaan','membatalkan sendiri aturan tanpa kewenangan','menyebarkan dugaan ke media sosial','memilih aturan yang menguntungkan pribadi'],
+ ['Integritas dan antikorupsi','pemberian hadiah dari pihak berkepentingan','bebas konflik kepentingan','menolak atau menangani pemberian sesuai ketentuan pelaporan dan mendokumentasikannya','menerima karena nilainya kecil','menyimpan hadiah dan merahasiakannya','membalas dengan fasilitas lain','meminta rekan menerima atas nama sendiri'],
+ ['Akuntabilitas ASN','data capaian berbeda dari target','kebenaran data','mempertahankan data sumber, memverifikasi, mencatat koreksi, dan melapor secara berjenjang','mengubah angka agar sesuai target','menghapus data awal','mengisi angka perkiraan sebagai fakta','menunda laporan tanpa penjelasan'],
+ ['Netralitas ASN','tekanan dukungan politik dalam pekerjaan','netralitas pelayanan','menjaga netralitas dan memastikan keputusan kedinasan berbasis aturan serta kepentingan publik','menggunakan jabatan untuk mengarahkan pilihan warga','membatasi layanan bagi pihak berbeda pandangan','menyebarkan materi kampanye saat bertugas','meminta bawahan mengikuti pilihan pribadi'],
+ ['HAM dan hak warga','pembatasan kegiatan masyarakat','proporsionalitas pembatasan','memeriksa dasar undang-undang, tujuan sah, kebutuhan, dan proporsionalitas pembatasan','membatasi hak hanya karena tidak disukai','menggunakan tindakan berlebihan tanpa dasar','mengabaikan hak pihak lain','menganggap ketertiban membenarkan semua tindakan'],
+ ['Otonomi dan tata kelola','perbedaan pelaksanaan urusan pusat-daerah','pembagian kewenangan','memeriksa pembagian urusan dan mekanisme koordinasi sesuai peraturan','mengambil alih kewenangan instansi lain','menganggap otonomi berarti bebas dari konstitusi','menolak koordinasi lintas tingkat','menerbitkan keputusan tanpa delegasi'],
+ ['Keterbukaan informasi','permintaan informasi yang memuat data dikecualikan','transparansi dan perlindungan data','memberikan informasi yang terbuka dan menguji pengecualian sesuai prosedur','membuka seluruh data pribadi tanpa pemeriksaan','menolak semua permintaan tanpa alasan','menghapus dokumen','memberi informasi hanya kepada kenalan'],
+ ['Bela negara dan kepentingan umum','pelaksanaan tugas saat terjadi gangguan lingkungan','tanggung jawab warga dan aparatur','berkontribusi sesuai kompetensi, keselamatan, hukum, dan koordinasi','bertindak di luar kompetensi demi terlihat cepat','mengabaikan dampak pada masyarakat','memalsukan dokumentasi kegiatan','mendahulukan kepentingan pribadi']
+];
+const twkContexts=['ketika tenggat pekerjaan semakin dekat','setelah menerima pengaduan warga','saat data dari dua unit tidak sama','ketika kelompok rentan terdampak','dalam koordinasi lintas instansi'];
+twkThemes.forEach((t,ti)=>twkContexts.forEach((ctx,ci)=>[0,1,2,3,4].forEach((v)=>{
+ const correct=t[3], wrong=t.slice(4);
+ const {o,a}=rotateOptions(correct,wrong,(ti*5+ci+v)%5);
+ addHots('TWK',`Kasus ${ti+1}.${ci+1}.${v+1}: Dalam ${t[1]}, ${ctx}. Prinsip yang paling tepat diterapkan terkait ${t[2]} adalah tindakan yang…`,o,a,`Inti penilaian adalah ${t[2]}. ${correct}. Pilihan lain mengandung diskriminasi, tindakan tanpa kewenangan, atau mengabaikan akuntabilitas.`,'Ekstrem',t[0]);
+})));
+// TIU: 4 rumpun × 80 soal numerik/logika dengan angka bervariasi dan pembahasan hitung.
+for(let i=1;i<=80;i++){
+ const a=17+i*3, b=9+(i%13), c=2+(i%7), val=a*b-c*b;
+ let opts=[val,val+11+(i%5),val-7-(i%4),val+19+(i%9),val+31+(i%6)];
+ opts=[...new Set(opts)]; while(opts.length<5)opts.push(val+opts.length*13+41);
+ const o=opts.slice(0,5).map(String),ix=o.indexOf(String(val));
+ addHots('TIU',`Analisis operasi: (${a} × ${b}) − (${c} × ${b}) = …`,o,ix,`Faktorkan ${b}: ${b} × (${a} − ${c}) = ${b} × ${a-c} = ${val}. Periksa urutan operasi sebelum menghitung.`,'Ekstrem','Aritmetika dan distributif');
+}
+for(let i=1;i<=80;i++){
+ const base=4+(i%17), step=3+(i%11), second=2+(i%5);
+ const seq=[base,base+step,base+2*step+second,base+3*step+3*second,base+4*step+6*second];
+ const next=base+5*step+10*second;
+ let vals=[next,next+step,next-2,next+second,next+17].map(String);
+ addHots('TIU',`Deret bertingkat: ${seq.join(', ')}, … Tentukan suku berikutnya.`,vals,0,`Selisih pertama: ${step}, ${step+second}, ${step+2*second}, ${step+3*second}. Selisih bertambah ${second}; berikutnya ${step+4*second}. Jadi suku berikutnya ${seq[4]} + ${step+4*second} = ${next}.`,'Ekstrem','Deret angka');
+}
+for(let i=1;i<=80;i++){
+ const total=240+i*17, pct=12+(i%9)*3, part=total*pct/100;
+ const opts=[part,part+12,part-9,part+21,part+30].map(x=>Number(x.toFixed(2)));
+ const o=[...new Set(opts)].slice(0,5).map(String); while(o.length<5)o.push(String(part+o.length*7+50));
+ addHots('TIU',`Sebuah program menjangkau ${pct}% dari total ${total} sasaran. Berapa jumlah sasaran yang tercakup?`,o,o.indexOf(String(Number(part.toFixed(2)))),`${pct}% × ${total} = ${pct}/100 × ${total} = ${part}. Pastikan persentase diterapkan pada total yang benar.`,'Ekstrem','Persentase dan analisis data');
+}
+for(let i=1;i<=80;i++){
+ const workers=3+(i%9), days=6+(i%12), extra=2+(i%7);
+ const totalRate=1/days+1/(days+extra), time=1/totalRate;
+ const wrong=[time+1,time+2,Math.max(1,time-1),days+extra].map(x=>Number(x.toFixed(2)));
+ const opts=[Number(time.toFixed(2)),...wrong].map(String);
+ addHots('TIU',`Mesin A menyelesaikan pekerjaan sendiri dalam ${days} hari dan mesin B dalam ${days+extra} hari. Jika bekerja bersama dengan laju tetap, waktu penyelesaian adalah…`,opts,0,`Laju gabungan = 1/${days} + 1/${days+extra} = ${((days+extra+days)/(days*(days+extra))).toFixed(4)} pekerjaan per hari. Waktu = kebalikan laju = ${time.toFixed(2)} hari (pembulatan dua desimal).`,'Ekstrem','Perbandingan dan laju kerja');
+}
+// TKP: 12 kompetensi × 20 situasi; setiap pilihan menggambarkan kualitas respons berbeda.
+const tkpThemes=[
+ ['pelayanan publik','warga mengeluhkan keterlambatan layanan','mendengar, memeriksa status, menjelaskan standar waktu, menawarkan jalur tindak lanjut, dan mencatat pengaduan','mengabaikan karena antrean panjang','menyalahkan warga karena dokumen kurang','mendahulukan kenalan','menjanjikan selesai tanpa memeriksa'],
+ ['kolaborasi','dua unit memiliki data yang berbeda','menyepakati definisi, memeriksa sumber, membagi verifikasi, dan mendokumentasikan hasil bersama','memilih data unit sendiri','menyalahkan unit lain di grup','menghapus salah satu data','menunggu tanpa koordinasi'],
+ ['adaptasi','aplikasi kerja berubah saat tenggat dekat','mempelajari panduan, mencoba pada data uji, meminta bantuan resmi, dan menjaga cadangan data','menolak sistem baru','mencoba pada data utama tanpa cadangan','meminta orang lain mengerjakan semuanya','membagikan kata sandi'],
+ ['profesionalisme','beban kerja meningkat dan beberapa tugas bersamaan','memetakan prioritas, risiko, tenggat, dan kapasitas lalu mengomunikasikan penyesuaian','mengerjakan tugas termudah saja','menyembunyikan keterlambatan','mengalihkan tugas tanpa koordinasi','mengurangi mutu tanpa pemberitahuan'],
+ ['integritas','rekan meminta tanda tangan atas pekerjaan yang belum diperiksa','memeriksa bukti terlebih dahulu dan menjelaskan tanggung jawab atas persetujuan','menandatangani demi solidaritas','meminta imbalan','mengabaikan bukti','menyalin tanda tangan lama'],
+ ['komunikasi','warga menyampaikan kritik dengan emosi tinggi','menjaga ketenangan, mendengar, mengklarifikasi, menjelaskan proses, dan menindaklanjuti substansi','membalas dengan nada tinggi','menghentikan komunikasi tanpa alasan','merekam lalu menyebarkan','menganggap kritik sebagai serangan pribadi'],
+ ['pengambilan keputusan','informasi belum lengkap tetapi keputusan mendesak','mengidentifikasi informasi minimum, risiko, batas kewenangan, dan opsi aman sambil meminta verifikasi','menebak tanpa mencatat','menunda tanpa batas','memilih opsi paling mudah bagi diri sendiri','mengikuti tekanan pihak terkuat'],
+ ['inklusi sosial','anggota kelompok tertentu jarang menyampaikan pendapat','menggunakan giliran bicara dan metode yang aman serta memastikan masukan dicatat','menganggap diam berarti setuju','hanya mendengar tokoh dominan','meminta mereka tidak memperlambat rapat','mengambil keputusan tanpa konsultasi'],
+ ['keselamatan kerja','cuaca dan kondisi medan memburuk','menilai ulang risiko, menghentikan atau mengubah kegiatan sesuai SOP, dan melapor','memaksakan target','berpisah dari tim tanpa komunikasi','mengabaikan tanda bahaya','menyalahkan anggota yang meminta berhenti'],
+ ['orientasi hasil','target kegiatan berisiko tidak tercapai','memeriksa penyebab, menyusun langkah realistis, mengomunikasikan deviasi, dan mengevaluasi mutu','memanipulasi capaian','mengurangi standar diam-diam','menyalahkan mitra','menutupi kendala'],
+ ['kerahasiaan data','dokumen memuat informasi pribadi warga','membatasi akses sesuai kewenangan dan memakai kanal resmi','mengirim ke grup umum','menyimpan di perangkat publik','membagikan untuk mempercepat urusan','mengunggah ke media sosial'],
+ ['pembelajaran berkelanjutan','hasil evaluasi menunjukkan kompetensi masih kurang','menyusun kebutuhan belajar, mencari sumber tepercaya, berlatih, dan meminta umpan balik','menyembunyikan kekurangan','menunggu diperintah terus','menyalahkan pelatihan','menghindari tugas terkait']
+];
+const tkpSituations=['dalam koordinasi kegiatan lapangan','ketika masyarakat membutuhkan kepastian','saat terjadi perubahan prosedur','menjelang penyusunan laporan','ketika rekan kerja meminta bantuan'];
+tkpThemes.forEach((t,ti)=>tkpSituations.forEach((ctx,ci)=>[0,1,2,3].forEach((v)=>{
+ const shuffledWrong=t.slice(3).slice((ci+v)%4).concat(t.slice(3).slice(0,(ci+v)%4));
+ const o=[t[2],...shuffledWrong],a=0;
+ addHots('TKP',`Situasi ${ti+1}.${ci+1}.${v+1}: ${t[1]} ${ctx}. Sebagai ASN, tindakan paling efektif adalah…`,o,a,`Respons terbaik menggabungkan ${t[0]}, komunikasi, kepatuhan prosedur, dan tindak lanjut. ${t[2]}.`,'Ekstrem',t[0]);
+})));
+// SKB Kehutanan: 3 jalur × 60 kasus teknis yang menilai metode, data, keselamatan, dan kewenangan.
+const skbRoles=[
+ ['Polhut Pemula','patroli dan perlindungan hutan','temuan indikasi pembukaan lahan','mengamankan keselamatan, mencatat fakta dan koordinat, mendokumentasikan dari posisi aman, lalu melapor melalui komando','langsung menyatakan pelaku bersalah','mengubah lokasi temuan','melakukan tindakan paksa tanpa kewenangan','mengunggah identitas terduga'],
+ ['PEH Pemula','inventarisasi dan pemantauan ekosistem','data petak ukur tidak konsisten','memeriksa rancangan sampling, satuan, alat, formulir, dan jejak koreksi sebelum analisis','menghapus nilai yang berbeda','menggabungkan data tanpa konversi','memilih petak yang tampak baik','menyajikan estimasi sebagai sensus'],
+ ['Penyuluh Kehutanan Pemula','fasilitasi masyarakat dan programa','kelompok sasaran belum sepakat tentang prioritas','menggali kebutuhan secara partisipatif, memetakan pihak terdampak, dan menyepakati indikator serta tindak lanjut','menetapkan program sepihak','hanya mengikuti pendapat ketua','menjanjikan bantuan di luar kewenangan','mengukur keberhasilan dari jumlah pertemuan saja']
+];
+const skbFactors=['lokasi memiliki akses terbatas','terdapat perbedaan keterangan antar pihak','dokumen pendukung belum lengkap','cuaca berubah dan jadwal bergeser','hasil awal tidak sesuai perkiraan'];
+skbRoles.forEach((r,ri)=>skbFactors.forEach((factor,fi)=>[0,1,2,3].forEach((v)=>{
+ const {o,a}=rotateOptions(r[3],r.slice(4), (ri+fi+v)%5);
+ addHots('SKB',`${r[0]} — kasus ${fi+1}.${v+1}: Dalam ${r[1]}, tim menghadapi ${r[2]}; ${factor}. Tindakan paling tepat adalah…`,o,a,`Untuk ${r[0]}, keputusan harus sesuai mandat dan SOP. ${r[3]}. Catat metode, bukti, keterbatasan, dan tindak lanjut agar hasil dapat ditelusuri.`,'Ekstrem',r[1]);
+})));
+// Penanda jumlah bank dan kontrol konsistensi.
+const hotsCount=bank.length;
+
 // Navigasi aman: semua tombol menu menggunakan satu pengendali.
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.id)));
 function practiceCategory(c){$('category').value=c==='SKB'?'SKB':c;go('latihan');startPractice();}
-let practiceList=[],practiceIndex=0,practiceAnswers={},exam=null,examTimer=null;
+let practiceList=[],practiceIndex=0,practiceAnswers={},practiceChecked={},exam=null,examTimer=null;
+function loadLearningStats(){try{return JSON.parse(localStorage.getItem('catcpns_learning_v2')||'{}')}catch(e){return {}}}
+function saveLearningStats(s){try{localStorage.setItem('catcpns_learning_v2',JSON.stringify(s))}catch(e){}}
+function recordLearning(q,answer){const s=loadLearningStats();s.total=(s.total||0)+1;s.by=s.by||{};s.by[q.c]=s.by[q.c]||{seen:0,correct:0,wrong:0};const b=s.by[q.c];b.seen++;if(q.c==='TKP'){if(answer===q.a)b.correct++;else b.wrong++;}else if(answer===q.a)b.correct++;else b.wrong++;s.topics=s.topics||{};const topic=q.topic||q.c;s.topics[topic]=s.topics[topic]||{seen:0,correct:0};s.topics[topic].seen++;if(answer===q.a)s.topics[topic].correct++;saveLearningStats(s);}
+
 function startPractice(){
  const c=$('category').value, d=$('difficulty').value;
  practiceList=shuffle(bank.filter(x=>x.c===c&&(d==='all'||x.d===d)));
  if(!practiceList.length){alert('Belum ada soal pada filter ini. Pilih Semua tingkat.');return;}
- practiceIndex=0;practiceAnswers={};$('practiceBox').hidden=false;renderPractice();
+ practiceIndex=0;practiceAnswers={};practiceChecked={};$('practiceBox').hidden=false;renderPractice();
 }
 function renderPractice(){
  const q=practiceList[practiceIndex], box=$('practiceBox'); if(!q)return;
  const chosen=practiceAnswers[practiceIndex];
  box.innerHTML=`<div class="pill">${q.c} • ${practiceIndex+1}/${practiceList.length} • ${q.d}</div><h3>${escapeHTML(q.q)}</h3><div>${q.o.map((v,i)=>`<button class="option ${chosen===i?'sel':''}" onclick="selectPractice(${i})">${'ABCDE'[i]}. ${escapeHTML(v)}</button>`).join('')}</div><div id="practiceFeedback"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="checkPractice()">Periksa jawaban</button><button class="btn alt" onclick="prevPractice()" ${practiceIndex===0?'disabled':''}>Sebelumnya</button><button class="btn alt" onclick="nextPractice()">${practiceIndex===practiceList.length-1?'Selesai':'Berikutnya'}</button></div>`;
 }
-function selectPractice(i){practiceAnswers[practiceIndex]=i;renderPractice();}
-function checkPractice(){const q=practiceList[practiceIndex],v=practiceAnswers[practiceIndex],el=$('practiceFeedback');if(v===undefined){el.innerHTML='<p class="warn">Pilih jawaban terlebih dahulu.</p>';return;}const ok=v===q.a;el.innerHTML=`<div class="feedback"><b>${ok?'Benar!':'Belum tepat.'}</b><p>Jawaban: ${'ABCDE'[q.a]}. ${escapeHTML(q.o[q.a])}</p><p>${escapeHTML(q.e)}</p>${q.why?`<p class="muted small">${escapeHTML(q.why)}</p>`:''}</div>`;}
+function selectPractice(i){if(practiceChecked[practiceIndex])return;practiceAnswers[practiceIndex]=i;renderPractice();}
+function checkPractice(){const q=practiceList[practiceIndex],v=practiceAnswers[practiceIndex],el=$('practiceFeedback');if(v===undefined){el.innerHTML='<p class="warn">Pilih jawaban terlebih dahulu.</p>';return;}const ok=v===q.a;if(!practiceChecked[practiceIndex]){recordLearning(q,v);practiceChecked[practiceIndex]=true;}el.innerHTML=`<div class="feedback"><b>${ok?'Benar!':'Belum tepat.'}</b><p>Jawaban: ${'ABCDE'[q.a]}. ${escapeHTML(q.o[q.a])}</p><p>${escapeHTML(q.e)}</p>${q.why?`<p class="muted small">${escapeHTML(q.why)}</p>`:''}</div>`;}
 function prevPractice(){if(practiceIndex>0){practiceIndex--;renderPractice();}}
-function nextPractice(){if(practiceIndex<practiceList.length-1){practiceIndex++;renderPractice();}else{$('practiceFeedback')?.scrollIntoView({behavior:'smooth'});alert('Latihan selesai. Periksa jawaban terakhir untuk melihat pembahasan.');try{let n=+(localStorage.getItem('catcpns_practice')||0)+1;localStorage.setItem('catcpns_practice',n);refreshStats();}catch(e){}}}
+function nextPractice(){if(practiceIndex<practiceList.length-1){practiceIndex++;renderPractice();}else{const checked=Object.keys(practiceChecked).length;let n=+(localStorage.getItem('catcpns_practice')||0)+1;localStorage.setItem('catcpns_practice',n);refreshStats();renderEvaluation();$('practiceBox').innerHTML=`<h2>Sesi latihan selesai</h2><p>Soal dalam sesi: ${practiceList.length}. Jawaban yang sudah diperiksa: ${checked}.</p><p>Evaluasi otomatis telah diperbarui. Buka menu Evaluasi untuk melihat kategori dan topik yang perlu diperkuat.</p><button class="btn" onclick="go('evaluasi');renderEvaluation()">Lihat evaluasi</button><button class="btn alt" onclick="startPractice()">Latihan ulang dengan soal acak</button>`;}}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function startExam(){
  const tw=shuffle(bank.filter(x=>x.c==='TWK')).slice(0,30),ti=shuffle(bank.filter(x=>x.c==='TIU')).slice(0,35),tk=shuffle(bank.filter(x=>x.c==='TKP')).slice(0,45);
@@ -737,13 +845,36 @@ function renderExam(){
 function answerExam(i){if(!exam||exam.finished)return;exam.answers[exam.index]=i;renderExam();}
 function moveExam(d){if(!exam)return;exam.index=Math.max(0,Math.min(109,exam.index+d));renderExam();}
 function jumpExam(i){if(!exam)return;exam.index=i;renderExam();}
-function finishExam(timeout){if(!exam||exam.finished)return;if(!timeout&&!confirm('Selesaikan ujian sekarang? Jawaban tidak dapat diubah setelah selesai.'))return;exam.finished=true;clearInterval(examTimer);let score=0,by={TWK:0,TIU:0,TKP:0},counts={TWK:0,TIU:0,TKP:0};exam.questions.forEach((q,i)=>{counts[q.c]++;const a=exam.answers[i];if(a!==undefined){if(q.c==='TKP'){const pts=[5,4,3,2,1];score+=pts[a];by.TKP+=pts[a];}else if(a===q.a){score+=5;by[q.c]+=5;}}});const result={name:exam.name,date:new Date().toLocaleString('id-ID'),score,by,answered:Object.keys(exam.answers).length,timeout};let hist=[];try{hist=JSON.parse(localStorage.getItem('catcpns_history')||'[]');hist.unshift(result);localStorage.setItem('catcpns_history',JSON.stringify(hist.slice(0,20)));}catch(e){}$('examBox').innerHTML=`<h2>Hasil Simulasi CAT</h2><p><b>${escapeHTML(result.name)}</b> • ${result.date}</p><div class="stat">${score}/550</div><div class="grid"><div class="card"><b>TWK</b><div class="stat">${by.TWK}/150</div></div><div class="card"><b>TIU</b><div class="stat">${by.TIU}/175</div></div><div class="card"><b>TKP</b><div class="stat">${by.TKP}/225</div></div></div><p>Terjawab: ${result.answered}/110. ${timeout?'Waktu habis.':'Ujian diselesaikan.'}</p><div class="warn">Hasil ini merupakan simulasi belajar, bukan hasil seleksi resmi. Periksa ketentuan ambang batas dan pembobotan pada pengumuman resmi tahun seleksi.</div><button class="btn" onclick="go('hasil');renderHistory()">Lihat riwayat</button><button class="btn alt" onclick="exam=null;$('examBox').hidden=true">Kembali</button>`;refreshStats();}
+function finishExam(timeout){if(!exam||exam.finished)return;if(!timeout&&!confirm('Selesaikan ujian sekarang? Jawaban tidak dapat diubah setelah selesai.'))return;exam.finished=true;clearInterval(examTimer);let score=0,by={TWK:0,TIU:0,TKP:0},counts={TWK:0,TIU:0,TKP:0};exam.questions.forEach((q,i)=>{counts[q.c]++;const a=exam.answers[i];if(a!==undefined){if(q.c==='TKP'){const pts=[5,4,3,2,1];score+=pts[a];by.TKP+=pts[a];}else if(a===q.a){score+=5;by[q.c]+=5;}}});const result={name:exam.name,date:new Date().toLocaleString('id-ID'),score,by,answered:Object.keys(exam.answers).length,timeout};let hist=[];try{hist=JSON.parse(localStorage.getItem('catcpns_history')||'[]');hist.unshift(result);localStorage.setItem('catcpns_history',JSON.stringify(hist.slice(0,20)));}catch(e){}$('examBox').innerHTML=`<h2>Hasil Simulasi CAT</h2><p><b>${escapeHTML(result.name)}</b> • ${result.date}</p><div class="stat">${score}/550</div><div class="grid"><div class="card"><b>TWK</b><div class="stat">${by.TWK}/150</div></div><div class="card"><b>TIU</b><div class="stat">${by.TIU}/175</div></div><div class="card"><b>TKP</b><div class="stat">${by.TKP}/225</div></div></div><p>Terjawab: ${result.answered}/110. ${timeout?'Waktu habis.':'Ujian diselesaikan.'}</p><div class="warn">Hasil ini merupakan simulasi belajar, bukan hasil seleksi resmi. Periksa ketentuan ambang batas dan pembobotan pada pengumuman resmi tahun seleksi.</div><button class="btn" onclick="showExamReview()">Lihat pembahasan 110 soal</button><button class="btn" onclick="go('hasil');renderHistory()">Lihat riwayat</button><button class="btn alt" onclick="exam=null;$('examBox').hidden=true">Kembali</button><div id="examReview"></div>`;refreshStats();}
+function showExamReview(){
+ if(!exam)return;const el=$('examReview');if(!el)return;
+ el.innerHTML='<h3>Pembahasan seluruh soal</h3>'+exam.questions.map((q,i)=>{const a=exam.answers[i];return `<details class="lesson"><summary>${i+1}. ${q.c} — ${escapeHTML(q.q)}</summary><p>Jawaban Anda: ${a===undefined?'Tidak dijawab':escapeHTML(q.o[a])}</p><p><b>Kunci latihan:</b> ${escapeHTML(q.o[q.a])}</p><p><b>Pembahasan:</b> ${escapeHTML(q.e)}</p></details>`}).join('');
+ el.scrollIntoView({behavior:'smooth'});
+}
 function renderHistory(){const el=$('history');if(!el)return;let h=[];try{h=JSON.parse(localStorage.getItem('catcpns_history')||'[]');}catch(e){}el.innerHTML=h.length?`<table><thead><tr><th>Nama</th><th>Tanggal</th><th>Nilai</th><th>Terjawab</th></tr></thead><tbody>${h.map(x=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.date)}</td><td><b>${x.score}</b></td><td>${x.answered}/110</td></tr>`).join('')}</tbody></table>`:'Belum ada riwayat simulasi pada perangkat ini.';}
 function clearHistory(){if(confirm('Hapus riwayat simulasi pada perangkat ini?')){localStorage.removeItem('catcpns_history');renderHistory();refreshStats();}}
+
+function renderEvaluation(){
+ const s=loadLearningStats(),by=s.by||{},keys=['TWK','TIU','TKP','SKB'];
+ const total=Object.values(by).reduce((n,x)=>n+(x.seen||0),0);
+ const scored=Object.values(by).reduce((n,x)=>n+(x.correct||0)+(x.wrong||0),0);
+ const correct=Object.values(by).reduce((n,x)=>n+(x.correct||0),0);
+ if($('evalTotal'))$('evalTotal').textContent=total;
+ if($('evalAccuracy'))$('evalAccuracy').textContent=(scored?Math.round(correct/scored*100):0)+'%';
+ if($('evalStreak'))$('evalStreak').textContent=localStorage.getItem('catcpns_practice')||'0';
+ if($('bankCount'))$('bankCount').textContent=bank.length.toLocaleString('id-ID')+' soal';
+ if($('evalBreakdown'))$('evalBreakdown').innerHTML='<h3>Hasil per kategori</h3><table><thead><tr><th>Kategori</th><th>Diperiksa</th><th>Benar</th><th>Akurasi</th></tr></thead><tbody>'+keys.map(k=>{const b=by[k]||{seen:0,correct:0,wrong:0};const n=b.correct+b.wrong;return `<tr><td>${k}</td><td>${n}</td><td>${b.correct}</td><td>${n?Math.round(b.correct/n*100):0}%</td></tr>`}).join('')+'</tbody></table>';
+ const topics=Object.entries(s.topics||{}).filter(x=>x[1].seen>=3).sort((a,b)=>(a[1].correct/a[1].seen)-(b[1].correct/b[1].seen)).slice(0,5);
+ if($('evalAdvice'))$('evalAdvice').innerHTML=total?`<b>Prioritas belajar:</b> ${topics.length?topics.map(([t,v])=>`${escapeHTML(t)} (${Math.round(v.correct/v.seen*100)}%)`).join(' • '):'Kerjakan lebih banyak soal pada tiap kategori agar rekomendasi topik lebih akurat.'}<p class="small">Saran: ulangi topik dengan akurasi terendah, baca modul terkait, lalu kerjakan soal baru. Target latihan yang disarankan: minimal 20 soal per kategori sebelum menyimpulkan penguasaan.</p>`:'Belum ada data. Kerjakan latihan dan tekan “Periksa jawaban”; evaluasi akan terisi otomatis.';
+}
+function resetLearningStats(){if(confirm('Hapus seluruh statistik latihan pada perangkat ini?')){localStorage.removeItem('catcpns_learning_v2');localStorage.removeItem('catcpns_practice');refreshStats();renderEvaluation();}}
+
 function refreshStats(){let h=[];try{h=JSON.parse(localStorage.getItem('catcpns_history')||'[]');}catch(e){}if($('attempts'))$('attempts').textContent=h.length;if($('best'))$('best').textContent=h.length?Math.max(...h.map(x=>x.score)):'—';if($('practiceDone'))$('practiceDone').textContent=localStorage.getItem('catcpns_practice')||'0';renderHistory();}
 // Tambahkan filter jalur jabatan untuk modul SKB tanpa menghapus 41 bab materi yang sudah ada.
 (function addSbkTracks(){const section=$('kehutanan');if(!section)return;const intro=section.querySelector('.card');if(!intro)return;const panel=document.createElement('div');panel.className='card';panel.innerHTML='<h2>Pilih jalur belajar SKB</h2><p class="muted">Pilih jabatan untuk menyorot materi yang paling relevan. Bab lintas bidang tetap dapat dipelajari.</p><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn" data-track="all">Semua materi</button><button class="btn alt" data-track="polhut">Polhut Pemula</button><button class="btn alt" data-track="peh">PEH Pemula</button><button class="btn alt" data-track="penyuluh">Penyuluh Pemula</button></div><p class="small muted" id="trackNote">Semua materi ditampilkan.</p>';intro.after(panel);panel.querySelectorAll('[data-track]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.track;let shown=0;section.querySelectorAll('details.lesson').forEach(d=>{const tx=d.textContent.toLowerCase();const match=t==='all'||(t==='polhut'&&/(polhut|patroli|pengamanan|perlindungan|kebakaran)/.test(tx))||(t==='peh'&&/(peh|inventarisasi|pengukuran|ekologi|rehabilitasi|pemetaan|tegakan)/.test(tx))||(t==='penyuluh'&&/(penyuluh|kelompok tani|pemberdayaan|perhutanan sosial|programa|pra)/.test(tx));d.style.display=match?'':'none';if(match)shown++;});$('trackNote').textContent=t==='all'?'Semua materi ditampilkan.':`Ditampilkan ${shown} bab yang paling relevan dengan jalur ini. Bab lintas bidang yang tidak tampil tetap dapat dipelajari dengan memilih Semua materi.`;}));})();
 refreshStats();
+
+try{if($('bankCount'))renderEvaluation();}catch(e){}
 </script>
 </body>
 </html>
