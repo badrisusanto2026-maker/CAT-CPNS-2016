@@ -328,11 +328,36 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <footer>CAT CPNS 2026 • Media belajar mandiri • Tidak berafiliasi dengan BKN atau Kementerian PANRB</footer>
 
 <script>
-const bank=[];
-function add(c,q,o,a,e,d='Sulit',s=null,why=''){bank.push({c,q,o,a,e,d,s,why})}
-const twk=[
-["Dalam penyusunan kebijakan daerah, suatu kelompok mayoritas meminta layanan publik hanya diberikan kepada kelompoknya. Prinsip konstitusional yang paling tepat menjadi dasar penolakan adalah…",["Persamaan kedudukan dan perlindungan hak setiap warga negara","Kebebasan daerah menentukan warga yang dilayani","Kepentingan mayoritas selalu mengesampingkan minoritas","Kewenangan pejabat untuk menentukan penerima layanan","Penyeragaman identitas sosial"],0,"Negara hukum wajib menjamin persamaan dan perlindungan hak tanpa diskriminasi. Keputusan layanan harus berbasis aturan, bukan tekanan kelompok.","Ekstrem","Pilihan B–E mengutamakan diskriminasi atau kewenangan tanpa dasar."],
-["Seorang pejabat menemukan bahwa data capaian program yang disusun bawahannya tidak sesuai bukti lapangan. Atasan meminta data tetap dipakai agar target terlihat tercapai. Sikap paling berintegritas adalah…",["Menggunakan angka tersebut sambil menunggu audit","Mengoreksi data berdasarkan bukti, mendokumentasikan perubahan, dan menyampaikan melalui jalur kedinasan","Menghapus seluruh laporan agar tidak menimbulkan masalah","Menyebarkan tuduhan kepada publik sebelum verifikasi","Mengubah angka secukupnya agar tidak terlalu mencolok"],1,"Integritas menuntut data akurat, jejak koreksi, dan pertanggungjawaban melalui mekanisme resmi.","Ekstrem","Pilihan lain menormalisasi manipulasi atau mengabaikan prosedur."],
-["Dalam musyawarah, keputusan mayoritas berpotensi menghilangkan hak dasar kelompok kecil. Penerapan sila keempat yang tepat adalah…",["Melaksanakan keputusan mayoritas tanpa menilai akibatnya","Mengutamakan suara pimpinan rapat","Membuka deliberasi kembali dengan mempertimbangkan konstitusi, kepentingan bersama, dan perlindungan hak","Menunda keputusan tanpa batas","Menyerahkan keputusan kepada kelompok terbesar"],2,"Musyawarah bukan sekadar hitung suara; kebijaksanaan harus sejalan dengan nilai Pancasila dan konstitusi.","Ekstrem","Mayoritas tidak dapat menjadi alasan menghapus hak konstitusional."],
-["Pernyataan bahwa kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD menunjukkan bahwa…",["Kedaulatan rakyat bersifat mutlak tanpa batas hukum","Pelaksanaan kedaulatan dibatasi dan diarahkan oleh konstitusi","Presiden menjadi sumber tunggal kedaulatan","Lembaga negara dapat mengabaikan UUD dalam keadaan biasa","Kedaulatan hanya dilaksanakan melalui pemilihan umum"],1,"Pasal 1 ayat (2) UUD NRI 1945 menempatkan kedaulatan rakyat dalam kerangka konstitusi.","Ekstrem","Kedaulatan rakyat tidak berarti kekuasaan tanpa batas atau hanya satu mekanisme."],
-["Sebuah peraturan daerah diduga bertentangan dengan undang-undang. Prinsip negara hukum mengharuskan aparatur…",["Mendahulukan peraturan daerah karena dibuat paling dekat dengan warga","Membiarkan kedua aturan
+/* Perbaikan navigasi: versi sumber sebelumnya terpotong di tengah data soal. */
+function go(id){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('#nav button').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.id===id);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#nav button[data-id]').forEach(btn=>{
+  btn.addEventListener('click',()=>go(btn.dataset.id));
+});
+function practiceCategory(category){
+  go('latihan');
+  alert('Menu latihan dibuka. Bank soal akan diperiksa dan dipulihkan pada pembaruan berikutnya.');
+}
+function startExam(){
+  alert('Simulasi sementara dinonaktifkan agar tidak menampilkan soal yang datanya terpotong. Navigasi dan materi SKB sudah dapat dibuka.');
+}
+function startPractice(){
+  alert('Latihan soal sedang dalam perbaikan data. Silakan buka materi SKB terlebih dahulu.');
+}
+function clearHistory(){
+  if(confirm('Hapus riwayat pada perangkat ini?')){
+    try{localStorage.removeItem('catcpns_history');}catch(e){}
+    const h=document.getElementById('history');
+    if(h) h.textContent='Riwayat lokal dibersihkan.';
+  }
+}
+</script>
+</body>
+</html>
