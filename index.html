@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAT CPNS 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#14532d;color:white;padding:24px 16px;text-align:center}
+header h1{margin:0;font-size:25px}
+main{max-width:650px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 12px #0001;margin-bottom:15px}
+button{border:0;border-radius:9px;padding:13px;background:#15803d;color:white;font-size:16px;cursor:pointer;width:100%;margin-top:9px}
+button.option{background:#e2e8f0;color:#172554;text-align:left}
+button.option:focus{background:#bbf7d0}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0}
+.hidden{display:none}
+.small{color:#64748b;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>CAT CPNS 2026</h1>
+<p>Belajar • Berlatih • Raih ASN Impian</p>
+</header>
+<main>
+<section id="home" class="card">
+<h2>Selamat Datang!</h2>
+<p>Platform latihan CAT CPNS 2026 gratis.</p>
+<input id="nama" placeholder="Masukkan nama peserta">
+<button onclick="mulai('TWK')">Latihan TWK</button>
+<button onclick="mulai('TIU')">Latihan TIU</button>
+<button onclick="mulai('TKP')">Latihan TKP</button>
+<p class="small">Pilih kategori untuk memulai latihan.</p>
+</section>
+<section id="quiz" class="card hidden">
+<p id="info"></p>
+<h3 id="soal"></h3>
+<div id="opsi"></div>
+<p id="hasil"></p>
+<button id="lanjut" class="hidden" onclick="berikut()">Soal Berikutnya</button>
+</section>
+<section id="selesai" class="card hidden">
+<h2>Latihan Selesai!</h2>
+<h3 id="nilai"></h3>
+<p id="ucapan"></p>
+<button onclick="location.reload()">Kembali ke Beranda</button>
+</section>
+</main>
+<script>
+const bank={
+TWK:[
+{q:"Dasar negara Indonesia adalah ...",a:["UUD 1945","Pancasila","Bhinneka Tunggal Ika","NKRI"],k:1},
+{q:"Lambang sila ketiga Pancasila adalah ...",a:["Bintang","Rantai","Pohon beringin","Kepala banteng"],k:2},
+{q:"Semboyan Bhinneka Tunggal Ika memiliki arti ...",a:["Bersatu kita teguh","Berbeda-beda tetapi tetap satu","Maju bersama","Adil dan makmur"],k:1}
+],
+TIU:[
+{q:"Hasil dari 2 pangkat 5 adalah ...",a:["16","25","32","64"],k:2},
+{q:"Jika 25% dari 800 adalah ...",a:["100","150","200","250"],k:2},
+{q:"Deret angka 2, 4, 8, 16, ...",a:["20","24","30","32"],k:3}
+],
+TKP:[
+{q:"Anda mendapat tugas baru yang belum pernah dikerjakan. Sikap terbaik adalah ...",a:["Menolak tugas","Mempelajari tugas dan bertanya jika perlu","Menunggu teman","Mengabaikan tugas"],k:1},
+{q:"Rekan kerja mengalami kesulitan. Anda sebaiknya ...",a:["Membiarkan","Menyalahkan","Membantu sesuai kemampuan","Menghindar"],k:2},
+{q:"Ketika menerima kritik dari atasan, Anda ...",a:["Marah","Menerima dan memperbaiki diri","Membantah","Mengabaikan"],k:1}
+]};
+let jenis="",nomor=0,skor=0,dijawab=false;
+function mulai(j){
+jenis=j;nomor=0;skor=0;
+document.getElementById("home").classList.add("hidden");
+document.getElementById("selesai").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+tampil();
+}
+function tampil(){
+let s=bank[jenis][nomor];dijawab=false;
+document.getElementById("info").textContent=jenis+" | Soal "+(nomor+1)+" dari "+bank[jenis].length;
+document.getElementById("soal").textContent=s.q;
+document.getElementById("hasil").textContent="";
+document.getElementById("lanjut").classList.add("hidden");
+let area=document.getElementById("opsi");area.innerHTML="";
+s.a.forEach((x,i)=>{
+let b=document.createElement("button");
+b.className="option";b.textContent=String.fromCharCode(65+i)+". "+x;
+b.onclick=()=>jawab(i);area.appendChild(b);
+});
+}
+function jawab(i){
+if(dijawab)return;dijawab=true;
+let s=bank[jenis][nomor];
+if(i===s.k){skor++;document.getElementById("hasil").textContent="Benar! Jawaban tepat.";}
+else{document.getElementById("hasil").textContent="Belum tepat. Jawaban benar: "+s.a[s.k];}
+document.getElementById("lanjut").classList.remove("hidden");
+}
+function berikut(){
+nomor++;
+if(nomor<bank[jenis].length){tampil();return;}
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("selesai").classList.remove("hidden");
+document.getElementById("nilai").textContent="Nilai: "+Math.round(skor/bank[jenis].length*100);
+document.getElementById("ucapan").textContent="Benar "+skor+" dari "+bank[jenis].length+" soal. Terus berlatih!";
+}
+</script>
+</body>
+</html>
