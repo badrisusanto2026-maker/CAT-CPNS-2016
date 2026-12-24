@@ -44,7 +44,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <div class="card"><div class="muted">TKP</div><div class="stat">45 soal</div><b>Karakteristik Pribadi</b><p>Pelayanan publik, jejaring, sosial budaya, adaptasi, profesionalisme, antiradikalisme.</p></div>
 </div>
 <div class="card"><h2>Ambang batas kebutuhan umum 2026</h2><div class="grid"><div><div class="stat">65</div>TWK minimum</div><div><div class="stat">80</div>TIU minimum</div><div><div class="stat">166</div>TKP minimum</div><div><div class="stat">550</div>Nilai maksimal</div></div><p class="muted small">Memenuhi ambang batas tidak otomatis menjamin lolos. Pemeringkatan, kebutuhan jabatan, dan ketentuan instansi tetap berlaku.</p></div>
-<div class="card" id="bankOverview"><h2>Ketersediaan bank soal</h2><p class="muted small">Jumlah soal dihitung langsung dari bank yang tertanam di file ini.</p><div class="grid" id="bankStats"><div><div class="stat">—</div>TWK</div><div><div class="stat">—</div>TIU</div><div><div class="stat">—</div>TKP</div><div><div class="stat">—</div>SKB Kehutanan</div></div><p class="muted small" id="bankStatus">Memuat jumlah soal…</p></div>
 <div class="card"><h2>Progres di perangkat ini</h2><div class="grid"><div><div class="stat" id="attempts">0</div>Simulasi tersimpan</div><div><div class="stat" id="best">—</div>Nilai terbaik</div><div><div class="stat" id="practiceDone">0</div>Latihan selesai</div></div><p class="muted small">Riwayat disimpan di browser/perangkat yang digunakan, bukan di server.</p></div>
 </section>
 
@@ -406,7 +405,6 @@ const skb=[
 skb.forEach((x,i)=>add("SKB",x[0],x[1],x[2],x[3],i%4===0?"Ekstrem":"Sulit",null,x[4]));
 // Normalisasi komposisi: 30 TWK, 35 TIU, 45 TKP, dan 20 SKB.
 const counts=()=>Object.fromEntries(["TWK","TIU","TKP","SKB"].map(c=>[c,bank.filter(q=>q.c===c).length]));
-function renderBankStats(){const c=counts();const labels=[["TWK",c.TWK],["TIU",c.TIU],["TKP",c.TKP],["SKB Kehutanan",c.SKB]];document.getElementById("bankStats").innerHTML=labels.map(([n,v])=>`<div><div class="stat">${v}</div>${n}</div>`).join("");const ready=c.TWK>=30&&c.TIU>=35&&c.TKP>=45;document.getElementById("bankStatus").textContent=ready?"Bank soal memenuhi jumlah minimum untuk membentuk satu simulasi CAT 110 soal.":`Belum cukup untuk satu simulasi penuh. Dibutuhkan minimal TWK 30, TIU 35, dan TKP 45. Saat ini: TWK ${c.TWK}, TIU ${c.TIU}, TKP ${c.TKP}.`;}
 function go(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.id===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="hasil")historyView()}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.id)));
 function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
@@ -441,7 +439,6 @@ function reviewExam(){let b=document.getElementById("examBox");b.innerHTML="<h2>
 function historyView(){let h=JSON.parse(localStorage.getItem("cat26")||"[]");document.getElementById("history").innerHTML=h.length?h.map(r=>`<div class="lesson"><b>${esc(r.name)}</b> • ${esc(r.date)}<div class="stat">${r.total}/550</div>TWK ${r.TWK}/150 • TIU ${r.TIU}/175 • TKP ${r.TKP}/225</div>`).join(""):"Belum ada riwayat."}
 function clearHistory(){if(confirm("Hapus seluruh riwayat simulasi pada perangkat ini?")){localStorage.removeItem("cat26");historyView();updateHome()}}
 function updateHome(){let h=JSON.parse(localStorage.getItem("cat26")||"[]");document.getElementById("attempts").textContent=h.length;document.getElementById("best").textContent=h.length?Math.max(...h.map(x=>x.total)):"—";document.getElementById("practiceDone").textContent=localStorage.getItem("cat26practice")||0}
-renderBankStats();
 updateHome();
 </script>
 </body></html>
