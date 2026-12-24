@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAB 1 Pancasila | CAT CPNS 2026</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f5f2;color:#26352b;margin:0;line-height:1.7}
+header{background:#176b42;color:white;text-align:center;padding:25px 15px}
+main{max-width:900px;margin:auto;padding:15px}
+section{background:white;padding:20px;margin:16px 0;border-radius:12px}
+h2{color:#176b42}
+h3{color:#176b42}
+.note{background:#eaf5ec;padding:14px;border-left:4px solid #176b42;border-radius:6px;margin:12px 0}
+.question{padding:16px 0;border-bottom:1px solid #ddd}
+.option{display:block;background:#f1f5f2;padding:11px;margin:8px 0;border-radius:7px;cursor:pointer}
+.option:hover{background:#e0eee3}
+button{background:#176b42;color:white;border:0;padding:13px 18px;border-radius:8px;cursor:pointer;margin:6px}
+#result{display:none;background:#eaf5ec;padding:18px;margin-top:18px;border-radius:10px}
+.explain{border-bottom:1px solid #ccc;padding:12px 0}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CAT CPNS 2026</h1>
+<h2 style="color:white">BAB 1 – PANCASILA</h2>
+<p>Materi Tes Wawasan Kebangsaan (TWK)</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. Pengertian Pancasila</h2>
+<p>Pancasila adalah dasar negara Republik Indonesia sekaligus ideologi bangsa dan pandangan hidup bangsa Indonesia.</p>
+<p>Pancasila terdiri atas lima sila yang menjadi pedoman dalam kehidupan bermasyarakat, berbangsa, dan bernegara.</p>
+<div class="note"><b>Hafalan TWK:</b> Pancasila berasal dari bahasa Sanskerta. Panca berarti lima dan sila berarti dasar atau prinsip.</div>
+</section>
+
+<section>
+<h2>2. Sejarah Lahirnya Pancasila</h2>
+<ul>
+<li>29 Mei 1945: Muhammad Yamin menyampaikan gagasan dasar negara.</li>
+<li>31 Mei 1945: Soepomo menyampaikan gagasan dasar negara.</li>
+<li>1 Juni 1945: Ir. Soekarno menyampaikan pidato tentang Pancasila.</li>
+<li>22 Juni 1945: Panitia Sembilan menghasilkan Piagam Jakarta.</li>
+<li>18 Agustus 1945: PPKI mengesahkan UUD 1945 yang memuat rumusan Pancasila dalam Pembukaan.</li>
+</ul>
+<div class="note"><b>Ingat tanggal penting:</b> 1 Juni diperingati sebagai Hari Lahir Pancasila.</div>
+</section>
+
+<section>
+<h2>3. Tokoh Perumus Pancasila</h2>
+<h3>Ir. Soekarno</h3>
+<p>Menyampaikan pidato mengenai dasar negara pada 1 Juni 1945.</p>
+<h3>Mohammad Yamin</h3>
+<p>Menyampaikan gagasan mengenai dasar negara dalam sidang BPUPKI.</p>
+<h3>Soepomo</h3>
+<p>Menyampaikan gagasan negara integralistik pada 31 Mei 1945.</p>
+<h3>Panitia Sembilan</h3>
+<p>Merumuskan Piagam Jakarta pada 22 Juni 1945.</p>
+</section>
+
+<section>
+<h2>4. Lima Sila Pancasila</h2>
+<ol>
+<li>Ketuhanan Yang Maha Esa.</li>
+<li>Kemanusiaan yang Adil dan Beradab.</li>
+<li>Persatuan Indonesia.</li>
+<li>Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan.</li>
+<li>Keadilan Sosial bagi Seluruh Rakyat Indonesia.</li>
+</ol>
+</section>
+
+<section>
+<h2>5. Lambang Setiap Sila</h2>
+<ul>
+<li>Bintang: Sila pertama.</li>
+<li>Rantai: Sila kedua.</li>
+<li>Pohon beringin: Sila ketiga.</li>
+<li>Kepala banteng: Sila keempat.</li>
+<li>Padi dan kapas: Sila kelima.</li>
+</ul>
+<div class="note"><b>Tips TWK:</b> Hafalkan urutan lambang dan bunyi kelima sila.</div>
+</section>
+
+<section>
+<h2>6. Kedudukan dan Fungsi Pancasila</h2>
+<ul>
+<li>Dasar negara Republik Indonesia.</li>
+<li>Ideologi bangsa Indonesia.</li>
+<li>Pandangan hidup bangsa.</li>
+<li>Sumber dari segala sumber hukum negara.</li>
+<li>Pemersatu bangsa.</li>
+<li>Kepribadian bangsa Indonesia.</li>
+</ul>
+</section>
+
+<section>
+<h2>7. Nilai-Nilai Pancasila</h2>
+<p><b>Nilai dasar:</b> Nilai pokok yang terkandung dalam lima sila.</p>
+<p><b>Nilai instrumental:</b> Penjabaran nilai dasar dalam peraturan dan kebijakan.</p>
+<p><b>Nilai praksis:</b> Pelaksanaan nilai Pancasila dalam kehidupan sehari-hari.</p>
+</section>
+
+<section>
+<h2>8. Penerapan Pancasila</h2>
+<ul>
+<li>Sila 1: Menghormati kebebasan beragama.</li>
+<li>Sila 2: Menghargai hak dan martabat manusia.</li>
+<li>Sila 3: Menjaga persatuan dan kesatuan.</li>
+<li>Sila 4: Mengutamakan musyawarah.</li>
+<li>Sila 5: Bersikap adil dan peduli terhadap sesama.</li>
+</ul>
+</section>
+
+<section>
+<h2>9. Pancasila sebagai Ideologi Terbuka</h2>
+<p>Pancasila sebagai ideologi terbuka berarti nilai-nilai dasarnya tetap, tetapi penerapannya dapat menyesuaikan perkembangan masyarakat dan zaman tanpa mengubah hakikat Pancasila.</p>
+<div class="note"><b>Ingat:</b> Nilai dasar Pancasila tidak berubah, sedangkan nilai instrumental dan praksis dapat berkembang.</div>
+</section>
+
+<section>
+<h2>10. SIMULASI CAT TWK – 20 SOAL</h2>
+<p>Pilih satu jawaban yang paling tepat. Setiap soal memiliki pilihan A, B, C, D, dan E.</p>
+<div id="quiz"></div>
+<button onclick="periksa()">PERIKSA JAWABAN</button>
+<button onclick="location.reload()">ULANGI LATIHAN</button>
+<div id="result"></div>
+</section>
+
+</main>
+
+<script>
+const soal=[
+["Istilah Pancasila berasal dari bahasa ...",["Arab","Sanskerta","Belanda","Latin","Yunani"],1,"Pancasila berasal dari bahasa Sanskerta: panca berarti lima dan sila berarti dasar atau prinsip."],
+["Panca dalam bahasa Sanskerta berarti ...",["Satu","Dua","Tiga","Lima","Sepuluh"],3,"Panca berarti lima."],
+["Hari Lahir Pancasila diperingati setiap tanggal ...",["20 Mei","1 Juni","17 Agustus","18 Agustus","28 Oktober"],1,"Tanggal 1 Juni 1945 merupakan tanggal pidato Soekarno mengenai dasar negara."],
+["Tokoh yang menyampaikan pidato tentang Pancasila pada 1 Juni 1945 adalah ...",["Mohammad Hatta","Soepomo","Ir. Soekarno","Mohammad Yamin","Ki Hajar Dewantara"],2,"Ir. Soekarno menyampaikan pidato tentang dasar negara pada 1 Juni 1945."],
+["Piagam Jakarta dirumuskan pada tanggal ...",["29 Mei 1945","31 Mei 1945","1 Juni 1945","22 Juni 1945","18 Agustus 1945"],3,"Piagam Jakarta dirumuskan Panitia Sembilan pada 22 Juni 1945."],
+["UUD 1945 disahkan oleh ...",["BPUPKI","PPKI","KNIP","DPR","MPR"],1,"PPKI mengesahkan UUD 1945 pada 18 Agustus 1945."],
+["Lambang sila pertama Pancasila adalah ...",["Rantai","Pohon beringin","Bintang","Kepala banteng","Padi dan kapas"],2,"Bintang merupakan lambang sila Ketuhanan Yang Maha Esa."],
+["Lambang sila kedua adalah ...",["Bintang","Rantai","Pohon beringin","Kepala banteng","Padi dan kapas"],1,"Rantai melambangkan Kemanusiaan yang Adil dan Beradab."],
+["Pohon beringin merupakan lambang sila ...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],2,"Pohon beringin merupakan lambang Persatuan Indonesia."],
+["Kepala banteng merupakan lambang sila ...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],3,"Kepala banteng melambangkan sila keempat."],
+["Padi dan kapas merupakan lambang sila ...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],4,"Padi dan kapas melambangkan keadilan sosial."],
+["Pancasila sebagai dasar negara tercantum dalam ...",["Batang tubuh UUD","Pembukaan UUD 1945 alinea keempat","Penjelasan UUD saja","Peraturan pemerintah","Dekrit Presiden"],1,"Rumusan Pancasila tercantum dalam Pembukaan UUD 1945 alinea keempat."],
+["Sikap menghormati pemeluk agama lain mencerminkan sila ...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],0,"Menghormati kebebasan beragama mencerminkan sila pertama."],
+["Menolong korban bencana tanpa membedakan suku merupakan penerapan sila ...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],1,"Sikap kemanusiaan tanpa diskriminasi mencerminkan sila kedua."],
+["Menjaga persatuan bangsa merupakan penerapan sila ...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],2,"Persatuan Indonesia merupakan bunyi sila ketiga."],
+["Menyelesaikan masalah melalui musyawarah mencerminkan sila ...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],3,"Musyawarah merupakan nilai utama sila keempat."],
+["Bersikap adil kepada seluruh masyarakat mencerminkan sila ...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],4,"Keadilan sosial merupakan nilai sila kelima."],
+["Nilai Pancasila yang terkandung dalam peraturan perundang-undangan disebut nilai ...",["Dasar","Instrumental","Praksis","Individual","Tradisional"],1,"Nilai instrumental merupakan penjabaran nilai dasar dalam peraturan dan kebijakan."],
+["Pelaksanaan nilai Pancasila dalam kehidupan sehari-hari disebut nilai ...",["Dasar","Instrumental","Praksis","Abstrak","Universal"],2,"Nilai praksis adalah pelaksanaan nyata dalam kehidupan."],
+["Pancasila disebut ideologi terbuka karena ...",["Dapat diganti kapan saja","Nilai dasarnya dapat dihapus","Dapat menyesuaikan perkembangan zaman tanpa mengubah nilai dasarnya","Hanya berlaku pada masa tertentu","Tidak memiliki nilai tetap"],2,"Ideologi terbuka memungkinkan penyesuaian penerapan tanpa mengubah nilai dasar."]
+];
+
+const quiz=document.getElementById("quiz");
+
+soal.forEach((s,i)=>{
+let html='<div class="question"><b>Soal '+(i+1)+'. '+s[0]+'</b>';
+s[1].forEach((o,j)=>{
+html+='<label class="option"><input type="radio" name="q'+i+'" value="'+j+'"> '+String.fromCharCode(65+j)+'. '+o+'</label>';
+});
+html+='</div>';
+quiz.innerHTML+=html;
+});
+
+function periksa(){
+let benar=0;
+let terjawab=0;
+
+soal.forEach((s,i)=>{
+let pilih=document.querySelector('input[name="q'+i+'"]:checked');
+if(pilih){
+terjawab++;
+if(Number(pilih.value)===s[2])benar++;
+}
+});
+
+if(terjawab!==soal.length){
+alert("Silakan jawab seluruh 20 soal terlebih dahulu.");
+return;
+}
+
+let nilai=benar/soal.length*100;
+let pembahasan="";
+
+soal.forEach((s,i)=>{
+pembahasan+='<div class="explain"><b>Soal '+(i+1)+' – Jawaban '+String.fromCharCode(65+s[2])+'</b><p>'+s[3]+'</p></div>';
+});
+
+const hasil=document.getElementById("result");
+hasil.style.display="block";
+hasil.innerHTML='<h2>HASIL SIMULASI</h2><h1>Nilai: '+nilai+'</h1><p>Benar: '+benar+' | Salah: '+(20-benar)+'</p><h3>Pembahasan</h3>'+pembahasan;
+hasil.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
