@@ -248,27 +248,66 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 }
 </style>
 
+
+<style id="professional-redesign">
+:root{--forest-950:#092d20;--forest-900:#103b2a;--forest-800:#174c35;--forest-700:#216443;--forest-600:#2d7a50;--forest-100:#eaf3ec;--gold-500:#c99a3b;--gold-100:#f8f0dc;--ink-900:#1d2b23;--ink-700:#405248;--line:#dce6de;--canvas:#f3f6f3;--shadow:0 12px 32px rgba(16,59,42,.08);--radius:16px}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink-900);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65}
+.app-header{position:relative;overflow:hidden;padding:21px 0 19px;background:radial-gradient(ellipse at 86% 10%,rgba(201,154,59,.20),transparent 28%),radial-gradient(ellipse at 72% 100%,rgba(65,131,88,.30),transparent 35%),linear-gradient(112deg,var(--forest-950),var(--forest-800) 72%,#1b573a);color:#fff}
+.app-header:after{content:"";position:absolute;right:-8%;bottom:-90px;width:46%;height:210px;border:1px solid rgba(255,255,255,.12);border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1}
+.brand-lockup{display:flex;align-items:center;gap:13px}.brand-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.09);font-size:25px}
+.brand-name{font-size:18px;font-weight:900;letter-spacing:.045em;line-height:1.35}.brand-name span{display:inline-block;margin-left:7px;padding:3px 8px;border-radius:6px;background:var(--gold-500);color:#17281d;font-size:11px;letter-spacing:.04em;vertical-align:2px}
+.brand-subtitle{margin-top:3px;color:#d2e2d7;font-size:12px;letter-spacing:.02em}.header-note{display:flex;align-items:center;gap:8px;color:#dce9df;font-size:12px;font-weight:700}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#b8d7a2;box-shadow:0 0 0 4px rgba(184,215,162,.15)}
+nav#nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:5px;overflow-x:auto;padding:9px max(14px,calc((100vw - 1320px)/2));background:rgba(9,45,32,.96);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 5px 18px rgba(7,34,23,.16);backdrop-filter:blur(14px);scrollbar-width:thin}
+nav#nav button{flex:0 0 auto;padding:10px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:#dce8df;font-size:13px;font-weight:750;letter-spacing:.01em}
+nav#nav button:hover{background:rgba(255,255,255,.09);color:#fff}nav#nav button.active{background:#f4f0e4;color:var(--forest-900);border-color:#e5d6ad;box-shadow:inset 0 -2px 0 var(--gold-500)}
+.wrap,main{max-width:1360px}main{padding-top:27px;padding-bottom:54px;min-height:72vh}.page{animation:pageIn .25s ease both}
+@keyframes pageIn{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.card{padding:22px 23px;margin-bottom:17px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+h1,h2,h3,h4{letter-spacing:-.025em}h2{color:var(--forest-800);font-size:clamp(21px,2.2vw,29px);line-height:1.25}h3{color:var(--forest-800);font-size:18px;line-height:1.35}p{color:var(--ink-700)}
+.home-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:22px;align-items:stretch;overflow:hidden;min-height:290px;padding:31px;background:linear-gradient(120deg,#fff 0%,#f8fbf8 58%,#edf4ed 100%);border-color:#d7e3d9}
+.home-hero:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--gold-500),var(--forest-600))}
+.hero-copy{position:relative;z-index:1;align-self:center;padding-left:5px}.hero-copy h2{max-width:690px;margin:17px 0 13px;font-size:clamp(28px,3.5vw,43px);line-height:1.12;letter-spacing:-.045em;color:var(--forest-950)}
+.hero-copy p{max-width:760px;font-size:15px;line-height:1.8;color:#56665c}.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.hero-art{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:218px;overflow:hidden;padding:23px;border-radius:13px;color:#fff;background:radial-gradient(ellipse at 80% 10%,rgba(201,154,59,.35),transparent 25%),linear-gradient(145deg,rgba(8,43,29,.18),rgba(8,43,29,.94)),repeating-linear-gradient(125deg,transparent 0 22px,rgba(255,255,255,.035) 23px 24px),linear-gradient(135deg,#4e795a,#174c35 65%,#092d20)}
+.hero-art:before,.hero-art:after{content:"";position:absolute;bottom:-45px;width:190px;height:250px;border:1px solid rgba(255,255,255,.15);border-radius:50% 50% 0 0;transform:rotate(26deg)}.hero-art:before{right:42px}.hero-art:after{right:-25px;bottom:-70px;width:150px;height:220px;transform:rotate(-22deg)}
+.hero-art-label{position:absolute;top:20px;left:22px;color:#d9e8dc;font-size:10px;font-weight:800;letter-spacing:.18em}.hero-art-title{position:relative;z-index:1;font-family:Georgia,serif;font-size:27px;font-weight:700;line-height:1.15}.hero-art-line{position:relative;z-index:1;width:48px;height:3px;margin-top:14px;background:var(--gold-500);border-radius:4px}
+.pill{background:var(--gold-100);color:#72551c;padding:6px 11px;border:1px solid #eadcb9;border-radius:6px;letter-spacing:.07em;font-size:10px}
+.btn{padding:11px 17px;border-radius:9px;background:var(--forest-800);box-shadow:0 4px 10px rgba(16,59,42,.12);transition:transform .15s,background .15s}.btn:hover{background:var(--forest-700);transform:translateY(-1px)}.btn.alt{background:#edf4ee;color:var(--forest-800);border:1px solid #d7e5d9;box-shadow:none}
+.grid{gap:14px}.page#home>.grid>.card{position:relative;overflow:hidden;padding:20px 21px;border-top:3px solid var(--forest-600)}.page#home>.grid>.card .stat{font-size:31px;color:var(--forest-800)}.page#home>.grid>.card .muted{font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.page#home>.grid>.card p{font-size:13px;line-height:1.7}
+.stat{color:var(--forest-800)}.lesson,.book-lesson{border-color:#e0e8e1;background:#fbfdfb}.lesson summary,.book-lesson summary{color:var(--forest-800)}
+.option{border-color:#dce6de;border-radius:11px}.option:hover{border-color:#8eae96;background:#f7fbf7}.feedback{border:1px solid #d8e7dc;background:#f3f8f4}
+input,select,textarea{border-color:#d5e1d7;background:#fff}input:focus,select:focus,textarea:focus{outline:3px solid rgba(45,122,80,.14);border-color:var(--forest-600)}
+th{background:#edf4ee;color:var(--forest-800)}footer{background:var(--forest-950);color:#c9d9ce;margin-top:20px}
+.book-cover{background:linear-gradient(120deg,#0b3424,#1e6040 70%,#b18a3e)!important}.book-chapter{border-color:#ded7c8;box-shadow:0 10px 28px rgba(58,47,27,.08)}.book-chapter-head{background:linear-gradient(100deg,#f2ead9,#fffdf7 65%)}.book-chapter-head h3{color:var(--forest-800)}.book-lesson{border-color:#e7e0d2}.book-lesson summary{color:var(--forest-800)}.book-end{background:linear-gradient(120deg,#f0f6f0,#fff);border-color:#d7e4d9}.read-progress{color:var(--forest-800)}.read-progress progress{accent-color:var(--forest-600)}
+@media(max-width:850px){.home-hero{grid-template-columns:1fr}.hero-art{min-height:150px}.header-note{display:none}}
+@media(max-width:600px){.app-header{padding:16px 0}.brand-mark{width:41px;height:41px}.brand-name{font-size:15px}.brand-name span{font-size:9px}.brand-subtitle{font-size:10px}nav#nav{padding:7px 9px;gap:3px}nav#nav button{padding:9px 11px;font-size:12px}main{padding:16px 11px 35px}.card{padding:16px;border-radius:13px}.home-hero{padding:23px 18px;gap:16px}.hero-copy h2{font-size:29px}.hero-art{min-height:130px;padding:17px}.hero-art-title{font-size:23px}.grid{grid-template-columns:1fr}.book-columns{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+
 </head>
 <body>
-<header><div class="wrap"><b>🌳 RUANG BELAJAR ASN</b><h1>CAT CPNS 2026</h1><p>Buku ajar digital • Materi berbasis regulasi • SKB per jabatan • Soal HOTS dengan pembahasan A–E • Simulasi dan evaluasi</p></div></header>
+<header class="app-header"><div class="wrap header-inner"><div class="brand-lockup"><div class="brand-mark">🌿</div><div><div class="brand-name">RUANG BELAJAR ASN <span>CAT CPNS 2026</span></div><div class="brand-subtitle">Platform pembelajaran seleksi ASN • Bidang kehutanan</div></div></div><div class="header-note"><span class="live-dot"></span> Pusat belajar mandiri</div></div></header>
 <nav id="nav">
 <button class="active" data-id="home">Beranda</button>
-<button data-id="materi">Materi SKD</button>
-<button data-id="twk">Materi TWK</button>
-<button data-id="tiu">Materi TIU</button>
-<button data-id="tkp">Materi TKP</button>
-<button data-id="latihan">Latihan Soal</button>
+<button data-id="materi">SKD</button>
+<button data-id="twk">TWK</button>
+<button data-id="tiu">TIU</button>
+<button data-id="tkp">TKP</button>
+<button data-id="latihan">Bank Soal</button>
 <button data-id="simulasi">Simulasi CAT</button>
-<button data-id="kehutanan">SKB Kehutanan</button>
-<button data-id="polhut">SKB Polhut Pemula</button>
-<button data-id="peh">SKB PEH Pemula</button>
-<button data-id="penyuluh">SKB Penyuluh Pemula</button>
-<button data-id="hasil">Hasil</button><button data-id="evaluasi">Evaluasi</button><button data-id="aturan">Aturan</button></nav>
+<button data-id="kehutanan">Pustaka SKB</button>
+<button data-id="polhut">Polhut</button>
+<button data-id="peh">PEH</button>
+<button data-id="penyuluh">Penyuluh</button>
+<button data-id="hasil">Hasil</button><button data-id="evaluasi">Evaluasi</button><button data-id="aturan">Regulasi</button></nav>
 <main>
 <section id="home" class="page active">
-<div class="card"><span class="pill">ACUAN SKD TAHUN ANGGARAN 2026</span><h2>Belajar lebih sulit. Berlatih lebih cerdas.</h2>
+<div class="card home-hero"><div class="hero-copy"><span class="pill">PERSIAPAN SELEKSI ASN 2026</span><h2>Bangun kompetensi. Kuasai materi. Siap menghadapi seleksi.</h2>
 <p>Platform belajar mandiri dengan modul bacaan terstruktur, landasan regulasi, studi kasus, latihan HOTS, dan pembahasan setiap opsi. Materi SKB dipisahkan menurut jabatan Polhut Pemula, PEH Pemula, dan Penyuluh Kehutanan Pemula. Selalu cocokkan dengan pengumuman formasi, uraian jabatan, dan SOP instansi.</p>
-<button class="btn" onclick="go('simulasi')">Mulai simulasi 110 soal</button><button class="btn alt" onclick="go('latihan')">Latihan per kategori</button></div>
+<div class="hero-actions"><button class="btn" onclick="go('simulasi')">Mulai simulasi CAT <span>→</span></button><button class="btn alt" onclick="go('latihan')">Jelajahi bank soal</button></div></div><div class="hero-art"><div class="hero-art-label">FORESTRY • ASN • LEARNING</div><div class="hero-art-title">Belajar untuk<br>menjaga masa depan.</div><div class="hero-art-line"></div></div></div>
 <div class="grid">
 <div class="card"><div class="muted">TWK</div><div class="stat">30 soal</div><b>Wawasan Kebangsaan</b><p>Nasionalisme, integritas, bela negara, empat konsensus, dan penerapan konstitusi.</p></div>
 <div class="card"><div class="muted">TIU</div><div class="stat">35 soal</div><b>Intelegensia Umum</b><p>Verbal, numerik, deret, aritmetika, logika, dan analisis data.</p></div>
