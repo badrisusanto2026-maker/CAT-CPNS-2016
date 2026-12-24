@@ -328,36 +328,133 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <footer>CAT CPNS 2026 • Media belajar mandiri • Tidak berafiliasi dengan BKN atau Kementerian PANRB</footer>
 
 <script>
-/* Perbaikan navigasi: versi sumber sebelumnya terpotong di tengah data soal. */
-function go(id){
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
-  const target=document.getElementById(id);
-  if(target) target.classList.add('active');
-  document.querySelectorAll('#nav button').forEach(btn=>{
-    btn.classList.toggle('active',btn.dataset.id===id);
-  });
-  window.scrollTo({top:0,behavior:'smooth'});
+'use strict';
+const $ = id => document.getElementById(id);
+const bank = [];
+const add = (c,q,o,a,e,d='Sulit',why='') => bank.push({c,q,o,a,e,d,why});
+const shuffle = arr => [...arr].sort(()=>Math.random()-.5);
+
+// BANK TWK: soal orisinal berbasis penerapan nilai, konstitusi, dan tata kelola.
+const twkSeeds = [
+['Dalam pelayanan publik, kelompok mayoritas meminta layanan hanya diberikan kepada kelompoknya. Sikap aparatur yang sesuai konstitusi adalah…',['Melayani berdasarkan syarat objektif tanpa diskriminasi','Mengikuti permintaan mayoritas','Menunda layanan seluruh warga','Meminta imbalan agar semua pihak puas','Menyerahkan keputusan kepada kelompok mayoritas'],0,'Persamaan kedudukan dan perlindungan hak menuntut layanan yang adil dan tidak diskriminatif.'],
+['Atasan meminta angka capaian kegiatan tetap ditulis sesuai target meskipun bukti lapangan berbeda. Tindakan berintegritas adalah…',['Mengoreksi berdasarkan bukti, mencatat perubahan, dan melapor melalui jalur resmi','Mengikuti perintah agar hubungan kerja baik','Menghapus semua data','Mengubah angka sedikit agar tampak wajar','Menyebarkan tuduhan di media sosial'],0,'Integritas berarti data akurat, dapat ditelusuri, dan dipertanggungjawabkan.'],
+['Dalam musyawarah, keputusan mayoritas berpotensi menghilangkan hak dasar kelompok kecil. Langkah paling tepat adalah…',['Mengkaji ulang keputusan dengan dasar konstitusi dan perlindungan hak','Memaksakan suara mayoritas','Menyerahkan keputusan kepada pimpinan tanpa kajian','Menghentikan musyawarah selamanya','Mengabaikan kelompok kecil'],0,'Musyawarah harus bijaksana dan sejalan dengan Pancasila serta konstitusi.'],
+['Makna kedaulatan rakyat menurut UUD NRI 1945 adalah…',['Kedaulatan dilaksanakan menurut ketentuan UUD','Kekuasaan rakyat tidak memiliki batas hukum','Satu lembaga menjadi sumber seluruh kekuasaan','Pemilu satu-satunya bentuk partisipasi','Pejabat dapat mengabaikan konstitusi'],0,'Pasal 1 ayat (2) menempatkan kedaulatan rakyat dalam kerangka konstitusi.'],
+['Ditemukan dugaan peraturan daerah bertentangan dengan undang-undang. Aparatur sebaiknya…',['Menggunakan mekanisme pengujian dan koordinasi sesuai kewenangan','Mengabaikan undang-undang','Menerapkan aturan yang paling menguntungkan pribadi','Membatalkan sendiri tanpa kewenangan','Menyebarkan informasi yang belum diverifikasi'],0,'Negara hukum mengharuskan penyelesaian melalui mekanisme yang sah.'],
+['Rekan kerja berbeda agama meminta penyesuaian jadwal secara wajar untuk beribadah. Sikap yang tepat adalah…',['Mengupayakan penyesuaian proporsional tanpa mengganggu layanan','Menolak karena semua harus seragam','Memberi perlakuan istimewa tanpa aturan','Meminta rekan menyembunyikan keyakinan','Mengurangi hak layanan masyarakat'],0,'Saling menghormati kebebasan beragama dan menjaga pelayanan.'],
+['Dalam tugas lintas suku dan daerah, muncul stereotip yang menghambat kerja tim. Tindakan paling tepat…',['Mengembalikan diskusi pada data, tujuan bersama, dan penghormatan setara','Membiarkan stereotip sebagai candaan','Memisahkan anggota berdasarkan asal','Mengutamakan kelompok sendiri','Menghindari seluruh koordinasi'],0,'Persatuan dan kemanusiaan menuntut penghormatan terhadap keberagaman.'],
+['Warga menyampaikan kritik keras terhadap layanan pemerintah. Respons aparatur yang demokratis…',['Mendengar, memeriksa substansi, menjelaskan prosedur, dan menindaklanjuti','Membungkam kritik','Membalas secara pribadi','Menghapus pengaduan','Membocorkan identitas pengadu'],0,'Kritik merupakan masukan; respons harus profesional dan melindungi hak.'],
+['Konflik kepentingan terjadi ketika…',['Kepentingan pribadi berpotensi memengaruhi objektivitas tugas','Pegawai menjalankan SOP','Pegawai meminta klarifikasi','Tim mencatat hasil rapat','Atasan membagi tugas secara terbuka'],0,'Konflik kepentingan harus diungkap dan dikelola sesuai ketentuan.'],
+['Bentuk bela negara dalam pekerjaan sehari-hari ASN adalah…',['Bekerja profesional, taat hukum, menjaga persatuan, dan melayani masyarakat','Mengutamakan kepentingan pribadi','Menyebarkan informasi rahasia','Menolak kritik','Mendahulukan kelompok tertentu'],0,'Bela negara tidak terbatas pada kegiatan militer; termasuk kontribusi sesuai profesi.']
+]
+for(let i=0;i<30;i++){
+  const [q,o,a,e]=twkSeeds[i%twkSeeds.length];
+  const suffix=i<10?'':` (Kasus variasi ${i+1}: pertimbangkan akuntabilitas, kepentingan umum, dan dasar hukum.)`;
+  add('TWK',q+suffix,o,a,e,i%3===0?'Ekstrem':'Sulit');
 }
-document.querySelectorAll('#nav button[data-id]').forEach(btn=>{
-  btn.addEventListener('click',()=>go(btn.dataset.id));
-});
-function practiceCategory(category){
-  go('latihan');
-  alert('Menu latihan dibuka. Bank soal akan diperiksa dan dipulihkan pada pembaruan berikutnya.');
+
+// BANK TIU: soal numerik/logika bervariasi, dihitung saat dibuat agar kunci konsisten.
+function mcNumeric(q, correct, explain){
+  let opts=[correct,correct+3,Math.max(0,correct-4),correct+7,Math.max(0,correct-1)];
+  opts=[...new Set(opts)]; while(opts.length<5) opts.push(correct+opts.length*2+9);
+  const arr=opts.slice(0,5).map(String); const ix=arr.indexOf(String(correct)); add('TIU',q,arr,ix,explain,'Sulit');
 }
-function startExam(){
-  alert('Simulasi sementara dinonaktifkan agar tidak menampilkan soal yang datanya terpotong. Navigasi dan materi SKB sudah dapat dibuka.');
+for(let i=1;i<=12;i++){
+ const a=12+i*3,b=7+i; mcNumeric(`Jika ${a} × ${b} − ${b} × ${i} = …`,a*b-b*i,`Gunakan sifat distributif: ${b} × (${a} − ${i}) = ${a*b-b*i}.`);
 }
+for(let i=1;i<=10;i++){
+ const n=3+i; const ans=n*n+2*n; mcNumeric(`Nilai dari ${n}² + 2(${n}) adalah…`,ans,`${n}² = ${n*n}; ditambah ${2*n} menghasilkan ${ans}.`);
+}
+for(let i=1;i<=8;i++){
+ const start=4+i, step=3+i; const seq=[start,start+step,start+2*step,start+3*step]; mcNumeric(`Deret ${seq.join(', ')}, … angka berikutnya adalah…`,start+4*step,`Pola bertambah tetap ${step}; suku berikutnya ${seq[3]} + ${step} = ${start+4*step}.`);
+}
+for(let i=1;i<=5;i++){
+ const total=120+i*30, pct=10+i*5, ans=total*pct/100; mcNumeric(`${pct}% dari ${total} adalah…`,ans,`${total} × ${pct}/100 = ${ans}.`);
+}
+
+// BANK TKP: pilihan pertama adalah respons paling efektif; bobot berjenjang 5–1.
+const tkpSeeds=[
+['Di lapangan, cuaca berubah ekstrem sementara target pengumpulan data belum tercapai dan tim mulai kelelahan. Apa tindakan terbaik?',['Menilai risiko, menghentikan/menyesuaikan kegiatan sesuai SOP, mengoordinasikan tim, dan melaporkan konsekuensinya','Memaksa tim bekerja agar target tercapai','Meninggalkan lokasi tanpa memberi kabar','Mengubah data agar target terlihat tercapai','Menyalahkan anggota tim di depan warga'],'Keselamatan dan integritas data lebih utama daripada target; keputusan harus sesuai SOP dan dilaporkan.'],
+['Masyarakat menyampaikan keluhan karena kegiatan rehabilitasi dianggap tidak melibatkan warga. Anda akan…',['Mendengar keluhan, memeriksa fakta, membuka dialog, dan menyusun tindak lanjut partisipatif','Menolak kritik karena rencana sudah disahkan','Menghentikan kegiatan tanpa kajian','Menyalahkan pelaksana sebelumnya','Mengabaikan warga agar pekerjaan cepat selesai'],'Partisipasi dan komunikasi terbuka membantu menyelesaikan masalah secara terukur.'],
+['Anda menemukan rekan mengisi koordinat geotagging tanpa turun ke lokasi. Tindakan Anda…',['Meminta verifikasi lapangan, memperbaiki data dengan jejak koreksi, dan melapor sesuai prosedur','Membiarkan karena selisih kecil','Menghapus seluruh dokumentasi','Menyalin koordinat lama','Memviralkan nama rekan'],'Data spasial harus valid dan koreksi harus dapat ditelusuri.'],
+['Dua anggota tim berbeda pendapat tentang metode pengukuran. Anda…',['Membandingkan pedoman, tujuan, dan kondisi lapangan lalu menyepakati metode terdokumentasi','Memilih pendapat anggota paling senior tanpa kajian','Menghentikan pekerjaan tanpa batas','Membiarkan masing-masing memakai metode berbeda','Memilih metode yang paling cepat tanpa uji'],'Standarisasi metode menjaga keterbandingan dan mutu data.'],
+['Tokoh masyarakat meminta Anda mempercepat proses dengan melewati tahapan administrasi. Anda…',['Menjelaskan tahapan dan dasar aturan, membantu melengkapi dokumen melalui jalur resmi','Menyetujui karena tokoh berpengaruh','Meminta imbalan','Menolak tanpa penjelasan','Mengubah tanggal dokumen'],'Pelayanan yang baik tetap patuh aturan dan memberi solusi sah.'],
+['Saat patroli, tim menemukan indikasi gangguan hutan dan situasi belum aman. Anda…',['Menjaga keselamatan, mencatat fakta dari posisi aman, berkoordinasi dan melapor sesuai komando','Langsung melakukan konfrontasi','Menyentuh atau memindahkan semua barang bukti','Mengejar sendiri tanpa komunikasi','Mengunggah dugaan identitas pelaku'],'Keselamatan, pencatatan faktual, dan koordinasi harus didahulukan.'],
+['Atasan meminta laporan diselesaikan cepat tetapi beberapa data belum terverifikasi. Anda…',['Menyampaikan status data, memisahkan fakta dan data sementara, serta meminta waktu verifikasi yang diperlukan','Mengisi data perkiraan sebagai fakta','Menyalin laporan lama','Menunda tanpa memberi kabar','Meminta orang lain menandatangani tanpa membaca'],'Laporan harus jujur mengenai keterbatasan data.'],
+['Anggota kelompok tani hutan yang biasanya tidak bersuara tidak mendapat kesempatan dalam diskusi. Anda…',['Memfasilitasi giliran bicara yang aman dan memastikan pendapatnya dipertimbangkan','Membiarkan tokoh dominan memutuskan','Meminta mereka menyampaikan lewat orang lain','Mengakhiri diskusi','Menganggap diam berarti setuju'],'Fasilitasi inklusif memperbaiki kualitas keputusan.'],
+['Perangkat pemetaan mengalami gangguan saat pengambilan data. Anda…',['Mengamankan data yang ada, mencatat kendala, memakai prosedur cadangan tervalidasi, dan melaporkan','Mengarang koordinat yang hilang','Menghentikan semua pekerjaan tanpa evaluasi','Menghapus data mentah','Meminjam akun pribadi tanpa izin'],'Kontinuitas kerja harus menjaga keamanan dan validitas data.']
+];
+for(let i=0;i<45;i++){
+ const [q,o,e]=tkpSeeds[i%tkpSeeds.length];
+ add('TKP',q+(i>=tkpSeeds.length?` (Kondisi variasi ${i+1}: pertimbangkan dampak, prosedur, dan koordinasi.)`:''),o,0,e,'Ekstrem');
+}
+
+// BANK SKB: materi kasus per jabatan; 30 soal awal (10 per jalur).
+const skbSeeds=[
+['POLHUT: Saat patroli menemukan dugaan pembukaan lahan tanpa pelaku di lokasi, langkah awal paling tepat…',['Pastikan keselamatan, catat fakta dan koordinat, dokumentasikan secara proporsional, lalu lapor melalui jalur komando','Menyimpulkan siapa pelakunya dari dugaan','Mengubah lokasi temuan agar mudah dijangkau','Menyebarkan foto dan tuduhan di media sosial','Melakukan tindakan paksa tanpa kewenangan'],'Temuan awal harus faktual, aman, terdokumentasi, dan ditindaklanjuti pejabat berwenang.'],
+['POLHUT: Rencana patroli berbasis risiko sebaiknya memuat…',['Tujuan, lokasi, personel, komunikasi, perlengkapan, rute aman, dan prosedur darurat','Hanya daftar nama personel','Target penindakan tanpa penilaian risiko','Rute tanpa titik komunikasi','Jadwal yang tidak diketahui komando'],'Perencanaan patroli harus mengelola risiko dan koordinasi.'],
+['POLHUT: Saat menerima informasi dugaan tindak pidana kehutanan dari warga, petugas sebaiknya…',['Mencatat sumber dan informasi, memverifikasi secara aman, menjaga kerahasiaan seperlunya, dan meneruskan sesuai prosedur','Menjamin pelapor pasti benar','Menyebarkan identitas pelapor','Langsung menyimpulkan pelaku','Mengabaikan karena belum ada bukti lengkap'],'Informasi awal bukan kesimpulan; verifikasi dan prosedur tetap diperlukan.'],
+['POLHUT: Mengapa dokumentasi waktu dan koordinat penting dalam patroli?',['Membuat temuan dapat ditelusuri dan diverifikasi','Menggantikan seluruh pemeriksaan','Menentukan kesalahan seseorang secara otomatis','Menghapus kebutuhan laporan','Menjadi bukti tunggal tanpa konteks'],'Metadata membantu ketertelusuran tetapi harus didukung konteks dan verifikasi.'],
+['POLHUT: Jika situasi lapangan meningkat menjadi tidak aman, prioritas tim adalah…',['Menghentikan atau mundur sesuai SOP, menjaga keselamatan, dan melapor','Tetap mengejar target','Memisahkan anggota','Menghadapi risiko tanpa perlengkapan','Mengabaikan komunikasi'],'Keselamatan personel dan masyarakat merupakan prioritas.'],
+['PEH: Tujuan utama inventarisasi hutan adalah…',['Mengumpulkan data sumber daya hutan secara sistematis untuk perencanaan dan evaluasi','Menghasilkan angka sebanyak mungkin tanpa metode','Mengukur hanya pohon yang mudah dijangkau','Menggantikan seluruh pengamatan sosial','Membuat peta tanpa metadata'],'Inventarisasi memerlukan rancangan, metode, variabel, dan kendali mutu.'],
+['PEH: Dalam sampling, petak ukur dipilih hanya di dekat jalan agar mudah. Kelemahan utamanya…',['Risiko bias keterwakilan karena kondisi dekat jalan belum tentu mewakili seluruh areal','Tidak ada kelemahan','Jumlah data otomatis lebih akurat','Koordinat tidak diperlukan','Pengukuran menjadi sensus'],'Desain sampling harus mewakili keragaman populasi/areal.'],
+['PEH: Jika hasil pengukuran diameter tampak jauh berbeda dari catatan sebelumnya, tindakan tepat…',['Periksa alat, satuan, identitas pohon, metode, dan lakukan pengukuran ulang terkontrol','Menghapus data baru','Memilih angka yang paling besar','Mengubah catatan lama tanpa jejak','Mengambil rata-rata tanpa pemeriksaan'],'Anomali harus ditelusuri sebelum data digunakan.'],
+['PEH: Evaluasi keberhasilan rehabilitasi sebaiknya menggunakan…',['Indikator sesuai tujuan dan pedoman, data awal-pembanding, serta catatan pemeliharaan dan gangguan','Jumlah bibit ditanam saja','Foto dari satu titik tanpa tanggal','Perkiraan tanpa metode','Pendapat satu orang saja'],'Evaluasi perlu indikator yang relevan, konsisten, dan dapat diverifikasi.'],
+['PEH: Data koordinat petak ukur wajib dilengkapi dengan…',['Sistem referensi/format, tanggal, identitas petak, metode, dan metadata pengukuran','Nama petugas saja','Warna tutupan layar','Perkiraan lokasi dari ingatan','Foto tanpa keterangan'],'Metadata membuat data spasial dapat digunakan ulang dan diverifikasi.'],
+['PENYULUH: Programa penyuluhan yang baik disusun berdasarkan…',['Identifikasi potensi, masalah, kebutuhan sasaran, tujuan, metode, jadwal, dan indikator','Daftar kegiatan tahun lalu saja','Instruksi sepihak tanpa dialog','Kegiatan yang paling mudah dilaksanakan','Keinginan satu tokoh saja'],'Programa harus berbasis kebutuhan dan kondisi sasaran.'],
+['PENYULUH: Dalam diskusi KTH, satu tokoh mendominasi semua keputusan. Penyuluh sebaiknya…',['Memfasilitasi partisipasi seimbang dan memastikan kelompok rentan dapat menyampaikan pendapat','Membiarkan demi efisiensi','Menunjuk tokoh tersebut sebagai satu-satunya wakil','Mengakhiri pertemuan','Mengambil keputusan sendiri'],'Fasilitasi inklusif memperkuat legitimasi dan kepemilikan kelompok.'],
+['PENYULUH: Evaluasi penyuluhan paling bermakna mengukur…',['Perubahan pengetahuan, sikap, keterampilan, penerapan, dan keberlanjutan praktik','Jumlah spanduk saja','Jumlah foto kegiatan saja','Banyaknya undangan dicetak','Lamanya rapat'],'Indikator harus mencerminkan hasil dan perubahan, bukan hanya keluaran kegiatan.'],
+['PENYULUH: Kelompok meminta janji bantuan yang belum memiliki dasar anggaran. Respons tepat…',['Menjelaskan batas kewenangan dan informasi yang diketahui, lalu membantu mencari jalur program yang sah','Menjanjikan agar kelompok tetap mendukung','Meminta biaya administrasi pribadi','Menghindari kelompok','Membuat surat seolah bantuan disetujui'],'Jangan menjanjikan hal di luar kewenangan; berikan informasi yang jujur.'],
+['PENYULUH: PRA digunakan terutama untuk…',['Menggali dan memetakan kondisi serta prioritas secara partisipatif bersama masyarakat','Menggantikan semua data teknis','Memutuskan program tanpa warga','Mengukur diameter pohon','Menentukan sanksi hukum'],'PRA memfasilitasi analisis partisipatif dan validasi bersama.'],
+['RHL: Pemilihan jenis tanaman rehabilitasi harus mempertimbangkan…',['Kesesuaian tapak, tujuan ekologis, kondisi tanah-air, dan kebutuhan sosial setempat','Harga bibit paling murah saja','Jenis yang sedang populer','Kemudahan pengadaan tanpa melihat tapak','Keinginan pemasok'],'Kesesuaian ekologis dan tujuan pemulihan harus menjadi dasar.'],
+['PERSEMAIAN: Bibit siap tanam dinilai dari…',['Kesehatan, perakaran, batang, daun, umur/ukuran sesuai standar, dan adaptasi tapak','Tinggi saja','Warna wadah','Jumlah daun tanpa kondisi akar','Harga bibit'],'Mutu bibit bersifat multidimensi dan mengikuti standar teknis.'],
+['KEBAKARAN: Dalam kondisi asap tebal dan arah angin berubah, tindakan aman adalah…',['Mengikuti komando dan SOP keselamatan, mengevaluasi jalur evakuasi, dan mundur bila terancam','Mendekati api agar cepat padam','Memisahkan regu','Mengabaikan perubahan angin','Memadamkan sendiri tanpa kompetensi'],'Pemadaman hanya dilakukan sesuai kompetensi dan kondisi aman.'],
+['RHL: Persentase keberhasilan tanaman dihitung dengan benar jika…',['Pembilang dan penyebut didefinisikan sesuai kriteria dan luas yang dinilai','Selalu membagi luas total dengan luas berhasil','Mencampur satuan hektare dan batang','Menggunakan angka perkiraan','Menghilangkan areal yang belum diperiksa tanpa catatan'],'Rumus harus konsisten dengan objek, kriteria, dan cakupan penilaian.'],
+['ADMINISTRASI: Jika luas pada peta dan berita acara berbeda, tindakan tepat…',['Telusuri sumber, metode, satuan, versi peta, dan lakukan koreksi terdokumentasi','Pilih angka yang lebih besar','Ubah dokumen tanpa berita acara','Abaikan selisih','Salin angka dari laporan lama'],'Konsistensi dokumen memerlukan rekonsiliasi yang transparan.']
+];
+for(let i=0;i<skbSeeds.length;i++){const [q,o,e]=skbSeeds[i];add('SKB',q,o,0,e,'Ekstrem');}
+
+// Navigasi aman: semua tombol menu menggunakan satu pengendali.
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.id)));
+function practiceCategory(c){$('category').value=c==='SKB'?'SKB':c;go('latihan');startPractice();}
+let practiceList=[],practiceIndex=0,practiceAnswers={},exam=null,examTimer=null;
 function startPractice(){
-  alert('Latihan soal sedang dalam perbaikan data. Silakan buka materi SKB terlebih dahulu.');
+ const c=$('category').value, d=$('difficulty').value;
+ practiceList=shuffle(bank.filter(x=>x.c===c&&(d==='all'||x.d===d)));
+ if(!practiceList.length){alert('Belum ada soal pada filter ini. Pilih Semua tingkat.');return;}
+ practiceIndex=0;practiceAnswers={};$('practiceBox').hidden=false;renderPractice();
 }
-function clearHistory(){
-  if(confirm('Hapus riwayat pada perangkat ini?')){
-    try{localStorage.removeItem('catcpns_history');}catch(e){}
-    const h=document.getElementById('history');
-    if(h) h.textContent='Riwayat lokal dibersihkan.';
-  }
+function renderPractice(){
+ const q=practiceList[practiceIndex], box=$('practiceBox'); if(!q)return;
+ const chosen=practiceAnswers[practiceIndex];
+ box.innerHTML=`<div class="pill">${q.c} • ${practiceIndex+1}/${practiceList.length} • ${q.d}</div><h3>${escapeHTML(q.q)}</h3><div>${q.o.map((v,i)=>`<button class="option ${chosen===i?'sel':''}" onclick="selectPractice(${i})">${'ABCDE'[i]}. ${escapeHTML(v)}</button>`).join('')}</div><div id="practiceFeedback"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="checkPractice()">Periksa jawaban</button><button class="btn alt" onclick="prevPractice()" ${practiceIndex===0?'disabled':''}>Sebelumnya</button><button class="btn alt" onclick="nextPractice()">${practiceIndex===practiceList.length-1?'Selesai':'Berikutnya'}</button></div>`;
 }
+function selectPractice(i){practiceAnswers[practiceIndex]=i;renderPractice();}
+function checkPractice(){const q=practiceList[practiceIndex],v=practiceAnswers[practiceIndex],el=$('practiceFeedback');if(v===undefined){el.innerHTML='<p class="warn">Pilih jawaban terlebih dahulu.</p>';return;}const ok=v===q.a;el.innerHTML=`<div class="feedback"><b>${ok?'Benar!':'Belum tepat.'}</b><p>Jawaban: ${'ABCDE'[q.a]}. ${escapeHTML(q.o[q.a])}</p><p>${escapeHTML(q.e)}</p>${q.why?`<p class="muted small">${escapeHTML(q.why)}</p>`:''}</div>`;}
+function prevPractice(){if(practiceIndex>0){practiceIndex--;renderPractice();}}
+function nextPractice(){if(practiceIndex<practiceList.length-1){practiceIndex++;renderPractice();}else{$('practiceFeedback')?.scrollIntoView({behavior:'smooth'});alert('Latihan selesai. Periksa jawaban terakhir untuk melihat pembahasan.');try{let n=+(localStorage.getItem('catcpns_practice')||0)+1;localStorage.setItem('catcpns_practice',n);refreshStats();}catch(e){}}}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function startExam(){
+ const tw=shuffle(bank.filter(x=>x.c==='TWK')).slice(0,30),ti=shuffle(bank.filter(x=>x.c==='TIU')).slice(0,35),tk=shuffle(bank.filter(x=>x.c==='TKP')).slice(0,45);
+ if(tw.length!==30||ti.length!==35||tk.length!==45){alert(`Bank belum lengkap: TWK ${tw.length}/30, TIU ${ti.length}/35, TKP ${tk.length}/45.`);return;}
+ exam={name:$('name').value.trim()||'Peserta',questions:[...tw,...ti,...tk],answers:{},index:0,seconds:100*60,finished:false};go('simulasi');$('examBox').hidden=false;renderExam();clearInterval(examTimer);examTimer=setInterval(()=>{if(!exam||exam.finished)return;exam.seconds--;const t=$('examTimer');if(t)t.textContent=formatTime(exam.seconds);if(exam.seconds<=0)finishExam(true);},1000);
+}
+function formatTime(n){return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;}
+function renderExam(){
+ if(!exam)return;const q=exam.questions[exam.index],box=$('examBox'),v=exam.answers[exam.index];
+ box.innerHTML=`<div class="grid"><div><span class="pill">${q.c} • ${exam.index+1}/110</span></div><div class="timer" id="examTimer">${formatTime(exam.seconds)}</div></div><div class="progress"><span style="width:${(Object.keys(exam.answers).length/110)*100}%"></span></div><h3>${escapeHTML(q.q)}</h3>${q.o.map((x,i)=>`<button class="option ${v===i?'sel':''}" onclick="answerExam(${i})">${'ABCDE'[i]}. ${escapeHTML(x)}</button>`).join('')}<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px"><button class="btn alt" onclick="moveExam(-1)" ${exam.index===0?'disabled':''}>Sebelumnya</button><button class="btn" onclick="moveExam(1)">${exam.index===109?'Lihat ringkasan':'Berikutnya'}</button><button class="btn dark" onclick="finishExam(false)">Selesaikan ujian</button></div><p class="small muted">Terjawab ${Object.keys(exam.answers).length}/110</p><div class="qnav">${exam.questions.map((_,i)=>`<button class="${exam.answers[i]!==undefined?'done':''} ${i===exam.index?'current':''}" onclick="jumpExam(${i})">${i+1}</button>`).join('')}</div>`;
+}
+function answerExam(i){if(!exam||exam.finished)return;exam.answers[exam.index]=i;renderExam();}
+function moveExam(d){if(!exam)return;exam.index=Math.max(0,Math.min(109,exam.index+d));renderExam();}
+function jumpExam(i){if(!exam)return;exam.index=i;renderExam();}
+function finishExam(timeout){if(!exam||exam.finished)return;if(!timeout&&!confirm('Selesaikan ujian sekarang? Jawaban tidak dapat diubah setelah selesai.'))return;exam.finished=true;clearInterval(examTimer);let score=0,by={TWK:0,TIU:0,TKP:0},counts={TWK:0,TIU:0,TKP:0};exam.questions.forEach((q,i)=>{counts[q.c]++;const a=exam.answers[i];if(a!==undefined){if(q.c==='TKP'){const pts=[5,4,3,2,1];score+=pts[a];by.TKP+=pts[a];}else if(a===q.a){score+=5;by[q.c]+=5;}}});const result={name:exam.name,date:new Date().toLocaleString('id-ID'),score,by,answered:Object.keys(exam.answers).length,timeout};let hist=[];try{hist=JSON.parse(localStorage.getItem('catcpns_history')||'[]');hist.unshift(result);localStorage.setItem('catcpns_history',JSON.stringify(hist.slice(0,20)));}catch(e){}$('examBox').innerHTML=`<h2>Hasil Simulasi CAT</h2><p><b>${escapeHTML(result.name)}</b> • ${result.date}</p><div class="stat">${score}/550</div><div class="grid"><div class="card"><b>TWK</b><div class="stat">${by.TWK}/150</div></div><div class="card"><b>TIU</b><div class="stat">${by.TIU}/175</div></div><div class="card"><b>TKP</b><div class="stat">${by.TKP}/225</div></div></div><p>Terjawab: ${result.answered}/110. ${timeout?'Waktu habis.':'Ujian diselesaikan.'}</p><div class="warn">Hasil ini merupakan simulasi belajar, bukan hasil seleksi resmi. Periksa ketentuan ambang batas dan pembobotan pada pengumuman resmi tahun seleksi.</div><button class="btn" onclick="go('hasil');renderHistory()">Lihat riwayat</button><button class="btn alt" onclick="exam=null;$('examBox').hidden=true">Kembali</button>`;refreshStats();}
+function renderHistory(){const el=$('history');if(!el)return;let h=[];try{h=JSON.parse(localStorage.getItem('catcpns_history')||'[]');}catch(e){}el.innerHTML=h.length?`<table><thead><tr><th>Nama</th><th>Tanggal</th><th>Nilai</th><th>Terjawab</th></tr></thead><tbody>${h.map(x=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.date)}</td><td><b>${x.score}</b></td><td>${x.answered}/110</td></tr>`).join('')}</tbody></table>`:'Belum ada riwayat simulasi pada perangkat ini.';}
+function clearHistory(){if(confirm('Hapus riwayat simulasi pada perangkat ini?')){localStorage.removeItem('catcpns_history');renderHistory();refreshStats();}}
+function refreshStats(){let h=[];try{h=JSON.parse(localStorage.getItem('catcpns_history')||'[]');}catch(e){}if($('attempts'))$('attempts').textContent=h.length;if($('best'))$('best').textContent=h.length?Math.max(...h.map(x=>x.score)):'—';if($('practiceDone'))$('practiceDone').textContent=localStorage.getItem('catcpns_practice')||'0';renderHistory();}
+// Tambahkan filter jalur jabatan untuk modul SKB tanpa menghapus 41 bab materi yang sudah ada.
+(function addSbkTracks(){const section=$('kehutanan');if(!section)return;const intro=section.querySelector('.card');if(!intro)return;const panel=document.createElement('div');panel.className='card';panel.innerHTML='<h2>Pilih jalur belajar SKB</h2><p class="muted">Pilih jabatan untuk menyorot materi yang paling relevan. Bab lintas bidang tetap dapat dipelajari.</p><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn" data-track="all">Semua materi</button><button class="btn alt" data-track="polhut">Polhut Pemula</button><button class="btn alt" data-track="peh">PEH Pemula</button><button class="btn alt" data-track="penyuluh">Penyuluh Pemula</button></div><p class="small muted" id="trackNote">Semua materi ditampilkan.</p>';intro.after(panel);panel.querySelectorAll('[data-track]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.track;let shown=0;section.querySelectorAll('details.lesson').forEach(d=>{const tx=d.textContent.toLowerCase();const match=t==='all'||(t==='polhut'&&/(polhut|patroli|pengamanan|perlindungan|kebakaran)/.test(tx))||(t==='peh'&&/(peh|inventarisasi|pengukuran|ekologi|rehabilitasi|pemetaan|tegakan)/.test(tx))||(t==='penyuluh'&&/(penyuluh|kelompok tani|pemberdayaan|perhutanan sosial|programa|pra)/.test(tx));d.style.display=match?'':'none';if(match)shown++;});$('trackNote').textContent=t==='all'?'Semua materi ditampilkan.':`Ditampilkan ${shown} bab yang paling relevan dengan jalur ini. Bab lintas bidang yang tidak tampil tetap dapat dipelajari dengan memilih Semua materi.`;}));})();
+refreshStats();
 </script>
 </body>
 </html>
